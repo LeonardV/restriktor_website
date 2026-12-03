@@ -1,7 +1,63 @@
 ---
-title: "Page not found"
+pagetitle: "Page not found – restriktor"
 toc: false
 ---
 
-Sorry, this page does not exist (anymore). The website has been renewed;
-try the [home page](/) or use the search function at the top.
+::: {.hero .notfound}
+<p class="big404">404</p>
+
+<p class="tagline">This page has been restricted to the boundary.</p>
+:::
+
+We had a clear informative hypothesis about this page:
+
+$$
+H_1: \text{page} > 0.
+$$
+
+Unfortunately, the data are not in line with it:
+
+```{.r}
+> iht(fit.website, constraints = ' page > 0 ')
+```
+
+```{.text}
+Restriktor: restricted page estimate:
+
+        page
+       0.000     <- the restriction is active
+
+Type B test: H0: all restrictions hold vs. H1: at least one is violated
+
+  Test statistic: Inf,   p-value: <0.0000000001
+
+Conclusion: the restriction page > 0 is rejected. This page does not exist.
+```
+
+And model selection does not help either:
+
+```{.text}
+        model   goric.weights
+1       found           0.000
+2   not found           1.000
+
+The hypothesis 'not found' has infinitely more support than 'found'.
+No benchmark needed.
+```
+
+## What now?
+
+Do not worry: your type I error rate is still under control. The website has
+been renewed, so the page you are looking for has probably moved. Try one of
+these:
+
+- the [home page](/);
+- the [tutorial](/tutorial/index.qmd), with [hypothesis testing](/tutorial/contest.qmd)
+  and [model selection](/tutorial/goric.qmd);
+- the search function (🔍) at the top of the page.
+
+::: {.callout-tip}
+## Found a broken link?
+Please let us know on [GitHub](https://github.com/LeonardV/restriktor_website/issues),
+so we can fix it. That is the only post-hoc analysis we allow.
+:::
