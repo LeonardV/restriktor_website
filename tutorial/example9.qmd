@@ -1,0 +1,118 @@
+---
+title: "Ex. 9 – Two factors and group means"
+description: "Hypotheses about cell means in a two-way design, with an intercept and interactions, using group_means() and :=."
+---
+
+```{r}
+#| include: false
+source("_common.R")
+```
+
+## The research question
+
+In the previous examples, we removed the intercept so that every coefficient
+was a group mean. With **two or more factors**, or when you want to keep the
+usual parameterization with an intercept, the coefficients are *differences*
+between groups. Writing hypotheses about group means is then less
+straightforward. restriktor has two tools for this: `group_means()` and the
+`:=` operator.
+
+We use the `ToothGrowth` dataset that comes with R: the length of
+odontoblasts (cells responsible for tooth growth) in 60 guinea pigs that
+received vitamin C at one of three doses (0.5, 1 or 2 mg/day), either as
+orange juice (**OJ**) or as ascorbic acid (**VC**).
+
+We expect that the tooth length increases with the dose, for both
+supplements:
+
+$$
+H_1:\; \mu_{OJ,0.5} \leq \mu_{OJ,1} \leq \mu_{OJ,2}
+\quad\text{and}\quad
+\mu_{VC,0.5} \leq \mu_{VC,1} \leq \mu_{VC,2}.
+$$
+
+## Step 1 – fit the two-way model
+
+```{r}
+library(restriktor)
+
+ToothGrowth$dose <- factor(ToothGrowth$dose)
+fit.TG <- lm(len ~ supp * dose, data = ToothGrowth)
+coef(fit.TG)
+```
+
+The intercept is the mean of the OJ group with dose 0.5. All other
+coefficients are differences relative to that group or interaction terms.
+
+## Step 2 – express the group means in the parameters
+
+`group_means()` shows how each cell mean is built up from the coefficients,
+and gives syntax that you can copy:
+
+```{r}
+group_means(fit.TG)
+```
+
+The names are `mu_` followed by the level number of each factor: `mu_12` is
+the mean of supplement 1 (OJ) with dose 2 (1 mg/day).
+
+## Step 3 – test the hypothesis with `iht()`
+
+We paste the definitions into the constraint syntax with `:=` and add the
+restrictions on the newly defined parameters:
+
+```{r}
+H1 <- '
+  mu_11 := .Intercept.
+  mu_12 := .Intercept. + dose1
+  mu_13 := .Intercept. + dose2
+  mu_21 := .Intercept. + suppVC
+  mu_22 := .Intercept. + suppVC + dose1 + suppVC.dose1
+  mu_23 := .Intercept. + suppVC + dose2 + suppVC.dose2
+
+  mu_11 < mu_12 < mu_13    # orange juice
+  mu_21 < mu_22 < mu_23    # ascorbic acid
+'
+
+out <- iht(fit.TG, constraints = H1)
+out
+```
+
+## Step 4 – interpret the results
+
+- **Type B** is not rejected (`r fmt_test(out, "B")`): the cell means are
+  ordered as expected.
+- **Type A** is rejected (`r fmt_test(out, "A")`).
+- Even **Type C** is rejected (`r fmt_test(out, "C", stat = "$t$")`): every
+  single step up in dose is supported, for both supplements.
+
+**Conclusion:** tooth length increases with the dose of vitamin C, both for
+orange juice and for ascorbic acid.
+
+## The same hypothesis with the GORIC
+
+In `goric()`, you can use the `mu_` names **directly**, without the `:=`
+definitions; they are added automatically. This makes it easy to compare
+several hypotheses. Suppose that a second theory says that orange juice is
+also better than ascorbic acid at the two lower doses:
+
+```{r}
+H1 <- ' mu_11 < mu_12 < mu_13; mu_21 < mu_22 < mu_23 '
+H2 <- ' mu_11 < mu_12 < mu_13; mu_21 < mu_22 < mu_23
+        mu_11 > mu_21; mu_12 > mu_22 '
+
+out.goric <- goric(fit.TG, hypotheses = list(H1 = H1, H2 = H2))
+out.goric
+```
+
+Both hypotheses fit the data equally well (the same log-likelihood): the
+sample means satisfy all restrictions of $H_2$. But $H_2$ is more specific and
+therefore has a smaller penalty. $H_2$ is `r ratio_gw(out.goric, "H2", "H1")`
+times more supported than $H_1$. Note that $H_2$ is *nested* in $H_1$: it
+contains all restrictions of $H_1$ plus two more. Then $H_2$ can never fit
+better than $H_1$, and the ratio of weights can never exceed
+$\exp(\text{penalty}_{H_1} - \text{penalty}_{H_2})$, here
+`r fmt_num(exp(out.goric$result$penalty[1] - out.goric$result$penalty[2]))`.
+See the
+[GORIC(A) guidelines](../vignettes/Guidelines_GORIC_output.Rmd) for how to
+interpret such overlapping hypotheses.

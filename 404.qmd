@@ -1,0 +1,7 @@
+---
+title: "Page not found"
+toc: false
+---
+
+Sorry, this page does not exist (anymore). The website has been renewed;
+try the [home page](/) or use the search function at the top.

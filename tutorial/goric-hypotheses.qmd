@@ -1,0 +1,152 @@
+---
+title: "Evaluating a set of hypotheses"
+description: "How to specify, compare and interpret theory-based hypotheses with goric(): safeguards, weights, post-hoc analysis and confidence intervals."
+---
+
+```{r}
+#| include: false
+source("_common.R")
+```
+
+This page explains the main choices when you use `goric()`, and how to read
+its output. We use the `AngerManagement` data: the decrease in aggression
+for four groups (no training, physical exercise, behavioral therapy, or
+both). See also [example 6](example6.qmd) of the tutorial.
+
+## Step 1 – formulate your hypotheses *before* looking at the data
+
+Each hypothesis is one theory, written in the
+[constraint syntax](syntax.qmd). Here, two theories:
+
+- $H_1$: physical exercise and behavioral therapy work equally well, and the
+  combination works best;
+- $H_2$: behavioral therapy works better than physical exercise, and the
+  combination works best.
+
+```{r}
+library(restriktor)
+
+fit <- lm(Anger ~ -1 + Group, data = AngerManagement)
+
+H1 <- ' GroupNo < GroupPhysical = GroupBehavioral < GroupBoth '
+H2 <- ' GroupNo < GroupPhysical < GroupBehavioral < GroupBoth '
+```
+
+The hypotheses are given to `goric()` as a **named list**. The names
+(`H1`, `H2`) are used in the output.
+
+## Step 2 – choose a safeguard
+
+The GORIC weights are *relative*: the best hypothesis in the set can still be
+a bad one. Therefore, `goric()` adds a **safeguard** hypothesis to the set.
+The argument `comparison` controls which one:
+
+| `comparison =` | Added to the set | Default when |
+|---|---|---|
+| `"complement"` | the complement of your hypothesis: all parameter values *not* in $H_1$ | you specify **one** hypothesis |
+| `"unconstrained"` | the unconstrained hypothesis: no restrictions at all | you specify **more than one** hypothesis |
+| `"none"` | nothing | never (use with care) |
+
+: {.striped}
+
+The **complement** is the most powerful safeguard: $H_1$ and its complement do
+not overlap, so the evidence for $H_1$ can become very large. The
+**unconstrained** hypothesis always fits at least as well as any other
+hypothesis, but it is penalized for its complexity. A theory-based hypothesis
+that is not even better than "no theory at all" is a **weak** hypothesis.
+
+## Step 3 – run goric()
+
+```{r}
+out <- goric(fit, hypotheses = list(H1 = H1, H2 = H2))
+out
+```
+
+## Step 4 – read the output
+
+For each hypothesis, the output shows:
+
+- **loglik**: the fit of the hypothesis (higher is better). The unconstrained
+  hypothesis always has the highest loglik;
+- **penalty**: the complexity (lower is a more specific hypothesis). For the
+  unconstrained model, the penalty equals the number of parameters (here 4
+  means + 1 variance);
+- **goric** = $-2 \times$ loglik $+ 2 \times$ penalty. Lower is better;
+- **goric.weights**: the relative support for each hypothesis in the set.
+  They add up to 1.
+
+The **ratio of two weights** tells you how much more support one hypothesis
+has than another. Here, $H_2$ has `r ratio_gw(out, "H2", "H1")` times more
+support than $H_1$, and `r ratio_gw(out, "H2", "unconstrained")` times more
+support than the unconstrained hypothesis. So $H_2$ is not weak, and it is the
+best hypothesis in the set.
+
+::: {.callout-tip}
+## Weights are not probabilities that a hypothesis is true
+A GORIC weight of `r fmt_num(gw(out)[["H2"]])` does not mean that $H_2$ is
+true with probability `r fmt_num(gw(out)[["H2"]])`. It is the support
+*relative to the other hypotheses in the set*. Adding or removing a
+hypothesis changes all weights; the ratio between two weights does not
+change.
+:::
+
+Also compare the **log-likelihood weights**. If the best hypothesis has
+about the same loglik as another hypothesis (here: $H_2$ and the unconstrained
+hypothesis), its extra support comes only from the penalty. The
+[guidelines article](../vignettes/Guidelines_GORIC_output.Rmd) explains how to
+interpret such situations.
+
+## More detail: summary()
+
+`summary()` gives all ratios of weights, also for the log-likelihood and
+penalty parts:
+
+```{r}
+summary(out)
+```
+
+## Post-hoc: the best hypothesis versus its complement
+
+When you specify several hypotheses, `goric()` also evaluates the best one
+against its complement. This shows how much evidence there is for the best
+hypothesis compared with *everything else*:
+
+```{r}
+out$posthoc
+```
+
+The **conditional error probability** is the probability, given the data,
+that choosing the best hypothesis over its complement is wrong. Since the best
+hypothesis was selected after seeing the data, this is exploratory information
+for future research, not a confirmatory result.
+
+## Uncertainty: goric_CI()
+
+The GORIC values and weights are estimates and depend on the sample.
+`goric_CI()` gives confidence intervals:
+
+```{r}
+set.seed(2026)
+goric_CI(out)
+```
+
+The intervals for the ratios can be wide, especially with small samples
+(here 10 persons per group). Report them together with the point estimates.
+
+## Small samples: GORICC
+
+With small samples relative to the number of parameters, use the
+small-sample correction with `type = "goricc"` (or `"goricac"` for the
+GORICA):
+
+```{r}
+goric(fit, hypotheses = list(H1 = H1, H2 = H2), type = "goricc")
+```
+
+## Interpreting the height of the support: benchmarks
+
+Is a ratio of 7 a lot? That depends on the sample size and the hypotheses.
+The `benchmark()` function compares your results with the results you would
+expect under a population with no effects and under a population like the
+one you observed. See the article
+[Guidelines for GORIC(A) benchmarks](../vignettes/Guidelines_GORIC-benchmarks.Rmd).

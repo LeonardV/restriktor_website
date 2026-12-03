@@ -1,0 +1,95 @@
+---
+title: "Before you start"
+description: "Introduction to the restriktor tutorial: informative hypothesis testing and model selection."
+---
+
+If you are new to restriktor, this is the place to start. restriktor offers
+two approaches to theory-based (informative) hypotheses, and this tutorial
+covers both:
+
+- **Hypothesis testing** with `iht()`: is the evidence strong enough to reject
+  the null hypothesis in favour of the hypothesized ordering, and are the data
+  in line with that ordering? The result is a set of *p*-values.
+- **Model selection** with `goric()`: which hypothesis in a set of
+  hypotheses (possibly including the complement or the unconstrained
+  hypothesis) is best supported by the data, and how much better? The result
+  is a set of GORIC(A) weights and ratios of weights.
+
+Both approaches start from the same fitted model and use the same
+[constraint syntax](syntax.qmd). Along the way, we hope to give you just
+enough information to get you started.
+
+## What you need
+
+- A recent version of R (4.0.0 or higher); see [Getting started](../gettingstarted.qmd).
+- Some familiarity with R helps, but you do not need to be an expert.
+  restriktor is designed for applied researchers. Good introductions are
+  [An Introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.html)
+  and [R for Data Science](https://r4ds.hadley.nz/).
+
+## Which approach should I use?
+
+The two approaches answer different questions, so the choice depends on your
+research question:
+
+| | Hypothesis testing (`iht()`) | Model selection (`goric()`) |
+|---|---|---|
+| Question | Can I reject the null hypothesis in favour of my hypothesis? | Which hypothesis is best supported, and by how much? |
+| Number of hypotheses | one informative hypothesis at a time | any set of hypotheses, compared simultaneously |
+| Result | *p*-values (Type A, B, C) | weights and ratios of support |
+| Models | `lm`, `rlm`, `glm`, `mlm` | the same, plus (with the GORICA) almost any model with estimates and a covariance matrix |
+
+: {.striped}
+
+In many examples in this tutorial we show both, so you can see how the
+results relate. A short discussion of the differences is on the
+[model selection page](goric.qmd).
+
+## Overview
+
+**Basics**
+
+1. [Installation](install.qmd)
+2. [Import your data](importdata.qmd)
+3. [The constraint syntax](syntax.qmd): how to write down your expectations
+
+**Hypothesis testing**
+
+4. [The `iht()` function](contest.qmd): informative hypothesis tests and how to interpret them
+5. [The `restriktor()` function](restriktor.qmd): restricted estimates and standard errors
+
+**Model selection**
+
+6. [Model selection with the GORIC(A)](goric.qmd): the `goric()` function
+7. [Specifying and evaluating hypotheses](goric-hypotheses.qmd): output, safeguards, post-hoc comparisons and benchmarks
+8. [The GORICA](gorica.qmd): model selection for (almost) any model
+
+**Examples**
+
+| | Example | What you learn | Approach |
+|---|---|---|---|
+| 1 | [Ordered means (ANOVA)](example1.qmd) | the basic workflow; Type A and B | both |
+| 2 | [Ordered adjusted means (ANCOVA)](example2.qmd) | covariates; why Type B matters | both |
+| 3 | [Ordered means with effect sizes](example3.qmd) | relevant differences with `sd` | both |
+| 4 | [Ordered regression coefficients](example4.qmd) | comparing standardized predictors | both |
+| 5 | [Ordered effects with interactions](example5.qmd) | new parameters with `:=`; robust estimation | both |
+| 6 | [From testing to model selection](example6.qmd) | comparing hypotheses with the GORIC | model selection |
+| 7 | [Count data (Poisson regression)](example7.qmd) | generalized linear models | both |
+| 8 | [Robust inference](example8.qmd) | robust standard errors, MM-estimation, bootstrap | both |
+| 9 | [Two factors and group means](example9.qmd) | `group_means()` in a two-way design | both |
+| 10 | [Missing data (FIML)](example10.qmd) | incomplete data | model selection |
+
+: {.striped}
+
+"Both" means that the example shows hypothesis testing with `iht()` as well
+as model selection with `goric()`.
+
+All examples use data that come with restriktor or R, so you can run every
+step yourself. The output on these pages is computed with the current
+version of restriktor.
+
+## Disclaimer
+
+restriktor is free, open-source software and comes without any warranty.
+If you find a bug, please report it on
+[GitHub](https://github.com/LeonardV/restriktor/issues).

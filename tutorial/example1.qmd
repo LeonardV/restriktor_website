@@ -1,0 +1,123 @@
+---
+title: "Ex. 1 – Ordered means (ANOVA)"
+description: "Test an expected ordering of four group means in a one-way ANOVA."
+---
+
+```{r}
+#| include: false
+source("_common.R")
+```
+
+## The research question
+
+The `ZelazoKolb1972` dataset (built into restriktor) contains the age in months
+at which 24 children started to walk. The children were in one of four groups:
+
+- **Active**: special walking exercises, 12 minutes per day, from age 1 week
+  for 7 weeks;
+- **Passive**: daily exercises, but not the special walking exercises;
+- **Control**: no exercises or other treatment, tested at 8 weeks;
+- **No**: checked weekly for progress only.
+
+The claim is that walking exercises reduce the mean age at which children
+start to walk. More exercise means walking at a younger age:
+
+$$
+H_1: \mu_{Active} \leq \mu_{Passive} \leq \mu_{Control} \leq \mu_{No}.
+$$
+
+![](/figures/orderedMeans.png){fig-alt="The four group means ordered from Active to No" width=80%}
+
+A classical ANOVA would test whether *any* of the means differ, followed by
+post-hoc tests. Testing $H_1$ directly answers the actual research question,
+with more power and without multiple testing.
+
+## Step 1 – load restriktor and look at the data
+
+```{r}
+library(restriktor)
+
+aggregate(Age ~ Group, data = ZelazoKolb1972, FUN = mean)
+```
+
+The sample means are in the expected order. The question is whether the
+evidence is strong enough.
+
+## Step 2 – fit the unrestricted model
+
+An ANOVA is a linear model. We remove the intercept (`-1`), so that each
+coefficient is a group mean:
+
+```{r}
+fit.ANOVA <- lm(Age ~ -1 + Group, data = ZelazoKolb1972)
+coef(fit.ANOVA)
+```
+
+## Step 3 – write the constraint syntax
+
+We use the coefficient names from step 2 (see [the constraint syntax](syntax.qmd)):
+
+```{r}
+myConstraints <- ' GroupActive < GroupPassive < GroupControl < GroupNo '
+```
+
+## Step 4 – test the informative hypothesis
+
+```{r}
+out <- iht(fit.ANOVA, constraints = myConstraints)
+out
+```
+
+## Step 5 – interpret the results
+
+We follow the [two-step approach](contest.qmd#how-to-interpret-the-results):
+
+- **Type B** is not rejected (`r fmt_test(out, "B")`): the data are in line
+  with the ordering. In fact, the test statistic is 0, because the sample means
+  are already in the hypothesized order.
+- **Type A** is rejected (`r fmt_test(out, "A")`): the means are not all
+  equal; there is an effect in the expected direction.
+
+**Conclusion:** the data support the hypothesis that walking exercises are
+associated with a lower age at which children start to walk.
+
+Note that **Type C** is not significant (`r fmt_test(out, "C", stat = "$t$")`).
+So we cannot claim that *every* difference between adjacent groups is
+strictly positive. With only six children per group, that would require much
+stronger evidence.
+
+## Optional – the restricted estimates
+
+```{r}
+restr.ANOVA <- restriktor(fit.ANOVA, constraints = myConstraints)
+summary(restr.ANOVA)
+```
+
+## Model selection with the GORIC
+
+With [model selection](goric.qmd), we do not test against a null hypothesis.
+Instead, we compare $H_1$ with its **complement**: all orderings of the four
+means that are *not* in line with $H_1$.
+
+```{r}
+out.goric <- goric(fit.ANOVA, hypotheses = list(H1 = myConstraints),
+                   comparison = "complement")
+summary(out.goric)
+```
+
+$H_1$ has a GORIC weight of `r fmt_num(gw(out.goric)[["H1"]])`, so it is
+`r ratio_gw(out.goric, "H1", "complement")` times more supported than its
+complement. The log-likelihoods of both hypotheses are close, because some
+sample means are close to each other (for example, Passive and Control).
+Most of the difference comes from the penalty, which is smaller for $H_1$
+because it is the more specific hypothesis.
+
+Both approaches lead to the same conclusion: the data support $H_1$. The
+GORIC adds *how much* support there is, relative to the alternative.
+
+## What next?
+
+- Are the differences between the groups also *relevant*? See
+  [example 3](example3.qmd).
+- Compare several competing hypotheses with the GORIC: see
+  [example 6](example6.qmd) and [the model selection tutorial](goric.qmd).

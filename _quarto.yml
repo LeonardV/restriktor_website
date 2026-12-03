@@ -1,0 +1,119 @@
+project:
+  type: website
+  output-dir: _site
+  # Haalt de vignettes uit de restriktor-pakketrepo op (zie scripts/).
+  pre-render: scripts/fetch-vignettes.sh
+  resources:
+    - .htaccess
+    - assets/fonts/*
+
+execute:
+  # Code wordt bij elke build opnieuw uitgevoerd met de geïnstalleerde
+  # restriktor-versie, zodat output altijd klopt met het pakket.
+  freeze: false
+  warning: false
+  message: false
+
+knitr:
+  opts_chunk:
+    comment: ""
+
+website:
+  title: "restriktor"
+  site-url: https://restriktor.org
+  description: "restriktor – constrained statistical inference in R"
+  favicon: assets/favicon.ico
+  page-navigation: true
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    logo: assets/logo.png
+    logo-alt: "restriktor logo"
+    title: "restriktor"
+    left:
+      - text: "Why restriktor?"
+        href: why/index.qmd
+      - text: "Getting started"
+        href: gettingstarted.qmd
+      - text: "Tutorial"
+        menu:
+          - text: "Before you start"
+            href: tutorial/index.qmd
+          - text: "---"
+          - text: "Hypothesis testing with iht()"
+            href: tutorial/contest.qmd
+          - text: "Model selection with goric()"
+            href: tutorial/goric.qmd
+          - text: "---"
+          - text: "Examples"
+            href: tutorial/example1.qmd
+      - text: "Articles"
+        href: articles.qmd
+      - text: "References"
+        href: references/index.qmd
+      - text: "Version history"
+        href: history/index.qmd
+      - text: "About"
+        href: about.qmd
+    right:
+      - icon: github
+        href: https://github.com/LeonardV/restriktor
+        aria-label: "restriktor on GitHub"
+      - text: "CRAN"
+        href: https://cran.r-project.org/package=restriktor
+  sidebar:
+    - id: tutorial
+      title: "Tutorial"
+      style: docked
+      contents:
+        - section: "Basics"
+          contents:
+            - tutorial/index.qmd
+            - tutorial/install.qmd
+            - tutorial/importdata.qmd
+            - tutorial/syntax.qmd
+        - section: "Hypothesis testing"
+          contents:
+            - tutorial/contest.qmd
+            - tutorial/restriktor.qmd
+        - section: "Model selection"
+          contents:
+            - tutorial/goric.qmd
+            - tutorial/goric-hypotheses.qmd
+            - tutorial/gorica.qmd
+        - section: "Examples"
+          contents:
+            - tutorial/example1.qmd
+            - tutorial/example2.qmd
+            - tutorial/example3.qmd
+            - tutorial/example4.qmd
+            - tutorial/example5.qmd
+            - tutorial/example6.qmd
+            - tutorial/example7.qmd
+            - tutorial/example8.qmd
+            - tutorial/example9.qmd
+            - tutorial/example10.qmd
+    - id: articles
+      title: "Articles"
+      style: docked
+      contents:
+        - articles.qmd
+        # Automatisch: elke vignette uit de pakketrepo verschijnt hier.
+        - auto: "vignettes/*.Rmd"
+  page-footer:
+    left: "© Leonard Vanbrabant & Rebecca M. Kuiper · [GPL (≥ 2)](https://www.gnu.org/licenses/)"
+    right: "[info@restriktor.org](mailto:info@restriktor.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, assets/theme.scss]
+    css: assets/styles.css
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    code-overflow: scroll
+    highlight-style: github
+    html-math-method: mathjax
+    link-external-newwindow: true

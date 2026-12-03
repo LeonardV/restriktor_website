@@ -1,0 +1,134 @@
+---
+title: "The iht() function"
+description: "Informative hypothesis tests: Type A, B, C and the global test, and how to interpret them."
+---
+
+```{r}
+#| include: false
+source("_common.R")
+```
+
+The `iht()` function (**i**nformative **h**ypothesis **t**esting) tests your
+restrictions. You can give it a fitted model plus constraint syntax, or a fitted
+`restriktor()` object; then the constraints are taken from that object:
+
+```{r}
+#| eval: false
+iht(fit, constraints = myConstraints)   # fitted lm/glm/rlm + syntax
+iht(restr)                              # fitted restriktor object
+```
+
+## The hypothesis tests
+
+An informative hypothesis $H_I$ such as $\mu_1 \leq \mu_2 \leq \mu_3$ cannot be
+evaluated with one classical test. restriktor therefore offers several tests,
+each answering a different question:
+
+| Test | Null hypothesis | Alternative | Question |
+|---|---|---|---|
+| **Type A** | all restrictions are equalities ($\mu_1 = \mu_2 = \mu_3$) | $H_I$, at least one strict inequality | Is there an effect in the expected direction? |
+| **Type B** | $H_I$ holds | not $H_I$ (unrestricted) | Are the data in line with $H_I$? |
+| **Type C** | at least one restriction is false or active | all restrictions strictly true | Is every single restriction supported? |
+| **Global** | all parameters equal (incl. those not in $H_I$) | $H_I$ | Like Type A, analogous to the classical overall *F*-test |
+
+: {.striped}
+
+## How to interpret the results
+
+The most common way to evaluate an informative hypothesis combines **Type B**
+and **Type A**:
+
+1. **First Type B.** If Type B is *rejected*, the data are not in line with
+   your hypothesis: stop here, the hypothesis is not supported (whatever
+   Type A says).
+2. **Then Type A.** If Type B is *not* rejected and Type A *is* rejected,
+   this is evidence for your informative hypothesis.
+3. If neither is rejected, the data are in line with the hypothesis, but there
+   is not enough evidence against the null hypothesis of no effect.
+
+| Type B rejected? | Type A rejected? | Conclusion |
+|:---:|:---:|---|
+| no | yes | support for the informative hypothesis |
+| no | no | no (convincing) effect; inconclusive |
+| yes | yes or no | informative hypothesis not supported |
+
+: {.striped}
+
+::: {.callout-important}
+## A significant Type A test alone is not enough
+Type A has its power concentrated in the direction of your hypothesis, but
+rejecting it does not mean that the hypothesis is true: the effect can also be
+in another direction. Always look at Type B as well. [Example 2](example2.qmd)
+shows such a case.
+:::
+
+Since the two tests are applied to the same data, restriktor also reports a
+**joint** test of Type A and Type B (Wolak, 1989), and the function
+`iht_joint()` gives a combined decision rule. See the article
+[Joint Type A and Type B testing](../vignettes/joint-tests.Rmd).
+
+**Type C** is the strictest: it only rejects if *every* restriction is
+strictly supported. It is based on the intersection-union principle and a
+one-sided *t*-distribution. Its power can be low with many restrictions, and it
+is only meaningful without equality restrictions.
+
+## Example
+
+We use the walking data and leave out the control group:
+
+```{r}
+DATA <- subset(ZelazoKolb1972, Group != "Control")
+
+myConstraints <- ' GroupActive < GroupPassive < GroupNo '
+
+fit.ANOVA <- lm(Age ~ -1 + Group, data = DATA)
+out <- iht(fit.ANOVA, constraints = myConstraints)
+out
+```
+
+By default, all tests are shown. Type B is not rejected (`r fmt_test(out, "B")`),
+so the data are in line with the hypothesis. Type A is
+`r ifelse(out$A$pvalue < .05, "rejected", "not rejected")` (`r fmt_test(out, "A")`),
+`r ifelse(out$A$pvalue < .05 & out$B$pvalue >= .05, "which provides evidence that the age at which children start to walk decreases with the amount of exercise.", "so there is not enough evidence for an effect in the expected direction.")`
+
+## A single test in detail
+
+With `type`, you get one test with more detail, such as the estimates under
+the null and the alternative hypothesis:
+
+```{r}
+iht(fit.ANOVA, constraints = myConstraints, type = "A")
+```
+
+## Test statistics
+
+The argument `test` chooses the test statistic:
+
+| Model | `test = "F"` (default) | other options |
+|---|---|---|
+| `lm` | F-bar statistic | `"LRT"`, `"score"` |
+| `glm` | F-bar statistic | `"LRT"`, `"score"` |
+| `rlm` | robust likelihood-ratio type statistic | `"Wald"`, `"score"` |
+
+The *p*-values of Type A, B and the global test are based on a mixture of
+F-distributions (F-bar). For equality restrictions only, the usual *F*-,
+Wald- or score test is computed.
+
+## Bootstrapped p-values
+
+Instead of the F-bar distribution, *p*-values can be computed with a
+parametric or a model-based bootstrap. This is useful, for example, for small
+samples with non-normal residuals:
+
+```{r}
+#| eval: false
+iht(fit.ANOVA, constraints = myConstraints, type = "A",
+    boot = "model.based", R = 9999, seed = 123)
+```
+
+## Structural equation models
+
+For lavaan models, the function `conTestD()` tests inequality-restricted
+hypotheses with a (double) bootstrap. To compare theory-based hypotheses in a
+lavaan model, use the GORICA; see the article
+[GORICA in a lavaan model](../vignettes/Tutorial_GORICA_restriktor_lavaan.Rmd).

@@ -1,0 +1,58 @@
+---
+title: "Installation"
+---
+
+```{r}
+#| include: false
+library(restriktor)
+```
+
+restriktor is available on CRAN. To install restriktor, start up R and type:
+
+```r
+install.packages("restriktor")
+```
+
+The latest development version can be installed from GitHub:
+
+```r
+# install.packages("remotes")
+remotes::install_github("LeonardV/restriktor")
+```
+
+You can check if the installation was successful by typing
+
+```r
+library(restriktor)
+```
+
+When the package is loaded, a startup message is displayed showing the
+version number:
+
+```{r}
+#| echo: false
+#| message: true
+library(restriktor)
+```
+
+If you see this message, you are ready to start.
+
+## Optional packages
+
+Some features use other packages, which are not installed automatically:
+
+| Package | Needed for |
+|---|---|
+| **sandwich** | heteroskedasticity-robust standard errors (`se = "HC3"` etc.) |
+| **MASS** | robust MM-estimation with `rlm()` (installed with R) |
+| **metafor** | evidence synthesis with meta-analysis objects |
+
+```r
+install.packages(c("sandwich", "metafor"))
+```
+
+## Help in R
+
+Every function has a help page with all arguments and examples, for example
+`?restriktor`, `?iht` or `?goric`. The articles (vignettes) are available with
+`browseVignettes("restriktor")`.

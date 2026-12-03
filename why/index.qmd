@@ -1,0 +1,78 @@
+---
+title: "Why use restriktor?"
+description: "Features of restriktor: a simple constraint syntax, support for many model types, robust inference and GORIC(A) model selection."
+---
+
+restriktor has been developed for applied researchers. We have tried to create
+an easy-to-use program with all the tools and output needed to answer
+substantive research questions that involve order restrictions. restriktor is
+open source: the R code is no black box and is
+[available on GitHub](https://github.com/LeonardV/restriktor).
+
+## Simple constraint syntax
+
+Constraints are specified with a short text-based description. In R,
+categorical predictors are represented by *factors*. For a factor `Group` with
+levels `Low`, `Medium` and `High`, the constraints are specified using the
+factor name followed by the level names:
+
+```r
+myConstraints1 <- ' GroupLow < GroupMedium < GroupHigh '
+```
+
+For continuous predictors, you simply use the variable names. For a regression
+model with the predictors `Depression`, `Loneliness` and `Selfesteem`:
+
+```r
+myConstraints2 <- ' Depression > 0
+                    Loneliness > 0
+                    Selfesteem < 0 '
+```
+
+See the [constraint syntax](../tutorial/syntax.qmd) page for all options.
+
+## Inequality and/or equality constraints
+
+restriktor supports inequality constraints, equality constraints, or a
+combination of both:
+
+```r
+myConstraints3 <- ' GroupLow = GroupMedium = GroupHigh '
+myConstraints4 <- ' GroupLow = GroupMedium < GroupHigh '
+```
+
+## Two approaches: testing and model selection
+
+- **Informative hypothesis testing** with `iht()`: global, Type A, Type B and
+  Type C tests, with F/Wald, score and likelihood-ratio statistics, and
+  parametric or model-based bootstrapped p-values. With `iht_joint()`, Type A
+  and Type B can be evaluated jointly.
+- **Model selection** with `goric()`: evaluate a set of theory-based
+  hypotheses against each other (or against their complement) using the
+  GORIC, its approximation GORICA, and their small-sample versions. See the
+  [model selection tutorial](../tutorial/goric.qmd).
+
+## Many model types
+
+| Model | Testing (`restriktor()`, `iht()`) | Model selection (`goric()`) |
+|---|:---:|:---:|
+| Linear model (`lm`) | ✓ | ✓ |
+| Robust M/MM-estimation (`rlm`, MASS) | ✓ | ✓ |
+| Generalized linear model (`glm`) | ✓ | ✓ |
+| Multivariate linear model (`mlm`) | ✓ | ✓ |
+| Structural equation models (`lavaan`) | | ✓ |
+| Mixed models (`lmer`, `glmer`, `nlmer`; lme4) | | ✓ |
+| Meta-analysis (`rma`; metafor) | | ✓ |
+| Time series (`arima`, `arme`) | | ✓ |
+| Any estimates + covariance matrix | | ✓ |
+
+: Supported models (overview; see the function documentation for details). {.striped}
+
+## Robust inference
+
+Data in the behavioural and social sciences often show some form of
+heteroskedasticity. restriktor can compute various types of
+heteroskedasticity-robust standard errors (via the sandwich package), as well
+as standard and model-based bootstrapped standard errors. For outlying
+observations, robust M- and MM-estimation of the linear model is supported
+(Tukey's biweight function).

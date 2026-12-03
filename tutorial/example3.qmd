@@ -1,0 +1,97 @@
+---
+title: "Ex. 3 – Ordered means with effect sizes"
+description: "Test whether ordered group differences are at least a small effect (Cohen's d)."
+---
+
+```{r}
+#| include: false
+source("_common.R")
+fit.ANOVA <- lm(Age ~ -1 + Group, data = ZelazoKolb1972)
+```
+
+## The research question
+
+In [example 1](example1.qmd) we found support for the hypothesis that more
+walking exercise is associated with a lower age at which children start to
+walk:
+
+$$
+H_1: \mu_{Active} \leq \mu_{Passive} \leq \mu_{Control} \leq \mu_{No}.
+$$
+
+A significant result does not mean that the differences are *relevant*. A
+natural next question is: is each difference at least a **small effect**?
+For that, we use Cohen's *d*: the difference between two means divided by the
+pooled within-group standard deviation $\sigma$. Cohen considered 0.2, 0.5 and
+0.8 as small, medium and large effects. The hypothesis becomes:
+
+$$
+H_1^{d}:\quad
+\frac{\mu_{Passive} - \mu_{Active}}{\sigma} \geq 0.2,\quad
+\frac{\mu_{Control} - \mu_{Passive}}{\sigma} \geq 0.2,\quad
+\frac{\mu_{No} - \mu_{Control}}{\sigma} \geq 0.2.
+$$
+
+## Step 1 – fit the unrestricted model
+
+```{r}
+library(restriktor)
+fit.ANOVA <- lm(Age ~ -1 + Group, data = ZelazoKolb1972)
+```
+
+## Step 2 – write the constraint syntax with `sd`
+
+In the constraint syntax, `sd` stands for the residual standard deviation of
+the model. In an ANOVA, that is exactly the pooled within-group standard
+deviation of Cohen's *d* (here `r fmt_num(sigma(fit.ANOVA), 3)`):
+
+```{r}
+H1d <- ' GroupPassive - GroupActive  > 0.2*sd
+         GroupControl - GroupPassive > 0.2*sd
+         GroupNo      - GroupControl > 0.2*sd '
+```
+
+You could also write `(GroupPassive - GroupActive)/sd > 0.2`; that is the
+same restriction.
+
+## Step 3 – test the hypothesis
+
+```{r}
+out <- iht(fit.ANOVA, constraints = H1d)
+out
+```
+
+restriktor reports which value it used for `sd`. In the constraint matrix you
+can see that each difference must now be at least
+0.2 × `r fmt_num(sigma(fit.ANOVA), 3)` = `r fmt_num(0.2*sigma(fit.ANOVA), 3)`
+months (the `rhs` column).
+
+## Step 4 – interpret the results
+
+- **Type B** is not rejected (`r fmt_test(out, "B")`): the data are in line
+  with $H_1^{d}$.
+- **Type A** is not rejected (`r fmt_test(out, "A")`). Here, the null
+  hypothesis of Type A is that all differences are *exactly* 0.2 standard
+  deviations.
+
+**Conclusion:** the means are ordered as expected (example 1), but with these
+data we cannot conclude that each difference between adjacent groups is at
+least a small effect. With six children per group, the sample is simply too
+small to show that.
+
+::: {.callout-tip}
+## Why include effect sizes?
+With a large sample, even tiny, practically irrelevant differences are
+significant. Including a minimally relevant effect size in the hypothesis
+protects you against such conclusions.
+:::
+
+## The same idea with the GORIC
+
+Effect sizes can also be used in the hypotheses of `goric()`. Then you
+evaluate, for example, the support for "at least small differences" against
+its complement:
+
+```{r}
+goric(fit.ANOVA, hypotheses = list(H1d = H1d))
+```

@@ -1,0 +1,20 @@
+---
+title: "Articles"
+description: "In-depth tutorials and guidelines for restriktor."
+listing:
+  contents: "vignettes/*.Rmd"
+  type: table
+  fields: [title, author]
+  sort: title
+  field-display-names:
+    title: "Article"
+    author: "Author(s)"
+  filter-ui: false
+  sort-ui: false
+toc: false
+---
+
+These articles are the vignettes of the restriktor package. They are taken
+directly from the [package source](https://github.com/LeonardV/restriktor/tree/master/vignettes),
+so they always match the current version. You can also read them in R with
+`browseVignettes("restriktor")`.

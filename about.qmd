@@ -1,0 +1,33 @@
+---
+title: "About"
+---
+
+## Who wrote restriktor?
+
+restriktor is developed by [Leonard Vanbrabant](https://informative-hypotheses.sites.uu.nl/)
+and [Rebecca M. Kuiper](https://www.uu.nl/staff/rmkuiper). Rebecca Kuiper is the
+author of the `goric()` and `evSyn()` functions.
+
+## Contributors and thanks
+
+Since the start of the project, several people have provided valuable code,
+feedback, comments and suggestions:
+
+- **Yves Rosseel**, for feedback on the R code. restriktor uses the
+  `lavParseModelString()` and `lav_constraints_parse()` functions, which are
+  native [lavaan](https://lavaan.ugent.be) functions.
+- **Aleksandra Dacko**, for R code dealing with constraints of the form
+  `x1 < x2 < x3` and equality constraints of the form `=`.
+- **Herbert Hoijtink**, for debugging the initial versions.
+- **Rens van de Schoot**, for providing feedback.
+- **Jeroen de Laat**, for the CSS of the original website ([Swif](http://swif.nl)).
+
+## License
+
+The restriktor package is licensed under the
+[GNU General Public License](https://www.gnu.org/licenses/), version 2 or higher.
+
+## Contact
+
+- E-mail: [info@restriktor.org](mailto:info@restriktor.org)
+- Bugs and feature requests: [GitHub issues](https://github.com/LeonardV/restriktor/issues)

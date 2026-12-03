@@ -1,0 +1,133 @@
+---
+pagetitle: "restriktor – constrained statistical inference"
+description: "restriktor is an R package for testing and evaluating theory-based hypotheses with equality and inequality restrictions on parameters."
+toc: false
+page-layout: full
+---
+
+::: {.hero}
+![](assets/logo.png){fig-alt="restriktor logo"}
+
+<h1 class="wordmark">restriktor</h1>
+
+<p class="tagline">Constrained statistical inference in R</p>
+
+[Get started](gettingstarted.qmd){.btn .btn-restriktor .btn-lg}
+[Hypothesis testing](tutorial/contest.qmd){.btn .btn-outline-secondary .btn-lg}
+[Model selection](tutorial/goric.qmd){.btn .btn-outline-secondary .btn-lg}
+:::
+
+::: {.grid}
+::: {.g-col-12 .g-col-lg-8}
+
+## What is restriktor?
+
+Many researchers have specific expectations about the relations between
+parameters, such as means or regression coefficients. These expectations can
+often be expressed as order (inequality) restrictions, for example
+$\mu_1 \leq \mu_2 \leq \mu_3$. Such hypotheses are called *informative
+hypotheses*.
+
+restriktor makes it easy to **test** such theory-based hypotheses and to
+**compare** them, in (generalized) linear models and beyond. Incorporating your
+expectations directly in the analysis has clear benefits:
+
+- you test the hypothesis you are actually interested in;
+- substantially more power than classical tests;
+- no need for post-hoc tests and no inflated type I error rate.
+
+restriktor offers two complementary approaches:
+
+::::: {.feature-grid}
+::: {.feature}
+### Hypothesis testing
+*Is the evidence strong enough to reject the null hypothesis in favour of my
+ordering?* Order-constrained estimation and testing with `restriktor()` and
+`iht()`: F-bar, Wald, score and likelihood-ratio tests, robust and
+bootstrapped inference. Gives *p*-values.
+[Hypothesis testing →](tutorial/contest.qmd)
+:::
+::: {.feature}
+### Model selection
+*Which of my hypotheses is best supported by the data, and how much better?*
+Compare a set of theory-based hypotheses, or one hypothesis against its
+complement, with the GORIC(A) in `goric()`. Combine evidence over studies with
+`evSyn()`. Gives weights and ratios of support.
+[Model selection →](tutorial/goric.qmd)
+:::
+:::::
+
+## A first example
+
+The dataset `ZelazoKolb1972` contains the age (in months) at which infants
+start to walk, for four treatment groups. The expectation is that walking
+exercises reduce the mean age at which a child starts to walk:
+
+![Order-constrained means in an ANOVA layout](figures/orderedMeans.png){fig-alt="Four ordered group means" width=70%}
+
+```{r}
+library(restriktor)
+
+# constraints use the factor name followed by the level names
+myConstraints <- ' GroupActive < GroupPassive < GroupControl < GroupNo '
+
+# fit the unrestricted model; -1 removes the intercept so that the
+# coefficients are the group means
+fit.ANOVA <- lm(Age ~ -1 + Group, data = ZelazoKolb1972)
+
+# hypothesis testing: test the informative hypothesis
+iht(fit.ANOVA, constraints = myConstraints)
+```
+
+The Type B test is not rejected and the Type A test is rejected: the data
+support the ordering. With model selection, we compare the same hypothesis
+with its complement, that is, with all orderings that are *not* in line with
+it:
+
+```{r}
+#| message: false
+# model selection: the hypothesis versus its complement
+goric(fit.ANOVA, hypotheses = list(H1 = myConstraints),
+      comparison = "complement")
+```
+
+See [example 1](tutorial/example1.qmd) for a step-by-step explanation of both
+approaches.
+
+:::
+::: {.g-col-12 .g-col-lg-4}
+
+## News
+
+<ul class="news-list">
+<li><span class="date">12-2026</span> restriktor 0.7 (development version) is available on GitHub, with `iht_joint()`, FIML for missing data, `group_means()`, `goric_posthoc()` and `goric_CI()`. [What's new?](history/index.qmd#series-07)</li>
+<li><span class="date">11-06-2026</span> restriktor 0.6-50 released on CRAN. [What's new?](history/index.qmd#series-06)</li>
+<li><span class="date">05-02-2026</span> restriktor 0.6-30 released on CRAN.</li>
+<li><span class="date">19-12-2024</span> restriktor 0.6-10 released on CRAN.</li>
+<li><span class="date">11-09-2024</span> restriktor 0.5-90 released on CRAN.</li>
+</ul>
+
+[Full version history →](history/index.qmd)
+
+## Install
+
+```{r}
+#| eval: false
+# release version from CRAN
+install.packages("restriktor")
+
+# development version (0.7) from GitHub
+remotes::install_github("LeonardV/restriktor")
+```
+
+## Citation
+
+If you use restriktor, please cite the package. In R, type:
+
+```{r}
+#| eval: false
+citation("restriktor")
+```
+
+:::
+:::

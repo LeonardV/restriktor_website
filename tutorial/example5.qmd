@@ -1,0 +1,141 @@
+---
+title: "Ex. 5 – Ordered effects with interactions"
+description: "Define new parameters with := and test an ordering of conditional effects, with robust MM-estimation."
+---
+
+```{r}
+#| include: false
+source("_common.R")
+```
+
+## The research question
+
+The `Burns` dataset contains (simulated) data of 278 mothers of children with
+burns. The outcome is the mother's post-traumatic stress symptoms (**PTSS**).
+The predictors are the child's **gender** (0 = boy, 1 = girl) and **age**, the
+percentage of total body surface area that was burned (**TBSA**), and the
+mother's feelings of **guilt** and **anger** about the burn event (both 0–4).
+
+The hypothesis is that the **gender effect** (the difference in PTSS between
+mothers of girls and boys) increases for higher levels of guilt, anger and
+TBSA. To make this concrete, we compute the gender effect at three settings:
+
+| Setting | guilt | anger | TBSA |
+|---|---|---|---|
+| small | 0 | 0 | 1 |
+| medium (means) | 2.02 | 2.06 | 8.35 |
+| large | 4 | 4 | 20 |
+
+In a model with interactions between gender and the three variables, the
+gender effect at a given setting is
+
+$$
+\text{effect} = \beta_{gender} + \beta_{gender \times guilt}\cdot guilt
++ \beta_{gender \times anger}\cdot anger + \beta_{gender \times TBSA}\cdot TBSA,
+$$
+
+and the hypothesis is
+
+$$
+H_1: \text{smallEffect} \leq \text{mediumEffect} \leq \text{largeEffect}.
+$$
+
+## Step 1 – fit a robust model
+
+Outlier diagnostics showed 13 outliers (robust Mahalanobis distances larger
+than the 99.5% quantile of a $\chi^2_8$ distribution). We therefore use robust
+MM-estimation with `rlm()` from the MASS package:
+
+```{r}
+library(restriktor)
+library(MASS)
+
+fit.burns <- rlm(PTSS ~ gender*guilt + gender*anger + gender*TBSA + age,
+                 data = Burns, method = "MM")
+names(coef(fit.burns))
+```
+
+The `*` operator adds both the main effects and the interaction.
+
+## Step 2 – define the effects with `:=`
+
+With the `:=` operator we define new parameters as functions of the model
+parameters, and then restrict these new parameters. In the syntax, the colon
+of an interaction is replaced by a dot (`gender:guilt` becomes
+`gender.guilt`):
+
+```{r}
+H1 <- ' smallEffect  := gender + 0*gender.guilt    + 0*gender.anger    + 1*gender.TBSA
+        mediumEffect := gender + 2.02*gender.guilt + 2.06*gender.anger + 8.35*gender.TBSA
+        largeEffect  := gender + 4*gender.guilt    + 4*gender.anger    + 20*gender.TBSA
+
+        smallEffect < mediumEffect
+        mediumEffect < largeEffect '
+```
+
+## Step 3 – the restricted estimates
+
+```{r}
+restr.burns <- restriktor(fit.burns, constraints = H1)
+summary(restr.burns)
+```
+
+The defined parameters are shown at the bottom of the coefficient table, with
+standard errors computed with the delta method.
+
+## Step 4 – test the hypothesis
+
+```{r}
+out <- iht(restr.burns)
+out
+```
+
+## Step 5 – interpret the results
+
+- **Type B** is not rejected (`r fmt_test(out, "B")`): the three gender
+  effects are in the hypothesized order.
+- **Type A** is rejected (`r fmt_test(out, "A")`).
+
+**Conclusion:** the data support the hypothesis that the difference in PTSS
+between mothers of girls and boys increases with higher levels of guilt,
+anger and TBSA.
+
+## Model selection with the GORIC
+
+`goric()` also works for robust linear models and with the `:=` operator. We
+compare $H_1$ with its complement:
+
+```{r}
+out.goric <- goric(fit.burns, hypotheses = list(H1 = H1),
+                   comparison = "complement")
+out.goric$result
+```
+
+$H_1$ is only `r ratio_gw(out.goric, "H1", "complement")` times more
+supported than its complement. This is not in conflict with the test result.
+Type A compares $H_1$ with the null hypothesis that
+the three gender effects are *equal*. The GORIC compares $H_1$ with all
+other patterns of the three effects, and the log-likelihoods of $H_1$
+(`r fmt_num(out.goric$result$loglik[1])`) and its complement
+(`r fmt_num(out.goric$result$loglik[2])`) are close. So, there is clear
+evidence that the three gender effects are not equal, but only weak evidence
+that they increase in the hypothesized order. See [hypothesis testing or model selection?](goric.qmd#hypothesis-testing-or-model-selection)
+
+## Why robust estimation matters here
+
+What if we had ignored the outliers and used ordinary least squares?
+
+```{r}
+fit.ols <- lm(PTSS ~ gender*guilt + gender*anger + gender*TBSA + age, data = Burns)
+out.ols <- iht(fit.ols, constraints = H1)
+```
+
+```{r}
+#| include: false
+ols_sig <- out.ols$A$pvalue < .05
+```
+
+With OLS, Type A gives `r fmt_test(out.ols, "A")`, so the null hypothesis
+`r ifelse(ols_sig, "is also rejected", "is **not** rejected")`.
+`r ifelse(ols_sig, "", "Ignoring the outliers would have led to a different conclusion.")`
+See also [example 8](example8.qmd) for more about robust inference.

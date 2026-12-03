@@ -1,0 +1,54 @@
+---
+title: "Getting started"
+description: "Install R and restriktor and run your first analysis."
+---
+
+## 1. Install R
+
+restriktor is an R package, so you need a recent version of R (4.0.0 or
+higher). You can download R from [CRAN](https://cran.r-project.org/).
+We recommend using an editor such as [RStudio](https://posit.co/download/rstudio-desktop/)
+or [Positron](https://positron.posit.co/).
+
+## 2. Install restriktor
+
+Start R and type:
+
+```{r}
+#| eval: false
+install.packages("restriktor")
+```
+
+The development version can be installed from GitHub:
+
+```{r}
+#| eval: false
+# install.packages("remotes")
+remotes::install_github("LeonardV/restriktor")
+```
+
+## 3. Check the installation
+
+Load the package and run a small example:
+
+```{r}
+library(restriktor)
+
+constraints <- ' GroupActive  < GroupPassive
+                 GroupPassive < GroupControl
+                 GroupControl < GroupNo '
+
+fit.ANOVA   <- lm(Age ~ -1 + Group, data = ZelazoKolb1972)
+restr.ANOVA <- restriktor(fit.ANOVA, constraints = constraints)
+summary(restr.ANOVA)
+```
+
+If you see this output, everything is set up and ready.
+
+## 4. Next steps
+
+- New to restriktor? Start with the [tutorial](tutorial/index.qmd), which
+  explains both approaches and when to use which.
+- Want to test one informative hypothesis? Go to [hypothesis testing with `iht()`](tutorial/contest.qmd).
+- Want to compare several theory-based hypotheses? Go to [model selection with `goric()`](tutorial/goric.qmd).
+- Looking for in-depth guides? See the [articles](articles.qmd).

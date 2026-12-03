@@ -1,0 +1,29 @@
+/*-- scss:defaults --*/
+// Huisstijlkleuren van restriktor.org
+$restriktor-green: #8fb339;
+$restriktor-dark:  #4b5842;
+
+$primary:            $restriktor-dark;
+$link-color:         #5a7d1f;   // donkerder groen: voldoende contrast op wit
+$navbar-bg:          $restriktor-dark;
+$navbar-fg:          #ffffff;
+$navbar-hl:          $restriktor-green;
+$footer-bg:          #f6f8f2;
+$code-color:         $restriktor-dark;
+$font-family-sans-serif: "Source Sans Pro", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+/*-- scss:rules --*/
+.navbar-brand .navbar-title {
+  font-family: "Capture it", sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: .03em;
+}
+.navbar-logo { max-height: 30px; filter: brightness(0) invert(1); }
+
+h1, h2, h3 { color: $restriktor-dark; }
+h2 { border-bottom: 2px solid lighten($restriktor-green, 30%); padding-bottom: .2em; }
+
+.sidebar-item-section > .sidebar-item-container .sidebar-item-text { color: $restriktor-dark; font-weight: 600; }
+
+// Callouts in huisstijl
+.callout-note { border-left-color: $restriktor-green !important; }

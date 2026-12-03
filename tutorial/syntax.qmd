@@ -1,0 +1,178 @@
+---
+title: "The constraint syntax"
+description: "How to write equality and inequality restrictions in restriktor."
+---
+
+```{r}
+#| include: false
+source("_common.R")
+```
+
+The heart of restriktor is the **constraint syntax**: a short text in which you
+write down your expectations about the parameters of a model. The same syntax is
+used for the `constraints` argument of `restriktor()` and `iht()`, and for the
+`hypotheses` argument of `goric()`.
+
+The syntax is always a character string enclosed in **single quotes**, and the
+restrictions are always about the **parameters** of the fitted model (for
+example group means or regression coefficients), not about the raw data.
+
+## Step 1: find the parameter names
+
+You can only use the names of the model parameters. The easiest way to find
+them is to fit the unrestricted model and ask for the names of the coefficients:
+
+```{r}
+fit <- lm(Age ~ -1 + Group, data = ZelazoKolb1972)
+names(coef(fit))
+```
+
+A categorical predictor (a *factor* in R) gives one parameter per level: the
+name of the factor followed by the name of the level (`Group` + `Active`
+becomes `GroupActive`). For a continuous predictor, the parameter has the same
+name as the variable.
+
+::: {.callout-tip}
+## Remove the intercept for group means
+With `-1` in the model formula, the intercept is removed and every coefficient
+is a group mean. That makes hypotheses about means easy to write. If you want to
+keep the intercept, see [the example with two factors](example9.qmd).
+:::
+
+## Inequality restrictions
+
+Use `<` or `>` (or `<=` and `>=`, which mean the same):
+
+```r
+myConstraints <- ' GroupActive  < GroupPassive
+                   GroupPassive < GroupControl
+                   GroupControl < GroupNo '
+```
+
+Restrictions can be **chained**, so this is the same as:
+
+```r
+myConstraints <- ' GroupActive < GroupPassive < GroupControl < GroupNo '
+```
+
+For continuous predictors, you can restrict the sign of an effect or compare
+effects with each other:
+
+```r
+myConstraints <- ' Hours > 0
+                   APS   > Hours '
+```
+
+Several parameters can be compared at once with brackets.
+`(x1, x2) > (x3, x4)` is short for `x1 > x3; x1 > x4; x2 > x3; x2 > x4`.
+
+## Equality restrictions
+
+Use `==` or `=`:
+
+```r
+myConstraints <- ' GroupPhysical == GroupBehavioral '
+myConstraints <- ' x3 = x4 = x5 '          # chained equalities
+```
+
+Equality and inequality restrictions can be combined:
+
+```r
+myConstraints <- ' GroupNo < GroupPhysical = GroupBehavioral < GroupBoth '
+```
+
+## Constants and arithmetic
+
+Parameters can be compared with a constant and multiplied, added or subtracted:
+
+```r
+myConstraints <- ' x1 > 0.5
+                   2*x2 = x1
+                   x3 - x4 > 1 '
+```
+
+## Effect sizes: `sd`
+
+Often you do not only expect an *ordering*, but also that differences are at
+least *relevant*. In a model fitted with `lm()`, `aov()`, `rlm()` or a Gaussian
+`glm()`, the keyword `sd` stands for the residual standard deviation of the
+model (in an ANOVA this is the pooled within-group standard deviation, as in
+Cohen's *d*). So
+
+```r
+myConstraints <- ' GroupPassive - GroupActive > 0.2*sd '
+```
+
+means: the difference between the two means is at least a small effect
+(*d* ≥ 0.2). See [example 3](example3.qmd) for a complete analysis.
+
+## New parameters: `:=`
+
+With `:=` you define a new parameter as a function of the model parameters.
+The new parameter can then be used in restrictions. This is useful when you
+want to restrict, for example, a group mean in a model *with* an intercept:
+
+```r
+myConstraints <- ' mu_No := .Intercept. + GroupNo
+                   mu_Physical := .Intercept. + GroupPhysical
+                   mu_No < mu_Physical '
+```
+
+## Special names: intercept and interactions
+
+| In `coef(model)` | In the constraint syntax |
+|---|---|
+| `(Intercept)` | `.Intercept.` |
+| `x1:x2` (interaction) | `x1.x2` |
+| `y1:x1` (multivariate model) | `y1.x1` |
+
+In most applications you will not restrict the intercept, because there is
+usually no prior knowledge about it.
+
+## Layout, comments and separators
+
+- Every restriction can be placed on its own line; blank lines are allowed.
+- Several restrictions on one line can be separated by `;`, `,` or `&`.
+- Comments start with `#` or `!`.
+
+```r
+myConstraints <- '
+  # 1. ordering of the group means
+  GroupLow < GroupMedium < GroupHigh
+
+  ! 2. effect of the covariate
+  x1 > 0 '
+```
+
+## Alternative: matrix notation
+
+Restrictions can also be written as $R\theta \geq rhs$, with a matrix `R`
+(one row per restriction, one column per parameter), a vector `rhs` and the
+number of equality restrictions `neq` (the first `neq` rows):
+
+```{r}
+#| eval: false
+# columns: GroupActive, GroupControl, GroupNo, GroupPassive
+R <- rbind(c(-1, 0, 0,  1),   # GroupPassive - GroupActive  >= 0
+           c( 0, 1, 0, -1),   # GroupControl - GroupPassive >= 0
+           c( 0,-1, 1,  0))   # GroupNo      - GroupControl >= 0
+iht(fit, constraints = R, rhs = c(0, 0, 0), neq = 0)
+```
+
+The text-based syntax is easier to read and less error-prone, so we recommend
+it.
+
+## Check what restriktor made of your syntax
+
+restriktor always prints the resulting **constraint matrix**. Check it, to be
+sure that the restrictions are what you intended:
+
+```{r}
+restr <- restriktor(fit, constraints = ' GroupActive < GroupPassive < GroupControl < GroupNo ')
+R <- restr$constraints
+colnames(R) <- names(coef(fit))
+R
+```
+
+Each row is one restriction of the form $R\theta \geq rhs$. The first row, for
+example, says `GroupPassive - GroupActive >= 0`.

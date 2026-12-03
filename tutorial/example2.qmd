@@ -1,0 +1,118 @@
+---
+title: "Ex. 2 – Ordered adjusted means (ANCOVA)"
+description: "Test an ordering of covariate-adjusted means and see why Type B matters."
+---
+
+```{r}
+#| include: false
+source("_common.R")
+```
+
+## The research question
+
+The `AngerManagement` dataset contains the decrease in aggression level
+between week 1 (intake) and week 8 (end of training) for 40 persons in four
+groups:
+
+1. **No**: no training;
+2. **Physical**: physical exercises;
+3. **Behavioral**: behavioral therapy;
+4. **Both**: physical exercises and behavioral therapy combined.
+
+The researchers expected the smallest decrease without training, an equal
+decrease for physical exercise and behavioral therapy, and the largest
+decrease for the combination, after correcting for age:
+
+$$
+H_1: \mu^{adj}_{No} \leq \mu^{adj}_{Physical} = \mu^{adj}_{Behavioral} \leq \mu^{adj}_{Both},
+$$
+
+where $\mu^{adj}$ denotes an age-adjusted mean.
+
+![](/figures/orderedAdjustedMeans.png){fig-alt="Ordered adjusted means with two equal groups in the middle" width=80%}
+
+## Step 1 – center the covariate
+
+If we center age at its mean, the group coefficients are the adjusted means,
+that is, the expected decrease for a person of average age:
+
+```{r}
+AngerManagement$Age_c <- AngerManagement$Age - mean(AngerManagement$Age)
+```
+
+## Step 2 – fit the unrestricted ANCOVA model
+
+```{r}
+fit.ANCOVA <- lm(Anger ~ -1 + Group + Age_c, data = AngerManagement)
+coef(fit.ANCOVA)
+```
+
+## Step 3 – write the constraint syntax
+
+There is no restriction on the covariate; it is simply part of the model.
+
+```{r}
+H1 <- ' GroupNo < GroupPhysical == GroupBehavioral < GroupBoth '
+```
+
+## Step 4 – test the informative hypothesis
+
+```{r}
+out1 <- iht(fit.ANCOVA, constraints = H1)
+out1
+```
+
+## Step 5 – interpret the results
+
+- **Type B** is rejected (`r fmt_test(out1, "B")`). The data are **not** in
+  line with $H_1$.
+- **Type A** is also rejected (`r fmt_test(out1, "A")`), but because Type B
+  is rejected, this does not support $H_1$.
+
+**Conclusion:** $H_1$ is not supported. This example shows why you should
+never look at Type A alone. Type A only says that the adjusted means are not
+all equal. It does not say that they are ordered as hypothesized.
+
+## Model selection with the GORIC
+
+The same conclusion follows from comparing $H_1$ with its complement:
+
+```{r}
+out.goric <- goric(fit.ANCOVA, hypotheses = list(H1 = H1),
+                   comparison = "complement")
+out.goric$result
+```
+
+The complement is `r ratio_gw(out.goric, "complement", "H1")` times more
+supported than $H_1$. The restricted log-likelihood of $H_1$
+(`r fmt_num(out.goric$result$loglik[1])`) is clearly lower than that of the
+complement (`r fmt_num(out.goric$result$loglik[2])`): the data are not in line
+with the equality restriction.
+
+## A closer look
+
+The adjusted means show what went wrong: behavioral therapy
+(`r fmt_num(coef(fit.ANCOVA)[["GroupBehavioral"]])`) gives a much larger
+decrease than physical exercise (`r fmt_num(coef(fit.ANCOVA)[["GroupPhysical"]])`).
+The equality restriction in $H_1$ does not hold.
+
+Suppose that, based on theory, a strict ordering was a plausible competing
+expectation. Then we can test it as well:
+
+```{r}
+H2 <- ' GroupNo < GroupPhysical < GroupBehavioral < GroupBoth '
+out2 <- iht(fit.ANCOVA, constraints = H2)
+out2
+```
+
+Now Type B is not rejected (`r fmt_test(out2, "B")`) and Type A is rejected
+(`r fmt_test(out2, "A")`): the data support $H_2$.
+
+::: {.callout-warning}
+## Do not let the data choose your hypothesis
+Formulating $H_2$ *after* seeing that $H_1$ fails turns a confirmatory analysis
+into an exploratory one, and the *p*-values lose their meaning. If you have
+several competing theories beforehand, it is better to compare them in one
+analysis with the [GORIC](goric.qmd). See
+[example 6](example6.qmd), which uses the same data.
+:::

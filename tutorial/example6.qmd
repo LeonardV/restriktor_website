@@ -1,0 +1,89 @@
+---
+title: "Ex. 6 – From testing to model selection (GORIC)"
+description: "Compare several competing theory-based hypotheses at once with the GORIC."
+---
+
+```{r}
+#| include: false
+source("_common.R")
+```
+
+Hypothesis tests answer the question whether a null hypothesis can be
+rejected. Often, however, researchers have several competing **theories** and
+want to know which one is best supported by the data. In
+[example 2](example2.qmd), for instance, two expectations about the anger
+management trainings were plausible. Testing them one by one is not a good
+idea. A better approach is to **compare them directly** with an information
+criterion.
+
+The **GORIC** (generalized order-restricted information criterion) is a
+modification of the Akaike information criterion (AIC) for hypotheses with
+order restrictions. It balances the fit of each hypothesis (its
+log-likelihood) and its complexity (a penalty that is smaller when a
+hypothesis is more specific). Suppose we want to compare the following
+hypotheses about the anger management data:
+
+\begin{align*}
+H_0&: \mu_{\text{No}} = \mu_{\text{Physical}} = \mu_{\text{Behavioral}} = \mu_{\text{Both}} \\\
+H_1&: \mu_{\text{No}} \leq \{\mu_{\text{Physical}} = \mu_{\text{Behavioral}}\} \leq \mu_{\text{Both}} \\\
+H_2&: \mu_{\text{No}} \leq \mu_{\text{Physical}} \leq \mu_{\text{Behavioral}} \leq \mu_{\text{Both}} \\\
+H_{\text{u}}&: \mu_{\text{No}} ~,~ \mu_{\text{Physical}} ~,~ \mu_{\text{Behavioral}} ~,~ \mu_{\text{Both}}.
+\end{align*}
+
+The unconstrained hypothesis $H_u$ is included as a **safeguard**: if all our
+hypotheses are bad, $H_u$ will be the best, and we will not choose a weak
+hypothesis by mistake. The hypothesis with the lowest GORIC value is the
+preferred one. The **GORIC weights**, comparable to Akaike weights, express
+the relative support for each hypothesis in the set.
+
+## Step 1 – fit the unconstrained model
+First, we fit the unconstrained model using the `lm()` function:
+
+```{r}
+fit.ANOVA <- lm(Anger ~ -1 + Group, data = AngerManagement)
+```
+
+## Step 2 – write the hypotheses
+Next, we construct the syntax for each hypothesis, except for the unconstrained
+hypothesis:
+
+```{r}
+H0 <- ' GroupNo         == GroupPhysical
+        GroupPhysical   == GroupBehavioral
+        GroupBehavioral == GroupBoth '
+
+H1 <- ' GroupNo         <  GroupPhysical
+        GroupPhysical   == GroupBehavioral
+        GroupBehavioral <  GroupBoth '
+
+H2 <- ' GroupNo         < GroupPhysical
+        GroupPhysical   < GroupBehavioral
+        GroupBehavioral < GroupBoth '
+```
+
+## Step 3 – the goric() function
+We use the `goric()` function to compute the log-likelihood, penalty
+(complexity), GORIC value and GORIC weight for each hypothesis. With
+`comparison = "unconstrained"`, the unconstrained hypothesis is added to the
+set (this is the default when more than one hypothesis is specified):
+
+```{r}
+out <- goric(fit.ANOVA, hypotheses = list(H0 = H0, H1 = H1, H2 = H2),
+             comparison = "unconstrained")
+out
+```
+
+## Step 4 – interpret the results
+The hypothesis with the lowest GORIC value, and thus the highest GORIC weight,
+is the preferred one. Note that the GORIC value of the unconstrained hypothesis
+equals the AIC. The GORIC weights reflect the relative support for each
+hypothesis in the set. To compare two hypotheses, we examine the ratio of their
+GORIC weights: H2 is `r ratio_gw(out, "H2", "H1")` times more supported than H1, and
+`r ratio_gw(out, "H2", "unconstrained")` times more supported than the unconstrained
+hypothesis. Since H2 is also better than the unconstrained hypothesis, it is not
+a weak hypothesis. Hence, H2 is the preferred hypothesis in this set.
+
+For guidelines on interpreting this output, see the article
+[Guidelines for interpreting GORIC(A) output](../vignettes/Guidelines_GORIC_output.Rmd).
+More about model selection with restriktor can be found on the
+[model selection tutorial](goric.qmd).
