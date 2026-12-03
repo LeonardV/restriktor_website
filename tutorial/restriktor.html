@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<!--[if lt IE 7 ]><html class="ie ie6" lang="en"> <![endif]-->
+<!--[if IE 7 ]><html class="ie ie7" lang="en"> <![endif]-->
+<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!--><html lang="en"> <!--<![endif]-->
+<head>
+	<link rel="icon"
+	      type="image/ico"
+	      href="/figures/favicon.ico" />
+	<!-- Basic Page Needs
+  ================================================== -->
+	<meta charset="utf-8">
+	<title>The restriktor project</title>
+	<meta name="description" content="restriktor - constrained statistical inference">
+	<meta name="author" content="Leonard Vanbrabant">
+
+	<!-- Mobile Specific Metas
+  ================================================== -->
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+	<!-- CSS
+  ================================================== -->
+  <link rel="stylesheet" href="/css/skeleton_base.css">
+	<link rel="stylesheet" href="/css/skeleton_skeleton.css">
+	<link rel="stylesheet" href="/css/skeleton_layout.css">
+  <link rel="stylesheet" href="/css/custom-sass.css">
+  <link rel="stylesheet" href="/css/pygments.css">
+
+<!-- Load jQuery -->
+<!-- <script src="//code.jquery.com/jquery-1.11.1.min.js"></script> -->
+<!-- Load KaTeX -->
+<!-- <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/KaTeX/0.1.1/katex.min.css"> -->
+<!-- <script src="//cdnjs.cloudflare.com/ajax/libs/KaTeX/0.1.1/katex.min.js"></script> -->
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+		tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    },
+		TeX: { extensions: ["AMSmath.js", "AMSsymbols.js"] }
+  });
+</script>
+<script type="text/javascript"
+    src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS_HTML">
+</script>
+	<!--[if lt IE 9]>
+		<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+	<![endif]-->
+
+	<!-- Favicons
+	================================================== -->
+	<!--link rel="shortcut icon" href="images/favicon.ico"-->
+	<!--link rel="apple-touch-icon" href="images/apple-touch-icon.png"-->
+	<!--link rel="apple-touch-icon" sizes="72x72" href="images/apple-touch-icon-72x72.png"-->
+	<!--link rel="apple-touch-icon" sizes="114x114" href="images/apple-touch-icon-114x114.png"-->
+
+    <!-- <script type="text/javascript">
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-16524231-1']);
+        _gaq.push(['_trackPageview']);
+
+        (function() {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+    </script> -->
+
+</head>
+<body>
+
+	<!-- Primary Page Layout
+	================================================== -->
+	<div class="siteWideHeader">
+		<div id="header" class="container">
+
+			<div class=" columns headerNew">
+				<img src="/figures/restriktor.png" alt="restriktor"/>
+				<h1>
+					<a href="/index.html">restriktor</a>
+					<span class="subTitle">constrained statistical inference</span>
+				</h1>
+				<!-- <img src="/figures/restriktor.png" alt="restriktor"/> -->
+			</div>
+
+			<!-- <div class="four columns">
+				<h1 class="remove-bottom">
+					<a href="/index.html">restriktor</a>
+				</h1>
+	      <h6>constrained statistical inference</h6>
+				<img src="/figures/restriktor.png" alt="restriktor" width="50%"/>
+			</div>
+	    <div id="topnav" class="twelve columns">
+	      <h1 class="remove-bottom">&nbsp;</h1>
+	      <ul>
+	        <li><a href="/index.html">Home</a></li>
+	        <li><a href="/why/index.html">Why use restriktor</a></li>
+	        <li><a href="/tutorial/index.html">Tutorial</a></li>
+	        <li><a href="/history/index.html">Version history</a></li>
+	      </ul>
+	    </div> -->
+	  </div><!-- container -->
+
+		<div id="menu" class="container">
+			  <div id="topnav" class="thirteen columns offset-by-three">
+					<ul>
+		        <li><a href="/index.html">Home</a></li>
+		        <li><a href="/why/index.html">Why use restriktor?</a></li>
+		        <li><a href="/tutorial/index.html">Tutorial</a></li>
+						<li><a href="/references/bib.html">References</a></li>
+						<li><a href="/history/index.html">Version history</a></li>
+		      </ul>
+				</div>
+		</div>
+	</div>
+
+  <div class="container">
+		<div id="nav" class="three columns">
+      <!-- <hr /> -->
+        <h4>Tutorial</h4>
+<ul class="breadcrumb">
+  <li><a href="/tutorial/index.html">Before you start</a></li>
+  <!-- <li><a href="/tutorial/before.html">Before you start</a></li> -->
+  <li><a href="/tutorial/install.html">Installation</a></li>
+  <li><a href="/tutorial/importdata.html">Import dataset</a></li>
+  <li><a href="/tutorial/syntax.html">Constraint syntax</a></li>
+  <li><a href="/tutorial/restriktor.html">restriktor() function</a></li>
+  <li><a href="/tutorial/contest.html">iht() function</a></li>
+  <li><a href="/tutorial/example1.html">Ex.1 - Ordered means - ANOVA </a></li>
+  <li><a href="/tutorial/example2.html">Ex.2 - Ordered adjusted means - ANCOVA</a></li>
+  <li><a href="/tutorial/example3.html">Ex.3 - Ordered means with effect-sizes</a></li>
+  <li><a href="/tutorial/example4.html">Ex.4 - Ordered standardized regression coefficients</a></li>
+  <li><a href="/tutorial/example5.html">Ex.5 - Testing for effects in the linear model</a></li>
+  <li><a href="/tutorial/example6.html">Ex.6 - Model selection</a></li>
+</ul>
+
+
+
+		</div>
+		<div class="thirteen columns">
+       <!-- <hr /> -->
+         <h3 id="restrikor-function">restrikor() function</h3>
+
+<p>The restriktor() function computes the restricted estimates. The minimal requirement
+for this function is a fitted unconstrained model object. currently, restriktor
+can deal with the standard linear model (<code>lm</code>), the robust estimation of
+the linear model (<code>rlm</code>), and the generalized linear model (<code>glm</code>):</p>
+<div class="highlight"><pre><code class="language-r" data-lang="r"><span class="n">restriktor</span><span class="p">(</span><span class="n">object</span><span class="p">,</span> <span class="n">constraints</span> <span class="o">=</span> <span class="n">NULL</span><span class="p">,</span> <span class="n">se</span> <span class="o">=</span> <span class="s2">"standard"</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="m">999</span><span class="p">,</span>
+           <span class="n">rhs</span> <span class="o">=</span> <span class="n">NULL</span><span class="p">,</span> <span class="n">neq</span> <span class="o">=</span> <span class="m">0L</span><span class="p">,</span> <span class="n">mix.weights</span> <span class="o">=</span> <span class="s2">"pmvnorm"</span><span class="p">,</span>
+           <span class="n">mix.bootstrap</span> <span class="o">=</span> <span class="m">99999L</span><span class="p">,</span> <span class="n">parallel</span> <span class="o">=</span> <span class="s2">"no"</span><span class="p">,</span> <span class="n">ncpus</span> <span class="o">=</span> <span class="m">1L</span><span class="p">,</span>
+           <span class="n">cl</span> <span class="o">=</span> <span class="n">NULL</span><span class="p">,</span> <span class="n">seed</span> <span class="o">=</span> <span class="n">NULL</span><span class="p">,</span> <span class="n">control</span> <span class="o">=</span> <span class="n">NULL</span><span class="p">,</span> <span class="n">verbose</span> <span class="o">=</span> <span class="n">FALSE</span><span class="p">,</span>
+           <span class="n">debug</span> <span class="o">=</span> <span class="n">FALSE</span><span class="p">,</span> <span class="k">...</span><span class="p">)</span>
+</code></pre></div>
+<p>All available options and default settings are discussed below.</p>
+
+<p>The <code>restriktor()</code> syntax might look as follows:</p>
+<div class="highlight"><pre><code class="language-r" data-lang="r"><span class="n">restr.ANOVA</span> <span class="o">&lt;-</span> <span class="n">restriktor</span><span class="p">(</span><span class="n">fit.ANOVA</span><span class="p">,</span> <span class="n">constraints</span> <span class="o">=</span> <span class="n">myConstraints</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="print-and-summary-function">print() and summary() function</h3>
+
+<p>For the restriktor object is a <code>print()</code> and a <code>summary()</code>
+function available. The <code>print()</code> function gives a brief overview of
+the restricted estimates.</p>
+<div class="highlight"><pre><code class="language-r" data-lang="r"><span class="n">print</span><span class="p">(</span><span class="n">restr.ANOVA</span><span class="p">)</span>
+</code></pre></div><div class="highlight"><pre><code class="language-" data-lang="">
+Call:
+conLM.lm(object = fit.ANOVA, constraints = myConstraints)
+
+restriktor (0.4-60): restricted linear model:
+
+Coefficients:
+ GroupActive       GroupNo  GroupPassive  
+      10.125        12.350        11.375  
+</code></pre></div>
+<p>The <code>summary()</code> function provides a clear summary of the restricted
+estimates, standard errors and p-values. In case of bootstrapped standard errors
+confidence intervals are computed. The summary results can be requested as follows:</p>
+<div class="highlight"><pre><code class="language-r" data-lang="r"><span class="n">summary</span><span class="p">(</span><span class="n">restr.ANOVA</span><span class="p">)</span>
+</code></pre></div><div class="highlight"><pre><code class="language-" data-lang="">
+Call:
+conLM.lm(object = fit.ANOVA, constraints = myConstraints)
+
+Restriktor: restricted linear model:
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-1.375 -0.850 -0.375  0.375  3.625 
+
+Coefficients:
+             Estimate Std. Error t value  Pr(&gt;|t|)    
+GroupActive  10.12500    0.61854  16.369 1.594e-10 ***
+GroupNo      12.35000    0.67757  18.227 3.771e-11 ***
+GroupPassive 11.37500    0.61854  18.390 3.344e-11 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 1.5151 on 14 degrees of freedom
+Standard errors: standard 
+Multiple R-squared remains 0.985 
+
+Generalized Order-Restricted Information Criterion:
+  Loglik  Penalty    Goric 
+-29.5348   2.8418  64.7533 
+</code></pre></div>
+<p>The Generalized Order-Restrikted Information Criterion (GORIC) is for model
+selecting under (in)equality constraints and is demonstrated in <a href="/tutorial/example6.html">example 6</a>.</p>
+
+<h3 id="explaining-the-restriktor-arguments">Explaining the restriktor arguments</h3>
+
+<ul>
+<li><p><code>object:</code> a fitted linear model object of class &quot;lm&quot;, or a
+fitted robust linear model object of class &quot;rlm&quot;. For class &quot;rlm&quot;,
+both <code>M</code> and <code>MM</code> estimation are supported. For the
+loss function only the <code>bisquare</code> is supported for now,
+otherwise the function gives an error.</p></li>
+<li><p><code>constraints:</code> there are two ways to constrain parameters.
+First, the constraint syntax consists of one or more text-based descriptions,
+where the syntax can be specified as a literal string enclosed by single
+quotes. Only the names of <code>coef(model)</code> can be used as names. See
+<a href="/tutorial/syntax.html">constraint syntax</a>.</p>
+
+<p>Second, the constraint syntax consists of a matrix R (or a vector in case of
+one constraint) and defines the left-hand side of the constraint R&theta; &gt; rhs,
+where each row represents one constraint. The number of columns needs to
+correspond to the number of parameters estimated (&theta;) by model. The rows
+should be linear independent, otherwise the function gives an error. For
+more information about constructing the matrix R and <code>rhs</code>
+see <a href="/tutorial/syntax.html">constraint syntax</a>.</p></li>
+<li><p><code>se:</code> if &quot;<code>standard</code>&quot; (default), conventional standard errors
+are computed based on inverting the observed augmented information
+matrix. If &quot;<code>HC0</code>&quot; or just &quot;<code>HC</code>&quot;, heteroskedastic robust
+standard errors are computed (a.k.a Huber White). The options &quot;<code>HC1</code>&quot;,
+&quot;<code>HC2</code>&quot;, &quot;<code>HC3</code>&quot;, &quot;<code>HC4</code>&quot;, &quot;<code>HC4m</code>&quot;, and
+&quot;<code>HC5</code>&quot; are refinements of &quot;<code>HC0</code>&quot;. For more details about
+heteroskedastic robust standard errors type <code>?sandwich</code>. If
+&quot;<code>boot.standard</code>&quot;, bootstrapped standard errors are computed using
+standard bootstrapping. If &quot;<code>boot.model.based</code>&quot; or &quot;<code>boot.residual</code>&quot;,
+bootstrapped standard errors are computed using model-based bootstrapping. If
+&quot;<code>none</code>&quot;, no standard errors are computed.</p></li>
+<li><p><code>B:</code> integer; number of bootstrap draws for <code>se</code>. The
+default value is set to 999. Parallel support is available.</p></li>
+<li><p><code>rhs:</code> vector on the right-hand side of the constraints;
+R&theta; &gt; rhs. The length of this vector equals the number of rows of the
+constraint matrix R and consists of zeros by default. Note: only used if
+constraint input is a matrix or vector.</p></li>
+<li><p><code>neq:</code> integer (default = 0) treating the number of constraint rows
+as equality constraints instead of inequality constraints. For example,
+if <code>neq = 2</code>, this means that the first two rows of the constraint
+matrix R are treated as equality constraints. Note: only used if constraint
+input is a matrix or vector.</p></li>
+<li><p><code>mix.weights:</code> if &quot;pmvnorm&quot; (default), the chi-bar-square weights are computed
+based on the multivariate normal distribution function with additional Monte
+Carlo steps. If &quot;boot&quot;, the chi-bar-square weights are computed using parametric
+bootstrapping. If &quot;none&quot;, no chi-bar-square weights are computed. The weights
+are necessary in the restriktor.summary function for computing the GORIC.
+Moreover, the weights are re-used in the iht function for computing the p-value
+for the test-statistic, unless the p-value is computed directly via bootstrapping.</p></li>
+<li><p><code>mix.bootstrap:</code> integer; number of bootstrap draws for mix.weights = &quot;boot&quot;.
+The default value is set to 99999. Parallel support is available.</p></li>
+<li><p><code>parallel:</code> the type of parallel operation to be used (if any). If
+missing, the default is set &quot;no&quot;.</p></li>
+<li><p><code>ncpus:</code> integer: number of processes to be used in parallel
+operation: typically one would chose this to the number of available CPUs.</p></li>
+<li><p><code>cl:</code> an optional parallel or snow cluster for use if
+parallel = &quot;snow&quot;. If not supplied, a cluster on the local machine is created
+for the duration of the restriktor call.</p></li>
+<li><p><code>seed:</code> seed value.</p></li>
+<li><p><code>control:</code> a list of control arguments:</p>
+
+<ul>
+<li><code>absval:</code> tolerance criterion for convergence
+(default = sqrt(.Machine$double.eps)).</li>
+<li><code>maxit:</code> the maximum number of iterations for the
+optimizer (default = 10000). (currently not used).</li>
+<li><code>tol:</code> numerical tolerance value. Estimates smaller
+than <code>tol</code> are set to 0 (default = sqrt(.Machine$double.eps)).</li>
+</ul></li>
+<li><p><code>verbose:</code> logical; if TRUE, information is shown at each
+bootstrap draw.</p></li>
+<li><p><code>debug:</code> if TRUE, debugging information about the constraints
+is printed out.</p></li>
+<li><p><code>...:</code> no additional arguments for now.</p></li>
+</ul>
+
+       <hr />
+		</div>
+	</div><!-- container -->
+
+<!-- End Document
+================================================== -->
+</body>
+</html>

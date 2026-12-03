@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!--[if lt IE 7 ]><html class="ie ie6" lang="en"> <![endif]-->
+<!--[if IE 7 ]><html class="ie ie7" lang="en"> <![endif]-->
+<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!--><html lang="en"> <!--<![endif]-->
+<head>
+	<link rel="icon"
+	      type="image/ico"
+	      href="/figures/favicon.ico" />
+	<!-- Basic Page Needs
+  ================================================== -->
+	<meta charset="utf-8">
+	<title>The restriktor project</title>
+	<meta name="description" content="restriktor - constrained statistical inference">
+	<meta name="author" content="Leonard Vanbrabant">
+
+	<!-- Mobile Specific Metas
+  ================================================== -->
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+	<!-- CSS
+  ================================================== -->
+  <link rel="stylesheet" href="/css/skeleton_base.css">
+	<link rel="stylesheet" href="/css/skeleton_skeleton.css">
+	<link rel="stylesheet" href="/css/skeleton_layout.css">
+  <link rel="stylesheet" href="/css/custom-sass.css">
+  <link rel="stylesheet" href="/css/pygments.css">
+
+<!-- Load jQuery -->
+<!-- <script src="//code.jquery.com/jquery-1.11.1.min.js"></script> -->
+<!-- Load KaTeX -->
+<!-- <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/KaTeX/0.1.1/katex.min.css"> -->
+<!-- <script src="//cdnjs.cloudflare.com/ajax/libs/KaTeX/0.1.1/katex.min.js"></script> -->
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+		tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    },
+		TeX: { extensions: ["AMSmath.js", "AMSsymbols.js"] }
+  });
+</script>
+<script type="text/javascript"
+    src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+	<!--[if lt IE 9]>
+		<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+	<![endif]-->
+
+	<!-- Favicons
+	================================================== -->
+	<!--link rel="shortcut icon" href="images/favicon.ico"-->
+	<!--link rel="apple-touch-icon" href="images/apple-touch-icon.png"-->
+	<!--link rel="apple-touch-icon" sizes="72x72" href="images/apple-touch-icon-72x72.png"-->
+	<!--link rel="apple-touch-icon" sizes="114x114" href="images/apple-touch-icon-114x114.png"-->
+
+    <!-- <script type="text/javascript">
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-16524231-1']);
+        _gaq.push(['_trackPageview']);
+
+        (function() {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+    </script> -->
+
+</head>
+<body>
+
+	<!-- Primary Page Layout
+	================================================== -->
+	<div class="siteWideHeader">
+		<div id="header" class="container">
+
+			<div class=" columns headerNew">
+				<img src="/figures/restriktor.png" alt="restriktor"/>
+				<h1>
+					<a href="/index.html">restriktor</a>
+					<span class="subTitle">constrained statistical inference</span>
+				</h1>
+				<!-- <img src="/figures/restriktor.png" alt="restriktor"/> -->
+			</div>
+
+			<!-- <div class="four columns">
+				<h1 class="remove-bottom">
+					<a href="/index.html">restriktor</a>
+				</h1>
+	      <h6>constrained statistical inference</h6>
+				<img src="/figures/restriktor.png" alt="restriktor" width="50%"/>
+			</div>
+	    <div id="topnav" class="twelve columns">
+	      <h1 class="remove-bottom">&nbsp;</h1>
+	      <ul>
+	        <li><a href="/index.html">Home</a></li>
+	        <li><a href="/why/index.html">Why use restriktor</a></li>
+	        <li><a href="/tutorial/index.html">Tutorial</a></li>
+	        <li><a href="/history/index.html">Version history</a></li>
+	      </ul>
+	    </div> -->
+	  </div><!-- container -->
+
+		<div id="menu" class="container">
+			  <div id="topnav" class="thirteen columns offset-by-three">
+					<ul>
+		        <li><a href="/index.html">Home</a></li>
+		        <li><a href="/why/index.html">Why use restriktor?</a></li>
+		        <li><a href="/tutorial/index.html">Tutorial</a></li>
+						<li><a href="/references/bib.html">References</a></li>
+						<li><a href="/history/index.html">Version history</a></li>
+		      </ul>
+				</div>
+		</div>
+	</div>
+
+  <div class="container">
+		<div id="nav" class="three columns">
+      <!-- <hr /> -->
+        <h4>Tutorial</h4>
+<ul class="breadcrumb">
+  <li><a href="/tutorial/index.html">Before you start</a></li>
+  <!-- <li><a href="/tutorial/before.html">Before you start</a></li> -->
+  <li><a href="/tutorial/install.html">Installation</a></li>
+  <li><a href="/tutorial/importdata.html">Import dataset</a></li>
+  <li><a href="/tutorial/syntax.html">Constraint syntax</a></li>
+  <li><a href="/tutorial/restriktor.html">restriktor() function</a></li>
+  <li><a href="/tutorial/contest.html">iht() function</a></li>
+  <li><a href="/tutorial/example1.html">Ex.1 - Ordered means - ANOVA </a></li>
+  <li><a href="/tutorial/example2.html">Ex.2 - Ordered adjusted means - ANCOVA</a></li>
+  <li><a href="/tutorial/example3.html">Ex.3 - Ordered means with effect-sizes</a></li>
+  <li><a href="/tutorial/example4.html">Ex.4 - Ordered standardized regression coefficients</a></li>
+  <li><a href="/tutorial/example5.html">Ex.5 - Testing for effects in the linear model</a></li>
+  <li><a href="/tutorial/example6.html">Ex.6 - Model selection</a></li>
+</ul>
+
+
+
+		</div>
+		<div class="thirteen columns">
+       <!-- <hr /> -->
+         <h3 id="the-constraint-syntax">The constraint syntax</h3>
+
+<p>Note that in R, categorical predictors are represented by &#39;factors&#39;. For example, a
+&#39;Group&#39; variable with three factor levels: &#39;Low&#39;, &#39;Medium&#39; and &#39;High&#39;. The
+constraint syntax can be specified in two ways:</p>
+
+<p>First, and probably the easiest way is to specify constraints using a text-based
+description. In case of a categorical predictor constraints can be specified using
+the factor-level name preceded by the factor name. In case of a continuous predictor
+constraints can be specified by the variable name. For example, if we have a factor
+&#39;Group&#39; with three levels (Low, Medium, High) and three covariates (x1-x3) the
+constraint syntax might look as follows:</p>
+<div class="highlight"><pre><code class="language-r" data-lang="r"><span class="n">myConstraints</span> <span class="o">&lt;-</span> <span class="s1">'
+# 1. factor with three levels
+  GroupLow &lt; GroupMedium = GroupHigh
+
+! 2. continuous predictors
+  x1 &lt; x2
+  x3 &gt; 0 '</span>  
+</code></pre></div>
+<p>Blank lines and comments can be used in between the constraints, and constraints
+can be split over multiple lines. Both the hashtag (#) and the exclamation (!)
+characters can be used to start a comment. Multiple constraints can be placed on
+a single line if they are separated by a semicolon (;). It is important to note that,
+the constraint syntax is enclosed within single quotes.</p>
+
+<p>There can be three types of text-based descriptions in the constraints
+syntax:</p>
+
+<ul>
+<li><p>Equality constraints: The <code>=</code>&quot; operator can be
+used to define equality constraints (e.g., <code>x1 = 1</code> or
+<code>x1 = x2</code>).</p></li>
+<li><p>Inequality constraints: The <code>&lt;</code>&quot; or <code>&gt;</code>&quot;
+operator can be used to define inequality constraints
+(e.g., <code>x1 &gt; 1</code> or <code>x1 &lt; x2</code>).</p></li>
+<li><p>Newly defined parameters: The <code>:=</code>&quot; operator can
+be used to define new parameters, which take on values that
+are an arbitrary function of the original model parameters.
+The function must be specified in terms of the parameter names. By
+default, the standard errors for these defined parameters are
+computed by using the so-called Delta method.</p></li>
+</ul>
+
+<p>In R, variable names of interaction effects in objects of class lm and rlm contain a
+semi-colon (:) between the variable names. To impose constraints on parameters of
+interaction effects, the semi-colon must be replaced by a dot (.) (e.g.,
+<code>x3:x4</code> becomes <code>x3.x4</code>). In addition, the intercept variable
+name is shown as <code>(Intercept)</code>&quot;. To impose restrictions on the intercept
+both parentheses must be replaced by a dot <code>.Intercept.</code>&quot; (e.g.,<code>.Intercept. &gt; 10</code>).
+Note: in most practical situations we do not impose restrictions on the intercept
+because we do not have prior knowledge about the intercept. Moreover, the sign of
+the intercept can be changed arbitrarily by shifting the response variable <code>y</code>.</p>
+
+<p>Each element can be modified using arithmetic operators. For example, if <code>x2</code>
+is expected to be twice as large as <code>x1</code>, then <code>2*x2 = x1</code>&quot;.
+Another example is <code>(x1 + 0.5*x2) &gt; x3</code>&quot;.</p>
+
+<p>Second, the constraint syntax can be written in matrix notation. The syntax consists
+of a matrix R (or a vector in case of one constraint) and defines the left-hand
+side of the constraint $R\theta \geq \text{rhs}$, where each row represents one constraint.
+The number of columns needs to correspond to the number of estimated parameters ($\theta$).
+The rows should be linear independent, otherwise the function gives an error. Then,
+the above constraint syntax can be specified as follows:</p>
+<div class="highlight"><pre><code class="language-r" data-lang="r"><span class="n">myConstraints</span> <span class="o">&lt;-</span>
+    <span class="n">rbind</span><span class="p">(</span><span class="n">c</span><span class="p">(</span> <span class="m">0</span><span class="p">,</span><span class="m">-1</span><span class="p">,</span> <span class="m">1</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">),</span> <span class="c1">#GroupMedium = GroupHigh
+</span>          <span class="n">c</span><span class="p">(</span><span class="m">-1</span><span class="p">,</span> <span class="m">1</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">),</span> <span class="c1">#GroupLow     &lt; GroupMedium
+</span>          <span class="n">c</span><span class="p">(</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span><span class="m">-1</span><span class="p">,</span> <span class="m">1</span><span class="p">,</span> <span class="m">0</span><span class="p">),</span> <span class="c1">#x1 &lt; x2
+</span>          <span class="n">c</span><span class="p">(</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">1</span><span class="p">))</span> <span class="c1">#x3 &gt; 0
+</span>
+<span class="c1"># the length of rhs is equal to the number of myConstraints rows.      
+</span><span class="n">myRhs</span> <span class="o">&lt;-</span> <span class="n">c</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="m">0</span><span class="p">,</span><span class="m">0</span><span class="p">,</span><span class="m">0</span><span class="p">)</span>
+
+<span class="c1"># the first row should be treated as an equality constraint
+</span><span class="n">myNeq</span> <span class="o">&lt;-</span> <span class="m">1</span>  
+</code></pre></div>
+       <hr />
+		</div>
+	</div><!-- container -->
+
+<!-- End Document
+================================================== -->
+</body>
+</html>

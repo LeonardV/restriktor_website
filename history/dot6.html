@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!--[if lt IE 7 ]><html class="ie ie6" lang="en"> <![endif]-->
+<!--[if IE 7 ]><html class="ie ie7" lang="en"> <![endif]-->
+<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!--><html lang="en"> <!--<![endif]-->
+<head>
+	<link rel="icon"
+	      type="image/ico"
+	      href="/figures/favicon.ico" />
+	<!-- Basic Page Needs
+  ================================================== -->
+	<meta charset="utf-8">
+	<title>The restriktor project</title>
+	<meta name="description" content="restriktor - constrained statistical inference">
+	<meta name="author" content="Leonard Vanbrabant">
+
+	<!-- Mobile Specific Metas
+  ================================================== -->
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+	<!-- CSS
+  ================================================== -->
+  <link rel="stylesheet" href="/css/skeleton_base.css">
+	<link rel="stylesheet" href="/css/skeleton_skeleton.css">
+	<link rel="stylesheet" href="/css/skeleton_layout.css">
+  <link rel="stylesheet" href="/css/custom-sass.css">
+  <link rel="stylesheet" href="/css/pygments.css">
+
+<!-- Load jQuery -->
+<!-- <script src="//code.jquery.com/jquery-1.11.1.min.js"></script> -->
+<!-- Load KaTeX -->
+<!-- <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/KaTeX/0.1.1/katex.min.css"> -->
+<!-- <script src="//cdnjs.cloudflare.com/ajax/libs/KaTeX/0.1.1/katex.min.js"></script> -->
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+		tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    },
+		TeX: { extensions: ["AMSmath.js", "AMSsymbols.js"] }
+  });
+</script>
+<script type="text/javascript"
+    src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+	<!--[if lt IE 9]>
+		<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+	<![endif]-->
+
+	<!-- Favicons
+	================================================== -->
+	<!--link rel="shortcut icon" href="images/favicon.ico"-->
+	<!--link rel="apple-touch-icon" href="images/apple-touch-icon.png"-->
+	<!--link rel="apple-touch-icon" sizes="72x72" href="images/apple-touch-icon-72x72.png"-->
+	<!--link rel="apple-touch-icon" sizes="114x114" href="images/apple-touch-icon-114x114.png"-->
+
+    <!-- <script type="text/javascript">
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-16524231-1']);
+        _gaq.push(['_trackPageview']);
+
+        (function() {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+    </script> -->
+
+</head>
+<body>
+
+	<!-- Primary Page Layout
+	================================================== -->
+	<div class="siteWideHeader">
+		<div id="header" class="container">
+
+			<div class=" columns headerNew">
+				<img src="/figures/restriktor.png" alt="restriktor"/>
+				<h1>
+					<a href="/index.html">restriktor</a>
+					<span class="subTitle">constrained statistical inference</span>
+				</h1>
+				<!-- <img src="/figures/restriktor.png" alt="restriktor"/> -->
+			</div>
+
+			<!-- <div class="four columns">
+				<h1 class="remove-bottom">
+					<a href="/index.html">restriktor</a>
+				</h1>
+	      <h6>constrained statistical inference</h6>
+				<img src="/figures/restriktor.png" alt="restriktor" width="50%"/>
+			</div>
+	    <div id="topnav" class="twelve columns">
+	      <h1 class="remove-bottom">&nbsp;</h1>
+	      <ul>
+	        <li><a href="/index.html">Home</a></li>
+	        <li><a href="/why/index.html">Why use restriktor</a></li>
+	        <li><a href="/tutorial/index.html">Tutorial</a></li>
+	        <li><a href="/history/index.html">Version history</a></li>
+	      </ul>
+	    </div> -->
+	  </div><!-- container -->
+
+		<div id="menu" class="container">
+			  <div id="topnav" class="thirteen columns offset-by-three">
+					<ul>
+		        <li><a href="/index.html">Home</a></li>
+		        <li><a href="/why/index.html">Why use restriktor?</a></li>
+		        <li><a href="/tutorial/index.html">Tutorial</a></li>
+						<li><a href="/references/bib.html">References</a></li>
+						<li><a href="/history/index.html">Version history</a></li>
+		      </ul>
+				</div>
+		</div>
+	</div>
+
+  <div class="container">
+		<div id="nav" class="three columns">
+      <!-- <hr /> -->
+        <h4>Version History</h4>
+<ul class="breadcrumbs">
+  <li><a href="/history/index.html">Overview</a></li>
+  <li><a href="/history/dot1.html">0.1 Series</a></li>
+  <li><a href="/history/dot2.html">0.2 Series</a></li>
+  <li><a href="/history/dot3.html">0.3 Series</a></li>
+  <li><a href="/history/dot4.html">0.4 Series</a></li>
+  <li><a href="/history/dot5.html">0.5 Series</a></li>
+  <li><a href="/history/dot6.html">0.6 Series</a></li>
+</ul>
+
+</div>
+<div class="thirteen columns">
+<h5 id="version-0.6-50">Version 0.6-50</h5>
+<ul>
+  <li><p>Released on CRAN: June 11, 2026</p></li>
+  <li><p>Added <code>leave1studyout()</code>, a new S3 method for <code>evSyn</code> objects that performs a leave-one-study-out sensitivity analysis: the evidence synthesis is recomputed each time with one study omitted. Supports all IC types (GORIC, GORICC, GORICA, GORICAC) and all <code>type_ev</code> options (<code>"added"</code>, <code>"equal"</code>, <code>"average"</code>).</p></li>
+  <li><p>Added support for <code>goric()</code> for objects of class <code>effectlite</code>.</p></li>
+  <li><p>Extended <code>evSyn()</code> to accept a plain <code>data.frame</code> as input in addition to <code>escalc</code> objects from the <strong>metafor</strong> package.</p></li>
+  <li><p>Extended the <code>order_studies</code> argument in <code>evSyn()</code> and all <code>evSyn_*</code> subfunctions to accept a numeric permutation vector, allowing a fully custom study ordering in addition to the existing <code>"input_order"</code>, <code>"ascending"</code>, and <code>"descending"</code> options.</p></li>
+  <li><p>Fixed a bug in <code>evSyn_est()</code> where <code>study_sample_nobs</code> passed via an <code>escalc</code> object was a list rather than a vector, causing GORICAC computations to fail; resolved by adding an <code>unlist()</code> call.</p></li>
+  <li><p>Improved and expanded error and warning messages throughout to enhance clarity and diagnostics.</p></li>
+  <li><p>Improved the <code>plot()</code> method for <code>evSyn</code> objects with better handling of axis labels and study ordering.</p></li>
+  <li><p>Internal refactoring of chi-square-bar weight computation and IC weight functions for improved numerical robustness.</p></li>
+</ul>
+	
+<h5 id="version-0.6-30">Version 0.6-30</h5>
+  <ul>
+	  <li><p>Released on CRAN: February 5, 2026</p></li>
+	  <li><p>Added support for gorica() for lm objects using the unbiased covariance matrix of parameter estimates.</p></li> 
+	  <li><p>Extended gorica() for lavaan objects to allow the use of the joint covariance matrix of parameter estimates, enabling simultaneous evaluation of both defined and labeled parameters.</p></li> 
+	  <li><p>Improved and expanded error and warning messages to enhance clarity and diagnostics.</p></li> 
+ </ul>
+
+<h5 id="version-0.6-10">Version 0.6-10</h5>
+  <ul>
+	  <li><p>Released on CRAN: December 20, 2024</p></li>
+	  <li><p>This is mainly a maintenance release.</p></li>
+	  <li><p>New argument Heq for the goric function: If Heq = TRUE and comparison is the complement, the null-hypothesis is added to the set of hypotheses. </p></li> 
+	  <li><p>Added support for the evSyn() function for objects of class escalc from the metafor package.</p></li>
+	  <li><p>The output of the goric() function now shows clear conclusions and more informative messages.</p></li>	  
+  </ul>
+
+</div>
+
+</body>
+</html>

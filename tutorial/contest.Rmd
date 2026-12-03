@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<!--[if lt IE 7 ]><html class="ie ie6" lang="en"> <![endif]-->
+<!--[if IE 7 ]><html class="ie ie7" lang="en"> <![endif]-->
+<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!--><html lang="en"> <!--<![endif]-->
+<head>
+	<link rel="icon"
+	      type="image/ico"
+	      href="/figures/favicon.ico" />
+	<!-- Basic Page Needs
+  ================================================== -->
+	<meta charset="utf-8">
+	<title>The restriktor project</title>
+	<meta name="description" content="restriktor - constrained statistical inference">
+	<meta name="author" content="Leonard Vanbrabant">
+
+	<!-- Mobile Specific Metas
+  ================================================== -->
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+	<!-- CSS
+  ================================================== -->
+  <link rel="stylesheet" href="/css/skeleton_base.css">
+	<link rel="stylesheet" href="/css/skeleton_skeleton.css">
+	<link rel="stylesheet" href="/css/skeleton_layout.css">
+  <link rel="stylesheet" href="/css/custom-sass.css">
+  <link rel="stylesheet" href="/css/pygments.css">
+
+<!-- Load jQuery -->
+<!-- <script src="//code.jquery.com/jquery-1.11.1.min.js"></script> -->
+<!-- Load KaTeX -->
+<!-- <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/KaTeX/0.1.1/katex.min.css"> -->
+<!-- <script src="//cdnjs.cloudflare.com/ajax/libs/KaTeX/0.1.1/katex.min.js"></script> -->
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+		tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    },
+		TeX: { extensions: ["AMSmath.js", "AMSsymbols.js"] }
+  });
+</script>
+<script type="text/javascript"
+    src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS_HTML">
+</script>
+	<!--[if lt IE 9]>
+		<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+	<![endif]-->
+
+	<!-- Favicons
+	================================================== -->
+	<!--link rel="shortcut icon" href="images/favicon.ico"-->
+	<!--link rel="apple-touch-icon" href="images/apple-touch-icon.png"-->
+	<!--link rel="apple-touch-icon" sizes="72x72" href="images/apple-touch-icon-72x72.png"-->
+	<!--link rel="apple-touch-icon" sizes="114x114" href="images/apple-touch-icon-114x114.png"-->
+
+    <!-- <script type="text/javascript">
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-16524231-1']);
+        _gaq.push(['_trackPageview']);
+
+        (function() {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+    </script> -->
+
+</head>
+<body>
+
+	<!-- Primary Page Layout
+	================================================== -->
+	<div class="siteWideHeader">
+		<div id="header" class="container">
+
+			<div class=" columns headerNew">
+				<img src="/figures/restriktor.png" alt="restriktor"/>
+				<h1>
+					<a href="/index.html">restriktor</a>
+					<span class="subTitle">constrained statistical inference</span>
+				</h1>
+				<!-- <img src="/figures/restriktor.png" alt="restriktor"/> -->
+			</div>
+
+			<!-- <div class="four columns">
+				<h1 class="remove-bottom">
+					<a href="/index.html">restriktor</a>
+				</h1>
+	      <h6>constrained statistical inference</h6>
+				<img src="/figures/restriktor.png" alt="restriktor" width="50%"/>
+			</div>
+	    <div id="topnav" class="twelve columns">
+	      <h1 class="remove-bottom">&nbsp;</h1>
+	      <ul>
+	        <li><a href="/index.html">Home</a></li>
+	        <li><a href="/why/index.html">Why use restriktor</a></li>
+	        <li><a href="/tutorial/index.html">Tutorial</a></li>
+	        <li><a href="/history/index.html">Version history</a></li>
+	      </ul>
+	    </div> -->
+	  </div><!-- container -->
+
+		<div id="menu" class="container">
+			  <div id="topnav" class="thirteen columns offset-by-three">
+					<ul>
+		        <li><a href="/index.html">Home</a></li>
+		        <li><a href="/why/index.html">Why use restriktor?</a></li>
+		        <li><a href="/tutorial/index.html">Tutorial</a></li>
+						<li><a href="/references/bib.html">References</a></li>
+						<li><a href="/history/index.html">Version history</a></li>
+		      </ul>
+				</div>
+		</div>
+	</div>
+
+  <div class="container">
+		<div id="nav" class="three columns">
+      <!-- <hr /> -->
+        <h4>Tutorial</h4>
+<ul class="breadcrumb">
+  <li><a href="/tutorial/index.html">Before you start</a></li>
+  <!-- <li><a href="/tutorial/before.html">Before you start</a></li> -->
+  <li><a href="/tutorial/install.html">Installation</a></li>
+  <li><a href="/tutorial/importdata.html">Import dataset</a></li>
+  <li><a href="/tutorial/syntax.html">Constraint syntax</a></li>
+  <li><a href="/tutorial/restriktor.html">restriktor() function</a></li>
+  <li><a href="/tutorial/contest.html">iht() function</a></li>
+  <li><a href="/tutorial/example1.html">Ex.1 - Ordered means - ANOVA </a></li>
+  <li><a href="/tutorial/example2.html">Ex.2 - Ordered adjusted means - ANCOVA</a></li>
+  <li><a href="/tutorial/example3.html">Ex.3 - Ordered means with effect-sizes</a></li>
+  <li><a href="/tutorial/example4.html">Ex.4 - Ordered standardized regression coefficients</a></li>
+  <li><a href="/tutorial/example5.html">Ex.5 - Testing for effects in the linear model</a></li>
+  <li><a href="/tutorial/example6.html">Ex.6 - Model selection</a></li>
+</ul>
+
+
+
+		</div>
+		<div class="thirteen columns">
+       <!-- <hr /> -->
+         ### iht() function ###
+The iht() function is for informative hypothesis testing. The minimal requirement
+is a fitted <code>restriktor()</code> object. The remaining options, can be changed to your
+personal preferences.
+
+```{r eval = FALSE, echo = TRUE, comment=""}
+iht(object, type = "summary", test = "F", neq.alt = 0,
+    boot = "no", R = 9999, p.distr = rnorm,
+    parallel = "no", ncpus = 1L, cl = NULL, seed = 1234,
+    verbose = FALSE, control = NULL, ...)
+```
+
+For example, the syntax might look as follows:
+
+```{r eval = FALSE, echo = TRUE, comment=""}
+iht(restr.ANOVA)
+```
+
+### Hypothesis tests ###
+<strong>Type A</strong>: Test H0: all restrictions with equalities ("=") active
+against HA: at least one inequality restriction (">") strictly true.
+
+<strong>Type B</strong>: Test H0: all restrictions with inequalities (">") (including
+some equalities ("=")) active against HA: at least one restriction false (some
+equality restrictions may be maintained).
+
+<strong>Type C</strong>: Test H0: at least one restriction false ("<") against HA:
+all restrictions strictly true (">"). This test is based on the union-intersection
+principle. Note that, this test only makes sense in case of no equality constraints.
+
+<strong>Type global</strong>: equal to Type A but H0 contains additional equality
+constraints. This test is analogue to the global F-test in lm, where all coefficients
+but the intercept equal 0.
+
+The null-distribution of hypothesis test Type C is based on a t-distribution (one-sided).
+Its power can be poor in case of many inequality restrictions. Its main role is to
+prevent wrong conclusions from significant results from hypothesis test Type A.
+
+The exact finite sample distributions of the non-robust F-, score- and LR-test
+statistics based on restricted OLS estimates and normally distributed errors,
+are a mixture of F-distributions under the null hypothesis (Wolak, 1987). In
+agreement with Silvapulle (1992), we found that the results based on these mixtures
+of F-distributions approximate the tail probabilities of the robust tests better
+than their asymptotic distributions. Therefore, all p-values for hypothesis test
+Type "A", "B" and "global" are computed based on mixtures of F-distributions.
+
+Note that, in case of equality constraints only, the null-distribution of the
+(robust) F-test statistics is based on an F-distribution. The (robust) Wald- and
+(robust) score-test statistics are based on chi-square distributions.
+
+### print() function ###
+By default, the iht() function prints an overview of all available hypothesis
+tests.
+
+```{r eval = TRUE, echo = TRUE, comment=""}
+iht(fit.ANOVA, constraints = myConstraints)
+```
+
+Instead of an overview of all available hypothesis tests, separate hypothesis tests
+can be obtained, which provide more detailed information, such as the restricted
+estimates under the null- and alternative-hypothesis. The results for hypothesis
+test Type A can be requested as follows:
+
+```{r eval = FALSE, echo = TRUE, comment=""}
+iht(fit.ANOVA, constraints = myConstraints, type = "A")
+```
+
+By default, the <code>iht()</code> function uses the F-bar test-statistic.
+In addition, a likelihood ratio (LR) test and a score-test are available and can
+be obtained by adding the argument <code>test = "score"</code> or <code>"LRT"</code>
+to the <code>iht()</code> function.
+
+```{r eval = FALSE, echo = TRUE, comment=""}
+iht(fit.ANOVA, constraints = myConstraints, type = "A", test = "score")
+```
+
+
+#### Explaining the iht() arguments ####
+- <code>object:</code> an object of class <code>conLM</code> or <code>conRLM</code>.
+
+- <code>type:</code> hypothesis test type "A", "B", "C", "global", or "summary"
+  (default).
+
+- <code>test:</code> test statistic; for information about the null-distribution
+  see details.
+  - for objects of class lm; if "F" (default), the F-bar statistic (Silvapulle, 1996)
+    is computed. If "LRT", a likelihood ratio test statistic (Silvapulle and Sen, 2005,
+    chp 3.) is computed. If "score", a one-sided score test statistic (Silvapulle, M.J. and Silvapulle, P., 1995) is computed. Note that, in case of equality constraints only, the
+    usual unconstrained F-, Wald-, LR- and score-test statistic is computed.
+
+  - for objects of class rlm; if "F" (default), a robust likelihood ratio type
+    test statistic (Silvapulle, 1992a) is computed. If "Wald", a robust Wald
+    test statistic (Silvapulle, 1996) is computed. If "Wald2", a robust Wald test
+    statistic (Silvapulle, 1992b) is computed. If "score", a one-sided score test
+    statistic (Silvapulle, 1996) is computed. Note that, in case of equality
+    constraints only, unconstrained robust F-, Wald-, score-test statistics are
+    computed.
+
+- <code>neq.alt</code> integer: number of equality restrictions that are
+  maintained under the alternative hypothesis (for hypothesis test type "B").
+
+- <code>boot:</code> the null-distribution of these test-statistics
+  (except under type "C") takes the form of a mixture of F-distributions. The
+  tail probabilities can be computed directly via bootstrapping; if
+  <code>"parametric"</code>, the p-value is computed based on the parametric
+  bootstrap. By default, samples are drawn from a normal distribution with mean
+  zero and variance one. See <code>p.distr</code> for other distributional options.
+  If <code>"model.based"</code>, a model-based bootstrap method is used. Instead
+  of computing the p-value via simulation, the p-value can also be computed using
+  the chi-bar-square weights. If <code>"no"</code>, the p-value is computed
+  based on the weights obtained via simulation (<code>mix.weights = "boot"</code>) or
+  using the multivariate normal distribution function (<code>mix.weights = "pmvnorm"</code>).
+  Note that, these weights are already available in the conLM, conRLM, and conGLM
+  object. However, there are two exception in case of a conRLM object. If
+  <code>test</code> = <code>"Wald"</code> or <code>"score"</code> the weights
+  need to be recalculated.
+
+- <code>R:</code> integer; number of bootstrap draws for <code>boot</code>. The
+  default value is set to 9999. Parallel options are available.
+
+- <code>p.distr:</code> random generation distribution for the parametric
+   bootstrap. For all available distributions see <code>?distributions</code>.
+   For example, if <code>rnorm</code>, samples are drawn from the normal
+  distribution (default) with mean zero and variance one. If<code>rt</code>,
+  samples are drawn from a t-distribution. If <code>rchisq</code>, samples are
+  drawn from a chi-square distribution. The distributional parameters will be
+  passed in via ...
+
+- <code>df:</code> degrees of freedom for <code>p.distr</code>.
+
+- <code>digits:</code> the number of significant digits to use when printing.
+
+- <code>parallel:</code> the type of parallel operation to be used (if any). If
+  missing, the default is set "no".
+
+- <code>ncpus:</code> integer: number of processes to be used in parallel
+  operation: typically one would chose this to the number of available CPUs.
+
+- <code>cl:</code> an optional parallel or snow cluster for use if parallel = "snow".
+  If not supplied, a cluster on the local machine is created for the duration of
+  the iht call.
+
+- <code>seed:</code> seed value. The default value is set to 1234.
+
+- <code>verbose:</code> logical; if TRUE, information is shown at each bootstrap
+  draw.
+
+- <code>control:</code> a list of control arguments:
+  - <code>absval:</code> tolerance criterion for convergence
+    (default = sqrt(.Machine$double.eps)). Only used for model of class lm.
+  - <code>maxit:</code> the maximum number of iterations for the optimizer
+    (default = 10000). Only used for model of class mlm (not yet supported).
+  - <code>tol:</code> numerical tolerance value. Estimates smaller than
+    <code>tol:</code> are set to 0.
+
+- <code>...:</code>additional arguments to be passed to the p.distr function.
+
+       <hr />
+		</div>
+	</div><!-- container -->
+
+<!-- End Document
+================================================== -->
+</body>
+</html>

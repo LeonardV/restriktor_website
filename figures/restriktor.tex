@@ -1,0 +1,18 @@
+\documentclass[border=1mm]{standalone}
+\usepackage{pgfplots}
+\usepackage{color}
+\definecolor{military}{RGB}{75,88,66}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+    hide axis, clip=false,
+    y domain=0:2*pi,
+    samples=20,axis equal, view={45}{20}]
+\addplot3 [domain=0:3,surf,shader=flat,z buffer=sort,fill=white, draw=military, line join=bevel] 
+    ({(1.3*x-floor(x))*x^0.2*cos(deg(y))},
+     {(1.3*x-floor(x))*x^0.2*sin(deg(y))},
+     {-5*x});
+%\addplot3 [domain=0:4.5, samples=10, samples y=0, fill=yellow!85!red, draw=yellow!55!red] ({0},{sin(x/5*360) * (1 - x + floor(x)) },{cos(x/5*360) * (1 - x + floor(x) )  + 0.5}) -- cycle;
+\end{axis}
+\end{tikzpicture}%
+\end{document}
