@@ -1,0 +1,223 @@
+---
+title: "Version history"
+description: "All restriktor releases on CRAN, with new features, changes and bug fixes."
+toc-depth: 2
+---
+
+This page keeps a record of all versions of restriktor that have been released on [CRAN](https://cran.r-project.org/package=restriktor). For each version, we briefly list the new features, changes and the bugs that were fixed.
+
+## 0.6 series {#series-06}
+
+### Version 0.6-50
+
+- Released on CRAN: June 11, 2026
+
+- Added `leave1studyout()`, a new S3 method for `evSyn` objects that performs a leave-one-study-out sensitivity analysis: the evidence synthesis is recomputed each time with one study omitted. Supports all IC types (GORIC, GORICC, GORICA, GORICAC) and all `type_ev` options (`"added"`, `"equal"`, `"average"`).
+
+- Added support for `goric()` for objects of class `effectlite`.
+
+- Extended `evSyn()` to accept a plain `data.frame` as input in addition to `escalc` objects from the **metafor** package.
+
+- Extended the `order_studies` argument in `evSyn()` and all `evSyn_*` subfunctions to accept a numeric permutation vector, allowing a fully custom study ordering in addition to the existing `"input_order"`, `"ascending"`, and `"descending"` options.
+
+- Fixed a bug in `evSyn_est()` where `study_sample_nobs` passed via an `escalc` object was a list rather than a vector, causing GORICAC computations to fail; resolved by adding an `unlist()` call.
+
+- Improved and expanded error and warning messages throughout to enhance clarity and diagnostics.
+
+- Improved the `plot()` method for `evSyn` objects with better handling of axis labels and study ordering.
+
+- Internal refactoring of chi-square-bar weight computation and IC weight functions for improved numerical robustness.
+
+### Version 0.6-30
+
+- Released on CRAN: February 5, 2026
+
+- Added support for gorica() for lm objects using the unbiased covariance matrix of parameter estimates.
+
+- Extended gorica() for lavaan objects to allow the use of the joint covariance matrix of parameter estimates, enabling simultaneous evaluation of both defined and labeled parameters.
+
+- Improved and expanded error and warning messages to enhance clarity and diagnostics.
+
+### Version 0.6-10
+
+- Released on CRAN: December 20, 2024
+
+- This is mainly a maintenance release.
+
+- New argument Heq for the goric function: If Heq = TRUE and comparison is the complement, the null-hypothesis is added to the set of hypotheses.
+
+- Added support for the evSyn() function for objects of class escalc from the metafor package.
+
+- The output of the goric() function now shows clear conclusions and more informative messages.
+
+## 0.5 series {#series-05}
+
+### Version 0.5-90
+
+- Released on CRAN: September 12, 2024
+
+- This is mainly a maintenance release.
+
+- Added support: goric now accepts objects of class lm, glm, aov, numeric, lavaan, CTmeta, rma, nlmerMod, glmerMod, and lmerMod
+
+- A vignette is added for the benchmark function.
+
+- Added support: the benchmark function can be parallelized using the future package.
+
+- Added plot() function for benchmark.
+
+### Version 0.5-80
+
+- Released on CRAN: July 6, 2024
+
+- A new function benchmark(): The 'benchmark' function performs benchmarking for models using the Generalized Order-Restricted Information Criterion (Approximation) (GORIC(A)). It can benchmark ratio-of-GORIC(A)-weights, ratio-of-likelihood-weights, GORIC(A) weights, and likihood differences.
+
+### Version 0.5-60
+
+- Released on CRAN: May 25, 2024
+
+- Added support for truncated normal sampling for calculating mixing weights (a.k.a., chi-bar-square weights) to ensure for example that correlation values stay within the allowable range of -1 to 1.
+
+- Implemented iterative mixing-weight updating with convergence checking. If mix_weights = "boot", convergence is checked by adding chunks of say 5000 samples per iteration, comparing absolute weight differences to the convergence criterion, and continuing until convergence or the maximum number of iterations is reached.
+
+- Fix bug if contraint syntax contained abs(), for example 'x1 \< 0 & abs(x2) \< 1'. This resulted in a wrong constraint matrix.
+
+- Goric() now treats range restrictions as equalities, and Amat is checked for linear dependence, reducing it to row echelon form for penalty calculation. This reduces switching to the bootstrap method for calculating the mixing weights.
+
+### Version 0.5-30
+
+- Released on CRAN: October 4, 2023
+
+- Mainly a maintenance release.
+
+- The norm2 package has been replaced by the norm package.
+
+- Improved error messages for the goric function.
+
+### Version 0.5-20
+
+- Released on CRAN: July 7, 2023
+
+- A new function evSyn(): GORIC(A) evidence synthesis aggregates the evidence for theory-based hypotheses from multiple studies that may use diverse designs to investigate the same central theory.
+
+## 0.4 series {#series-04}
+
+### Version 0.4-50
+
+- Released on CRAN: March 23, 2023
+
+- The goric function has a new argument missing = and can be set to 'two-stage' (Savalei and Bentler, 2009). In this approach, missing data are imputed using an EM algorithm for continuous outcome variable. In addition, using the new argument auxiliary =, variables can be included to improve the imputation model.
+
+- The goric function can now handle objects of class restriktor, lm, numeric (vector with the parameter estimates of any model), lavaan, CTmeta, and rma.
+
+- The goric summary now shows the ratio of penalty weights and the ratio of likelihood weights.
+
+- The constraint syntax now knows how to handle constraints of format "(x1,x2,x3) \> 0".
+
+## 0.3 series {#series-03}
+
+### Version 0.3-400
+
+- Released on CRAN: February 18, 2022
+
+- D-statistic: bootstrap a lavaan model with (in)equality constraints. This is used to evualate a constrained hypothesis in SEM.
+
+- The constraint syntax now knows how to handle constraints of format x1 \< x2 \< x3.
+
+- Equailty constraints can now also be specified using '=' (or '==').
+
+### Version 0.3-100
+
+- Released on CRAN: July 19, 2021
+
+- Added support; the goric() function now supports objects of class CTmeta.
+
+- Added support; the constraint syntax now knows how to handle abs().
+
+## 0.2 series {#series-02}
+
+### Version 0.2-800
+
+- Released on CRAN: February 25, 2020
+
+- Added support; the goric() function now supports objects of class lavaan.
+
+- More informative error, warning messages.
+
+- Performance boost for computing the level probablities using the bootstrap method.
+
+- The name(s) of the constraint object(s) are now properly inherited in the goric.print().
+
+### Version 0.2-600
+
+- Released on CRAN: January 27, 2020
+
+- Added support; small sample correction for the goric (i.e., type = goricc) and the gorica (i.e., type goricac).
+
+### Version 0.2-15
+
+- Released on CRAN: May 24, 2019
+
+- Added support; Generalized Order-Restrikted Information Criterion Approximation (GORICA). This method can be applied to a wide variaty of statistical models.
+
+## 0.1 series {#series-01}
+
+### Version 0.1-80.711
+
+- Released on CRAN: December 5, 2017
+
+- Fixed bug; the print.goric() function gave the wrong relative evidence in case of the complement.
+
+- Changed; the first robust Wald test has been removed. In linear models the first and second Wald tests are equivalent.
+
+- Changed; the test-statistics for robust M- and MM-estimators have been updated. The robust Wald test now uses the full parameter vector. Only the robust score test uses the block that corresponds to the inequality-constrained parameters in the covariance matrix of the M- and MM-estimator.
+
+- Changed; the standard deviation from the summary.rlm() function is not correct. It uses a robust version of the sum of squares. Therefore, it has been changed to the method given in Yohai (1987, p. 648, Eq. 4.2, 4.3 and 4.4).
+
+- Added support (not fully tested yet); These new argument `bound` for the goric() function allows for testing 'about equality' constraints.
+
+- Added support; information about the weights is printed in the restriktor() output and the summary() output for objects of class rlm.
+
+- Known issues:
+
+  - same as 0.1-70.
+
+- Bugs/glitches discovered after the release:
+
+  - just released.
+
+### Version 0.1-70
+
+- Released on CRAN: August 24, 2017
+
+- Fixed bug; the parametric and model-based bootstrap resulted in an error for the Wald and score test-statistic (class rlm only).
+
+- Fixed bug; an error was given if mix.weights = "none" and no constraints were specified.
+
+- Changed; the test-statistics for robust M- and MM-estimators have been updated. For most bounded-influence estimators the error distribution should be symmetric, otherwise the intercept and center of the error distribution are confounded. Therefore, to compute the test-statistics we now use the block that corresponds to the inequality-constrained slope parameters in the covariance matrix of the M- and MM-estimator.
+
+- Added support; the parametric bootstrap for shifted/relocated cones is now supported for the gaussian family.
+
+- Added support; the goric() function can now compute the complement of one order-constrained hypothesis.
+
+- Added support; order-constrained estimates for the multivariate normal linear model. No standard errors are available (yet).
+
+- Added support; likelihood ratio test-statistic for the multivariate normal linear model. No Wald- or score-test statistic is available (yet).
+
+- Known issues:
+
+  - the parametric bootstrap for shifted/relocated closed convex cones is incorrect if the family object is not gaussian.
+
+- Bugs/glitches discovered after the release:
+
+  - The print.goric() function gives the wrong relative evidence in case of the complement. The goric weights are correct, so the values can easily be calculated by hand.
+
+### Version 0.1-55
+
+- Released on CRAN: February 22, 2017
+
+- Known issues:
+
+  - the parametric bootstrap for shifted/relocated closed convex cones is incorrect if the parametric bootstrap is used. For now, an error is given. This will be fixed in the next release.
+
+- Bugs/glitches discovered after the release:

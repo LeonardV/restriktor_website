@@ -1,0 +1,10 @@
+/.quarto/
+/_site/
+/_freeze/
+# Wordt bij elke build uit de pakketrepo opgehaald:
+/vignettes/
+*_files/
+.Rhistory
+.Rproj.user/
+
+**/*.quarto_ipynb

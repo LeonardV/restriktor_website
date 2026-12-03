@@ -1,0 +1,144 @@
+---
+title: "The restriktor() function"
+---
+
+```{r}
+#| include: false
+library(restriktor)
+```
+
+The restriktor() function computes the restricted estimates. The minimal requirement
+for this function is a fitted unconstrained model object. currently, restriktor
+can deal with the standard linear model (`lm`), the robust estimation of
+the linear model (`rlm`), and the generalized linear model (`glm`):
+
+```{r eval = FALSE, echo = TRUE, comment=""}
+restriktor(object, constraints = NULL, se = "standard", B = 999,
+           rhs = NULL, neq = 0L, mix.weights = "pmvnorm",
+           mix.bootstrap = 99999L, parallel = "no", ncpus = 1L,
+           cl = NULL, seed = NULL, control = NULL, verbose = FALSE,
+           debug = FALSE, ...)
+```
+All available options and default settings are discussed below.
+
+The `restriktor()` syntax might look as follows:
+
+```{r eval = TRUE, echo = FALSE, comment=""}
+library(restriktor)
+DATA <- subset(ZelazoKolb1972, Group != "Control")
+
+myConstraints <- ' GroupActive  < GroupPassive
+                   GroupPassive < GroupNo '
+
+fit.ANOVA <- lm(Age ~ -1 + Group, data = DATA)
+```
+
+```{r eval = TRUE, echo = TRUE, comment=""}
+restr.ANOVA <- restriktor(fit.ANOVA, constraints = myConstraints)
+```
+
+## print() and summary() function
+For the restriktor object is a `print()` and a `summary()`
+function available. The `print()` function gives a brief overview of
+the restricted estimates.
+
+```{r eval = TRUE, echo = TRUE, comment=""}
+print(restr.ANOVA)
+```
+
+The `summary()` function provides a clear summary of the restricted
+estimates, standard errors and p-values. In case of bootstrapped standard errors
+confidence intervals are computed. The summary results can be requested as follows:
+
+```{r eval = TRUE, echo = TRUE, comment=""}
+summary(restr.ANOVA)
+```
+
+The Generalized Order-Restrikted Information Criterion (GORIC) is for model
+selecting under (in)equality constraints and is demonstrated in [example 6](/tutorial/example6.html).
+
+## Explaining the restriktor arguments
+- `object:` a fitted linear model object of class "lm", or a
+  fitted robust linear model object of class "rlm". For class "rlm",
+  both `M` and `MM` estimation are supported. For the
+  loss function only the `bisquare` is supported for now,
+  otherwise the function gives an error.
+
+- `constraints:` there are two ways to constrain parameters.
+  First, the constraint syntax consists of one or more text-based descriptions,
+  where the syntax can be specified as a literal string enclosed by single
+  quotes. Only the names of `coef(model)` can be used as names. See
+  [constraint syntax](/tutorial/syntax.html).
+
+    Second, the constraint syntax consists of a matrix R (or a vector in case of
+    one constraint) and defines the left-hand side of the constraint R&theta; > rhs,
+    where each row represents one constraint. The number of columns needs to
+    correspond to the number of parameters estimated (&theta;) by model. The rows
+    should be linear independent, otherwise the function gives an error. For
+    more information about constructing the matrix R and `rhs`
+    see [constraint syntax](/tutorial/syntax.html).
+
+- `se:` if "`standard`" (default), conventional standard errors
+  are computed based on inverting the observed augmented information
+  matrix. If "`HC0`" or just "`HC`", heteroskedastic robust
+  standard errors are computed (a.k.a Huber White). The options "`HC1`",
+  "`HC2`", "`HC3`", "`HC4`", "`HC4m`", and
+  "`HC5`" are refinements of "`HC0`". For more details about
+  heteroskedastic robust standard errors type `?sandwich`. If
+  "`boot.standard`", bootstrapped standard errors are computed using
+  standard bootstrapping. If "`boot.model.based`" or "`boot.residual`",
+  bootstrapped standard errors are computed using model-based bootstrapping. If
+  "`none`", no standard errors are computed.
+
+- `B:` integer; number of bootstrap draws for `se`. The
+  default value is set to 999. Parallel support is available.
+
+- `rhs:` vector on the right-hand side of the constraints;
+  R&theta; > rhs. The length of this vector equals the number of rows of the
+  constraint matrix R and consists of zeros by default. Note: only used if
+  constraint input is a matrix or vector.
+
+- `neq:` integer (default = 0) treating the number of constraint rows
+  as equality constraints instead of inequality constraints. For example,
+  if `neq = 2`, this means that the first two rows of the constraint
+  matrix R are treated as equality constraints. Note: only used if constraint
+  input is a matrix or vector.
+
+- `mix.weights:` if "pmvnorm" (default), the chi-bar-square weights are computed
+  based on the multivariate normal distribution function with additional Monte
+  Carlo steps. If "boot", the chi-bar-square weights are computed using parametric
+  bootstrapping. If "none", no chi-bar-square weights are computed. The weights
+  are necessary in the restriktor.summary function for computing the GORIC.
+  Moreover, the weights are re-used in the iht function for computing the p-value
+  for the test-statistic, unless the p-value is computed directly via bootstrapping.
+
+- `mix.bootstrap:` integer; number of bootstrap draws for mix.weights = "boot".
+  The default value is set to 99999. Parallel support is available.
+
+- `parallel:` the type of parallel operation to be used (if any). If
+  missing, the default is set "no".
+
+- `ncpus:` integer: number of processes to be used in parallel
+  operation: typically one would chose this to the number of available CPUs.
+
+- `cl:` an optional parallel or snow cluster for use if
+  parallel = "snow". If not supplied, a cluster on the local machine is created
+  for the duration of the restriktor call.
+
+- `seed:` seed value.
+
+- `control:` a list of control arguments:
+    - `absval:` tolerance criterion for convergence
+      (default = sqrt(.Machine$double.eps)).
+    - `maxit:` the maximum number of iterations for the
+      optimizer (default = 10000). (currently not used).
+    - `tol:` numerical tolerance value. Estimates smaller
+      than `tol` are set to 0 (default = sqrt(.Machine$double.eps)).
+
+- `verbose:` logical; if TRUE, information is shown at each
+  bootstrap draw.
+
+- `debug:` if TRUE, debugging information about the constraints
+  is printed out.
+
+- `...:` no additional arguments for now.

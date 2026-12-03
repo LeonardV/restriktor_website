@@ -1,0 +1,112 @@
+---
+title: "Ordered means with effect-sizes"
+---
+
+```{r}
+#| include: false
+library(restriktor)
+```
+
+In this example we reconsider the `ZelazoKolb1972` dataset discussed
+in the example about ordered means (Ex.1). As a reminder, the purpose of the
+study was to test the claim that the walking exercises are associated with a
+reduction in the mean age at which children start to walk. The results confirmed
+strong evidence in favor of the order-constrained hypothesis $$ H_1: \mu_1 \leq \mu_2 \leq \mu_3 \leq \mu_4 $$. 
+The second question we like to answer is whether the differences between the means
+are relevant. To answer this question we use the popular effect-size measure
+Cohen's $d$ and is given by:
+
+$$
+d = \frac{\mu_{max} - \mu_{min}}{\sigma},
+$$
+
+where $\mu_{max}$is the largest of the$k$means and$\mu_{min}$ is the smallest
+of $k$means and$\sigma$ is the pooled standard deviation within the populations.
+
+Hypothesis $H_1$ can be reformulated such that the effect-sizes are included.
+According to Cohen, values of 0.2, 0.5 and 0.8 indicate a small, medium and large
+effect, respectively. The within group standard deviation ($\sigma$) equals 1.516:
+
+\begin{equation*}
+\begin{array}{l}
+H_1 =\\
+\end{array}
+\begin{array}{l}
+  (\mu_2 - \mu_1) / 1.516 \geq 0.2 \\\
+  (\mu_3 - \mu_2) / 1.516 \geq 0.2 \\\
+  (\mu_4 - \mu_3) / 1.516 \geq 0.2.
+\end{array}
+\end{equation*}
+
+This hypothesis states that $\mu_2$ is at least 0.2 standard deviations
+larger than $\mu_1$. The other two constraints have analogue interpretations.
+
+In what follows, we describe all steps to test this order constrained hypothesis.
+
+## Step 1. - load the restriktor library
+```{r eval = FALSE}
+library(restriktor)
+```
+
+## Step 2. - import data
+The `ZelazoKolb1972` dataset is available in restriktor and can be
+called directly, see next step.
+
+## Step 3. - fit the unconstrained ANOVA model
+An ANOVA model is just a special case of the linear model. Therefore, we can make
+use of the built-in linear model `lm()` function in R. The intercept (-1)
+is removed, such that the regression coefficients reflect the group means. To fit
+the unrestricted linear model type
+
+```{r eval = TRUE}
+fit.ANOVAd <- lm(Age ~ -1 + Group, data = ZelazoKolb1972)
+```
+
+## Step 4. - set up the constraint syntax
+The constraint syntax can be constructed by using the factor level names preceded
+by the factor name. To get the correct names, type
+
+```{r eval = TRUE, echo = TRUE, comment=""}
+names(coef(fit.ANOVAd))
+```
+
+Based on these factor level names, we can construct the constraint syntax:
+
+```{r eval = TRUE}
+myConstraints <- ' (GroupPassive - GroupActive)  / 1.516 > 0.2
+                   (GroupControl - GroupPassive) / 1.516 > 0.2
+                   (GroupNo      - GroupControl) / 1.516 > 0.2 '
+
+# note that the constraint syntax is enclosed within single quotes.
+```
+
+## Step 5a. (optional) - fit the order-constrained ANOVA model
+The restricted ANOVA model is estimated using the restriktor() function. The first
+argument to restriktor() is the fitted linear model and the second argument is
+the constraint syntax.
+
+```{r eval = TRUE}
+restr.ANOVAd <- restriktor(fit.ANOVAd, constraints = myConstraints)
+```
+
+## Step 5b. (optional) - summary of the restricted estimates
+```{r eval = TRUE, echo = TRUE, comment=""}
+summary(restr.ANOVAd)
+```
+
+## Step 6. - test the informative hypothesis
+```{r eval = TRUE, echo = TRUE, comment=""}
+## by default the iht() function prints a summary of all available
+## hypothesis tests. A more detailed overview of the separate hypothesis
+## tests can be requested by specifying the test = "" argument, e.g.,
+## iht(restr.ANOVAd, test = "A").
+iht(fit.ANOVAd, constraints = myConstraints)
+```
+
+## Step 7. - interpret the results
+In Ex.1 we found a significant result for the informative hypothesis. However,
+if we include a small effect-size in the hypothesis test, the mean differences
+become irrelevant. Although, the results from hypothesis test Type B show that
+all order-constraints are in line with the data ($\bar{\text{F}}^{\text{B}}\_{(0,1,2,3; 19)}$ = 0, p = 1), the results
+from hypothesis test Type A show that the null-hypothesis is not rejected in favor
+of the order-constrained hypothesis ($\bar{\text{F}}^{\text{A}}\_{(0,1,2,3; 19)}$ = 2.384, p = .1689).

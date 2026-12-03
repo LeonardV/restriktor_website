@@ -1,0 +1,111 @@
+---
+pagetitle: "restriktor – constrained statistical inference"
+description: "restriktor is an R package for testing and evaluating theory-based hypotheses with equality and inequality restrictions on parameters."
+toc: false
+page-layout: full
+---
+
+::: {.hero}
+![](assets/logo.png){fig-alt="restriktor logo"}
+
+<h1 class="wordmark">restriktor</h1>
+
+<p class="tagline">Constrained statistical inference in R</p>
+
+[Get started](gettingstarted.qmd){.btn .btn-restriktor .btn-lg}
+[Tutorial](tutorial/index.qmd){.btn .btn-outline-secondary .btn-lg}
+[GORIC(A)](goric/index.qmd){.btn .btn-outline-secondary .btn-lg}
+:::
+
+::: {.grid}
+::: {.g-col-12 .g-col-lg-8}
+
+## What is restriktor?
+
+Many researchers have specific expectations about the relations between
+parameters, such as means or regression coefficients. These expectations can
+often be expressed as order (inequality) restrictions, for example
+$\mu_1 \leq \mu_2 \leq \mu_3$. This is known as *informative hypothesis
+testing*.
+
+restriktor makes it easy to **test** and **evaluate** such theory-based
+hypotheses in (generalized) linear models and beyond. Incorporating your
+expectations directly in the analysis has clear benefits:
+
+- you test the hypothesis you are actually interested in;
+- substantially more power than classical tests;
+- no need for post-hoc tests and no inflated type I error rate.
+
+restriktor offers two complementary approaches:
+
+::::: {.feature-grid}
+::: {.feature}
+### Hypothesis testing
+Order-constrained estimation and testing with `restriktor()` and `iht()`:
+F-bar, Wald, score and likelihood-ratio tests, robust and bootstrapped
+inference. [Read the tutorial →](tutorial/index.qmd)
+:::
+::: {.feature}
+### Model selection with GORIC(A)
+Compare a set of theory-based hypotheses with `goric()`, combine evidence over
+studies with `evSyn()` and interpret results with benchmarks.
+[Learn more →](goric/index.qmd)
+:::
+:::::
+
+## A first example
+
+The dataset `ZelazoKolb1972` contains the age (in months) at which infants
+start to walk, for four treatment groups. The expectation is that walking
+exercises reduce the mean age at which a child starts to walk:
+
+![Order-constrained means in an ANOVA layout](figures/orderedMeans.png){fig-alt="Four ordered group means" width=70%}
+
+```{r}
+library(restriktor)
+
+# constraints use the factor name followed by the level names
+myConstraints <- ' GroupActive < GroupPassive < GroupControl < GroupNo '
+
+# fit the unrestricted model; -1 removes the intercept so that the
+# coefficients are the group means
+fit.ANOVA <- lm(Age ~ -1 + Group, data = ZelazoKolb1972)
+
+# test the informative hypothesis
+iht(fit.ANOVA, constraints = myConstraints)
+```
+
+See [example 1](tutorial/example1.qmd) for a step-by-step explanation.
+
+:::
+::: {.g-col-12 .g-col-lg-4}
+
+## News
+
+<ul class="news-list">
+<li><span class="date">11-06-2026</span> restriktor 0.6-50 released on CRAN. [What's new?](history/index.qmd#series-06)</li>
+<li><span class="date">05-02-2026</span> restriktor 0.6-30 released on CRAN.</li>
+<li><span class="date">19-12-2024</span> restriktor 0.6-10 released on CRAN.</li>
+<li><span class="date">11-09-2024</span> restriktor 0.5-90 released on CRAN.</li>
+</ul>
+
+[Full version history →](history/index.qmd)
+
+## Install
+
+```{r}
+#| eval: false
+install.packages("restriktor")
+```
+
+## Citation
+
+If you use restriktor, please cite the package. In R, type:
+
+```{r}
+#| eval: false
+citation("restriktor")
+```
+
+:::
+:::

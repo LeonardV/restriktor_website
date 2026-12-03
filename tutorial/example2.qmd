@@ -1,0 +1,109 @@
+---
+title: "Ordered adjusted means in an ANCOVA layout"
+---
+
+```{r}
+#| include: false
+library(restriktor)
+```
+
+In this example we consider the `AngerManagement` dataset, which is
+built-in restriktor. The data consists of a persons' decrease in aggression level
+between week 1 (intake) and week 8 (end of training) for four different treatment
+groups of anger management training, namely (1) no training, (2) physical training,
+(3) behavioral therapy, and (4) a combination of physical exercise and behavioral
+therapy. In addition, the dataset includes the covariate age. The purpose of the
+study was to test the assumption that the exercises would be associated with a
+reduction in the mean aggression levels with respect to the covariate age. In
+particular, the hypothesis of interest is:
+
+$$
+H^{adj}_1: \mu^{adj}\_{No} \leq \big\[\mu^{adj}\_{Physical} = \mu^{adj}\_{behavioral}\big\] \leq \mu^{adj}\_{Both},
+$$
+
+where $\mu^{adj}\_j$denotes the population adjusted mean for group$j$. This
+hypothesis states that the decrease in aggression levels is smallest for the
+'no training' group, larger for the 'physical training' group and “behavioral
+therapy' group, with no preference for either method, and largest in the
+'combination of physical exercise and behavioral therapy' group. Below a graphical
+representation of the order-constrained hypothesis.
+
+![ordered adjusted means example](/figures/orderedAdjustedMeans.png)
+
+In what follows, we describe all steps to test this hypothesis.
+
+## Step 1. - load the restriktor library
+```{r eval = FALSE}
+library(restriktor)
+```
+
+## Step 2. - import data
+The `AngerManagement` dataset is available in restriktor and can be
+called directly, see next step.
+
+## Step 3. - center the covariates
+To obtain adjusted means, the easiest way is by creating a new variable where the
+covariate 'age' is centered at its average. This can be done as follows:
+
+```{r eval = TRUE}
+AngerManagement$Age_Z <- AngerManagement$Age - mean(AngerManagement$Age)
+```
+
+## Step 4. - fit unconstrained ANCOVA model
+We use the newly created variable 'Age_Z' to get mean adjusted estimates:
+
+```{r eval = TRUE}
+fit.ANCOVA <- lm(Anger ~ -1 + Group + Age_Z, data = AngerManagement)
+```
+
+## Step 5. - set up the constraint syntax
+The constraint syntax can be constructed by using the factor level names. The
+correct names can be obtained in R by typing:
+
+```{r eval = TRUE, echo = TRUE, comment=""}
+names(coef(fit.ANCOVA))
+```
+
+Based on these factor level names, we can construct the constraint syntax:
+
+```{r eval = TRUE}
+myConstraints <- ' GroupNo         < GroupPhysical
+                   GroupPhysical  == GroupBehavioral
+                   GroupBehavioral < GroupBoth '
+
+#note that the constraint syntax is enclosed within single quotes.
+```
+
+## Step 6a. (optional) - fit the order-constrained ANCOVA model
+The restriktor() function computes the restricted estimates. The first
+argument to restriktor() is the fitted linear model and the second argument is
+the constraint syntax.
+
+```{r eval = TRUE}
+restr.ANCOVA <- restriktor(fit.ANCOVA, constraints = myConstraints)
+```
+
+## Step 6b. (optional) - summary of the constrained estimates
+```{r eval = TRUE, echo = TRUE, comment=""}
+summary(restr.ANCOVA)
+```
+
+## Step 7. - test the informative hypothesis
+```{r eval = TRUE, echo = TRUE, comment=""}
+## by default the iht() function prints a summary of all available
+## hypothesis tests. A more detailed overview of the separate hypothesis
+## tests can be requested by specifying the test = "" argument, e.g.,
+## iht(restr.ANCOVA, test = "A").
+iht(fit.ANCOVA, constraints = myConstraints)
+```
+
+## Step 8. - interpret the results
+The results do *NOT* provide evidence in favor of the informative hypothesis.
+Hypothesis test Type B is rejected ($\bar{\text{F}}^{\text{B}}\_{(1,2,3; 35)}$ = 8.50, p = .03) in favor
+of the unconstrained (i.e., best fitting) hypothesis. This means that the order
+constraints are not in line with the data. Although, evaluating hypothesis test Type A is
+redundant if hypothesis test Type B is rejected, its results ($\bar{\text{F}}^{\text{A}}\_{(0,1,2; 35)}$ = 19.99, p = .001)
+show that the null-hypothesis is rejected in favor of the order-constrained hypothesis.
+This clearly demonstrates that rejecting hypothesis test Type A does not mean that
+the alternative (i.e., order-constrained) hypothesis is true. It is only its power
+that is concentrated in the alternative hypothesis.

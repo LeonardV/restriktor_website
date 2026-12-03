@@ -1,0 +1,100 @@
+---
+title: "Model selection"
+---
+
+```{r}
+#| include: false
+library(restriktor)
+```
+
+In this example, we demonstrate the generalized order-restricted information
+criterion (GORIC), which is a modification of the Akaike information criterion (AIC).
+The GORIC can be used to evaluate competing hypotheses based on their fit (i.e.,
+likelihood) and complexity (i.e., (in)equality constraints).
+
+In the previous examples, we considered the order-constrained hypothesis $H_1: \mu_{\text{No}} \leq \{\mu_{\text{Physical}} = \mu_{\text{Behavioral}}\} \leq \mu_{\text{Both}}$.
+To test this informative hypothesis, we evaluated it against the competing unconstrained
+hypothesis. However, instead of using the unconstrained-hypothesis as competing
+hypothesis, it is also possible to specify other order-constrained hypotheses.
+The GORIC can be used to evaluate a set of informative hypotheses. Suppose, we want
+to evaluate the following set of informative hypotheses:
+
+\begin{align*}
+H_0&: \mu_{\text{No}} = \mu_{\text{Physical}} = \mu_{\text{Behavioral}} = \mu_{\text{Both}} \\\
+H_1&: \mu_{\text{No}} \leq \{\mu_{\text{Physical}} = \mu_{\text{Behavioral}}\} \leq \mu_{\text{Both}} \\\
+H_2&: \mu_{\text{No}} \leq \mu_{\text{Physical}} \leq \mu_{\text{Behavioral}} \leq \mu_{\text{Both}} \\\
+H_{\text{u}}&: \mu_{\text{No}} ~,~ \mu_{\text{Physical}} ~,~ \mu_{\text{Behavioral}} ~,~ \mu_{\text{Both}}.
+\end{align*}
+
+Note that it is recommended to also include the unconstrained hypothesis $H_\text{u}$
+in the set, to avoid drawing wrong conclusions. The model with the lowest GORIC
+value is the preferred one. To improve the interpretation, we will also compute
+the GORIC weights, which are comparable to the Akaike weights and reflect the
+support for each model in the set.
+
+## Step 1. - load the restriktor library
+```{r eval = FALSE}
+library(restriktor)
+```
+
+## Step 2. - import data
+The `AngerManagement` dataset is available in restriktor and can be
+called directly, see next step.
+
+## Step 3. - fit the unconstrained ANOVA model
+First, we fit the unconstrained model using the `lm()` function:
+
+```{r}
+fit.ANOVA <- lm(Anger ~ -1 + Group, data = AngerManagement)
+```
+
+## Step 4. - set up the constraint syntax for each hypothesis
+Next, we construct the syntax for each hypothesis, except for the unconstrained
+hypothesis:
+
+```{r}
+H0 <- ' GroupNo         == GroupPhysical
+        GroupPhysical   == GroupBehavioral
+        GroupBehavioral == GroupBoth '
+
+H1 <- ' GroupNo         <  GroupPhysical
+        GroupPhysical   == GroupBehavioral
+        GroupBehavioral <  GroupBoth '
+
+H2 <- ' GroupNo         < GroupPhysical
+        GroupPhysical   < GroupBehavioral
+        GroupBehavioral < GroupBoth '
+```
+
+## Step 5. - the goric function
+We use the `goric()` function to compute the log-likelihood, penalty
+(complexity), GORIC value and GORIC weight for each hypothesis. With
+`comparison = "unconstrained"`, the unconstrained hypothesis is added to the
+set (this is the default when more than one hypothesis is specified):
+
+```{r}
+out <- goric(fit.ANOVA, hypotheses = list(H0 = H0, H1 = H1, H2 = H2),
+             comparison = "unconstrained")
+out
+```
+
+## Step 6. - interpret the results
+```{r}
+#| include: false
+w  <- setNames(out$result$goric.weights, out$result$model)
+r  <- function(a, b) format(round(w[[a]] / w[[b]], 2), nsmall = 2)
+```
+
+The hypothesis with the lowest GORIC value, and thus the highest GORIC weight,
+is the preferred one. Note that the GORIC value of the unconstrained hypothesis
+equals the AIC. The GORIC weights reflect the relative support for each
+hypothesis in the set. To compare two hypotheses, we examine the ratio of their
+GORIC weights: H2 is `r r("H2", "H1")` times more supported than H1, and
+`r r("H2", "unconstrained")` times more supported than the unconstrained
+hypothesis. Since H2 is also better than the unconstrained hypothesis, it is not
+a weak hypothesis. Hence, H2 is the preferred hypothesis in this set.
+
+For guidelines on interpreting this output, see the article
+[Guidelines for interpreting GORIC(A) output](../vignettes/Guidelines_GORIC_output.Rmd).
+More about model selection with restriktor can be found on the
+[GORIC(A) page](../goric/index.qmd).

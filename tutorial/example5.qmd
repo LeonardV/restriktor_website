@@ -1,0 +1,126 @@
+---
+title: "Testing for effects in the linear model"
+---
+
+```{r}
+#| include: false
+library(restriktor)
+```
+
+In this example we consider the `burns` dataset, which is built-in
+restriktor. We will show how order constraints can be imposed between newly defined
+parameters. The data consist of mothers of 278 children. Boys represent 68.7% of
+the sample. The response variable is parental post-traumatic stress symptoms (PTSS).
+In addition, five predictor variables are included: a child’s gender (0 = boys, 1 = girls)
+and age, the estimated percentage total body surface area affected by second or
+third degree burns (i.e., TBSA, with a range of 1-72%) and parental guilt [0-4]
+and anger [0-4] feelings in relation to the burn event. The model relates PTSS to
+the five predictor variables and can be written as a linear function:
+
+\begin{align*}
+\text{PTSS} \sim \beta_0 + \beta_1\text{gender} + \beta_2\text{age} + \beta_3\text{guilt} + \beta_4\text{anger} + \\\
+\beta_6\text{gender} \times \text{guilt} + \beta_7\text{gender} \times \text{anger} + \beta_8\text{gender} \times \text{TBSA}
+\end{align*}
+
+where $\beta_0$is the intercept,$\beta_1$to$\beta_5$ are the regression coefficients
+for the main-effects and $\beta_6$to$\beta_8$ are the regression coefficients for the
+interaction-effects.
+
+We hypothesized that the gender-effect would increase for simultaneously higher levels of
+guilt, anger and TBSA. To test this informative hypothesis, we selected three different
+settings for guilt, anger and TBSA, namely a small, a medium and a large level. For
+illustrative reasons, we chose for the small level the values 0, 0, 1 for guilt, anger
+and TBSA respectively. For the medium level we chose their mean values which are 2.02,
+2.06, and 8.35, respectively, and for the large level we chose 4, 4, and 20,
+respectively. Then, the resulting three effects (small, medium, large) can be calculated
+as follows respectively:
+
+\begin{align*}
+\text{smallEffect}  &= \beta_1 + 0\beta_6 + 0\beta_7 + 1\beta_8 \\\
+\text{mediumEffect} &= \beta_1 + 2.02\beta_6 + 2.06\beta_7 + 8.35\beta_8 \\\
+\text{largeEffect}  &= \beta_1 + 4\beta_6 + 4\beta_7 + 20\beta_8.
+\end{align*}
+
+Note that each effect reflects a mean difference between boys and girls. Then, the
+informative hypothesis can be expressed as:
+
+$$
+H: \text{smallEffect} \leq \text{mediumEffect} \leq \text{largeEffect}
+$$
+
+## Step 1. - load the restriktor library
+```{r eval = FALSE}
+library(restriktor)
+```
+
+## Step 2. - import data
+The `burnsData` dataset is build-in restriktor and can be
+called directly, see next step.
+
+## Step 4. - fit the unconstrained linear model
+Based on outlier diagnostics we identified 13 outliers. The outliers were identified
+with robust Mahalanobis distances larger than the 99.5% quantile of a $\chi^2_8$. Therefore, we will use robust methods. The unconstrained robust linear model using MM-estimation can be fitted as follows:
+
+```{r eval = TRUE, echo = FALSE}
+library(MASS)
+```
+
+```{r eval = TRUE}
+fit.burns <- rlm(PTSS ~ gender*guilt + gender*anger + gender*TBSA + age,
+                 data = Burns, method = "MM")
+```
+On the right-hand side of the regression operator (∼) we included the three
+interaction-effect using the * operator. The main-effects are in this way automatically
+included. Note that the interaction operator * is not an arithmetic operator.
+
+## Step 5. - set up the constraint syntax
+A convenient feature of the restriktor constraint syntax is the option to define new
+parameters, which take on values that are an arbitrary function of the original model
+parameters. This can be done using the `:=` operator. In this way, we can
+compute the desired effects and impose order constraints among these effects. Then, the
+constraint syntax might look as follows:
+
+```{r eval = TRUE}
+myConstraints <-  ' smallEffect  := gender + 0*gender.guilt +
+                                             1*gender.TBSA  +
+                                             0*gender.anger
+
+                    mediumEffect := gender + 2.02*gender.guilt +
+                                             8.35*gender.TBSA  +
+                                             2.06*gender.anger
+
+                    largeEffect  := gender + 4*gender.guilt +
+                                            20*gender.TBSA  +
+                                             4*gender.anger
+
+                    smallEffect  < mediumEffect
+                    mediumEffect < largeEffect '
+
+#note that the constraint syntax is enclosed within single quotes.
+```
+
+## Step 6. - fit the order-constrained linear model
+Next, we fit the restricted robust linear model using the restriktor() function. The first argument to restriktor() is the fitted robust linear model and the second argument is the constraint syntax.
+
+```{r eval = TRUE}
+restr.burns <- restriktor(fit.burns, constraints = myConstraints)
+```
+
+## Step 7. (optional) - summary of the constrained estimates
+```{r eval = TRUE, echo = TRUE, comment=""}
+summary(restr.burns)
+```
+
+## Step 8. - test the informative hypothesis
+```{r eval = TRUE, echo = TRUE, comment=""}
+## by default the iht() function prints a summary of all available
+## hypothesis tests. A more detailed overview of the separate hypothesis
+## tests can be requested by specifying the test = "" argument, e.g.,
+## iht(restr.exam, test = "A").
+iht(restr.burns)
+```
+
+## Step 9. - interpret the results
+The results from hypothesis test Type B show that the informative hypothesis is not rejected in favor of the unconstrained hypothesis ($\bar{\text{F}}^{\text{B}}\_{\text{MM}(0,1,2; 269)}$ = 0, p = 1). The results from hypothesis test Type A show that the null-hypothesis is rejected in favor of the order-constrained hypothesis ($\bar{\text{F}}^{\text{A}}\_{\text{MM}(0,1,2; 269)}$ = 5.35, p = .044). This means that the inequality constraints are in line with the data. Hence, we can conclude that the data provide evidence that the gender-effect increases for higher levels of guilt, anger and TBSA.
+
+Noteworthy, the non-robust results from hypothesis test Type A would have let to a different conclusion, namely that the null-hypothesis would not have been rejected in favor of the order-constrained hypothesis ($\bar{\text{F}}^{\text{A}}\_{(0,1,2; 269)}$ = 3.76, p = .100). This clearly demonstrates that ignoring outliers may result in misleading conclusions.

@@ -1,0 +1,56 @@
+---
+title: "Model selection with the GORIC(A)"
+description: "Evaluate theory-based hypotheses with the GORIC and GORICA in restriktor."
+---
+
+Hypothesis testing answers the question whether a null hypothesis can be
+rejected. Often, however, researchers have one or more *theories* they want
+to compare directly. The `goric()` function evaluates theory-based,
+informative hypotheses (hypotheses with equality and/or inequality
+restrictions on the parameters) against each other. It computes:
+
+- the **GORIC**, the generalized order-restricted information criterion;
+- the **GORICA**, its approximation, which only needs the estimates and their
+  covariance matrix, and can therefore be applied to almost any model
+  (e.g., SEM, multilevel, meta-analysis, time series);
+- their small-sample versions **GORICC** and **GORICAC**;
+- the **GORIC(A) weights**, which quantify the relative support for each
+  hypothesis in the set, comparable to Akaike weights.
+
+## A first example
+
+Using the same walking data as in the [first tutorial example](../tutorial/example1.qmd),
+we evaluate the hypothesis that the mean age decreases with more exercise
+against its *complement* (all other possible orderings):
+
+```{r}
+library(restriktor)
+
+fit <- lm(Age ~ -1 + Group, data = ZelazoKolb1972)
+
+H1 <- ' GroupActive < GroupPassive < GroupControl < GroupNo '
+
+goric(fit, hypotheses = list(H1 = H1), comparison = "complement")
+```
+
+## What else can restriktor do with the GORIC(A)?
+
+| Function | Purpose |
+|---|---|
+| `goric()` | Evaluate a set of hypotheses, against the unconstrained model, the complement, or none |
+| `goric_posthoc()` | Evaluate the best hypothesis against its complement |
+| `goric_CI()` | Confidence intervals for GORIC(A) values and weights |
+| `benchmark()` | Benchmarks to interpret the height of the GORIC(A) weights |
+| `evSyn()` | Aggregate evidence for hypotheses over multiple studies (evidence synthesis) |
+| `goric_arima()`, `arme()` | Hypotheses about time series and measurement error |
+
+: {.striped}
+
+## Learn more
+
+- [Guidelines for interpreting GORIC(A) output](../vignettes/Guidelines_GORIC_output.Rmd)
+- [Guidelines for interpreting GORIC(A) benchmark output](../vignettes/Guidelines_GORIC-benchmarks.Rmd)
+- [Evaluating hypotheses in a lavaan model with the GORICA](../vignettes/Tutorial_GORICA_restriktor_lavaan.Rmd)
+- [GORIC(A) evidence aggregation](../vignettes/Tutorial_GORIC_restriktor_evSyn.Rmd)
+- More tutorials and example scripts by Rebecca Kuiper:
+  [github.com/rebeccakuiper/Tutorials](https://github.com/rebeccakuiper/Tutorials)

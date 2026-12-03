@@ -1,0 +1,49 @@
+---
+title: "Before you start"
+description: "Introduction to the restriktor tutorial on informative hypothesis testing."
+---
+
+If you are new to restriktor, this is the place to start. In this tutorial we
+introduce the main components of restriktor for **informative hypothesis
+testing** and work through several examples. Along the way, we hope to give
+you just enough information to get you started.
+
+::: {.callout-note}
+Are you looking for model selection with the GORIC(A) instead? Go to the
+[GORIC(A) page](../goric/index.qmd).
+:::
+
+## What you need
+
+- A recent version of R (4.0.0 or higher); see [Getting started](../gettingstarted.qmd).
+- Some familiarity with R helps, but you do not need to be an expert.
+  restriktor is designed for applied researchers. Good introductions are
+  [An Introduction to R](https://cran.r-project.org/doc/manuals/r-release/R-intro.html)
+  and [R for Data Science](https://r4ds.hadley.nz/).
+
+## Overview
+
+The tutorial consists of two parts:
+
+**Basics**
+
+1. [Installation](install.qmd)
+2. [Import your data](importdata.qmd)
+3. [The constraint syntax](syntax.qmd)
+4. [The `restriktor()` function](restriktor.qmd): restricted estimates
+5. [The `iht()` function](contest.qmd): informative hypothesis tests
+
+**Examples**
+
+1. [Ordered means: ANOVA](example1.qmd)
+2. [Ordered adjusted means: ANCOVA](example2.qmd)
+3. [Ordered means with effect sizes](example3.qmd)
+4. [Ordered standardized regression coefficients](example4.qmd)
+5. [Testing for effects in the linear model](example5.qmd)
+6. [Model selection](example6.qmd)
+
+## Disclaimer
+
+restriktor is free, open-source software and comes without any warranty.
+If you find a bug, please report it on
+[GitHub](https://github.com/LeonardV/restriktor/issues).

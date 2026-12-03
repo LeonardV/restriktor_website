@@ -1,0 +1,103 @@
+---
+title: "Ordered standardized regression coefficients"
+---
+
+```{r}
+#| include: false
+library(restriktor)
+```
+
+In this example we consider the `Exam` dataset, which is
+built-in restriktor. We will use these data to show how order constraints can be
+imposed on the standardized regression coefficients of a linear model. The model
+relates students' 'exam scores' (Scores, with a range of 38 to 82) to the 'averaged
+point score' (APS, with a range of 18 to 28), the amount of 'study hours' (Hours,
+with a range of 25 to 61), and 'anxiety score' (Anxiety, with a range of 13 to 91).
+The assumption is that 'APS' is the strongest predictor, followed by 'study hours'
+and 'anxiety scores', respectively. In symbols this informative hypothesis can be
+formulated as:
+
+$$
+H_1: \beta_{APS} \geq \beta_{Hours} \geq \beta_{Anxiety},
+$$
+
+where $\beta$ denotes the regression coefficient. Since, the hypothesis is in
+terms of which predictor is stronger, we should be aware that the predictor
+variables are measured on a different scale. Comparing the unstandardized
+coefficients might lead to spurious conclusions. Therefore, the predictor
+variables should be standardized first before entering the analysis. In what
+follows, we describe all steps to test $H_1$.
+
+## Step 1. - load the restriktor library
+```{r eval = FALSE}
+library(restriktor)
+```
+
+## Step 2. - import data
+The `Exam` dataset is available in restriktor and can be
+called directly, see next step.
+
+## Step 3. - standardize predictor variables
+To obtain standardized regression coefficients, we need to standardize the predictor
+variables. This can be done in R by typing:
+
+```{r eval = TRUE, echo = TRUE}
+Exam$Hours_Z   <- (Exam$Hours   - mean(Exam$Hours))   / sd(Exam$Hours)
+Exam$Anxiety_Z <- (Exam$Anxiety - mean(Exam$Anxiety)) / sd(Exam$Anxiety)
+Exam$APS_Z     <- (Exam$APS     - mean(Exam$APS))     / sd(Exam$APS)
+```
+
+## Step 4. - fit the unconstrained linear model
+The linear model is estimated using the newly defined centered predictor variables:
+
+```{r eval = TRUE}
+fit.exam <- lm(Scores ~ APS_Z + Hours_Z + Anxiety_Z, data = Exam)
+```
+
+## Step 5. - set up the constraint syntax
+The constraint syntax can be constructed by using variable names. To
+get the correct names, type
+
+```{r eval = TRUE, echo = TRUE, comment=""}
+names(coef(fit.exam))
+```
+
+Based on these variable names, we can construct the constraint syntax:
+
+```{r eval = TRUE}
+myConstraints <- ' APS_Z   > Hours_Z
+                   Hours_Z > Anxiety_Z '
+
+#note that the constraint syntax is enclosed within single quotes.
+```
+
+## Step 6a. (optional) - fit the order-constrained linear model
+The restricted estimates are computed using the restriktor() function. The first
+argument to restriktor() is the fitted linear model and the second argument is
+the constraint syntax.
+
+```{r eval = TRUE}
+restr.exam <- restriktor(fit.exam, constraints = myConstraints)
+```
+
+## Step 6b. (optional) - summary of the constrained estimates
+```{r eval = TRUE, echo = TRUE, comment=""}
+summary(restr.exam)
+```
+
+## Step 7. - test the informative hypothesis
+```{r eval = TRUE, echo = TRUE, comment=""}
+## by default the iht() function prints a summary of all available
+## hypothesis tests. A more detailed overview of the separate hypothesis
+## tests can be requested by specifying the test = "" argument, e.g.,
+## iht(restr.exam, test = "A").
+iht(fit.exam, constraints = myConstraints)
+```
+
+## Step 8. - interpret the results
+The results provide strong evidence in favor of the informative hypothesis.
+Hypothesis test Type B is not rejected in favor of the unconstrained (i.e., best fitting)
+hypothesis ($\bar{\text{F}}^{\text{B}}\_{(0,1,2; 16)}$ = 0, p = 1). A test-statistic value of zero means that all
+constraints are in line with the data. The results from hypothesis test Type A
+show that the null-hypothesis is rejected in favor of the order-constrained
+hypothesis ($\bar{\text{F}}^{\text{A}}\_{(0,1,2; 16)}$ = 12.38, p = .003).
