@@ -5,7 +5,7 @@ description: "Use the GORICA to evaluate theory-based hypotheses in mixed models
 
 ```{r}
 #| include: false
-source("../tutorial/_common.R")
+source("_common.R")
 ```
 
 The GORIC needs the likelihood of the model under each hypothesis. For linear

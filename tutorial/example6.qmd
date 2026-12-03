@@ -86,4 +86,4 @@ a weak hypothesis. Hence, H2 is the preferred hypothesis in this set.
 For guidelines on interpreting this output, see the article
 [Guidelines for interpreting GORIC(A) output](../vignettes/Guidelines_GORIC_output.Rmd).
 More about model selection with restriktor can be found on the
-[GORIC(A) page](../goric/index.qmd).
+[model selection tutorial](goric.qmd).

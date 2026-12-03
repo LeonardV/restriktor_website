@@ -5,18 +5,18 @@ description: "How to specify, compare and interpret theory-based hypotheses with
 
 ```{r}
 #| include: false
-source("../tutorial/_common.R")
+source("_common.R")
 ```
 
 This page explains the main choices when you use `goric()`, and how to read
 its output. We use the `AngerManagement` data: the decrease in aggression
 for four groups (no training, physical exercise, behavioral therapy, or
-both). See also [example 6](../tutorial/example6.qmd) of the tutorial.
+both). See also [example 6](example6.qmd) of the tutorial.
 
 ## Step 1 – formulate your hypotheses *before* looking at the data
 
 Each hypothesis is one theory, written in the
-[constraint syntax](../tutorial/syntax.qmd). Here, two theories:
+[constraint syntax](syntax.qmd). Here, two theories:
 
 - $H_1$: physical exercise and behavioral therapy work equally well, and the
   combination works best;

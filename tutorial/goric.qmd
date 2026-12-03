@@ -3,6 +3,11 @@ title: "Model selection with the GORIC(A)"
 description: "Evaluate theory-based hypotheses with the GORIC and GORICA in restriktor."
 ---
 
+```{r}
+#| include: false
+source("_common.R")
+```
+
 Hypothesis testing answers the question whether a null hypothesis can be
 rejected. Often, however, researchers have one or more *theories* they want
 to compare directly. The `goric()` function evaluates theory-based,
@@ -19,7 +24,7 @@ restrictions on the parameters) against each other. It computes:
 
 ## A first example
 
-Using the same walking data as in the [first tutorial example](../tutorial/example1.qmd),
+Using the same walking data as in the [first tutorial example](example1.qmd),
 we evaluate the hypothesis that the mean age decreases with more exercise
 against its *complement* (all other possible orderings):
 
@@ -30,8 +35,46 @@ fit <- lm(Age ~ -1 + Group, data = ZelazoKolb1972)
 
 H1 <- ' GroupActive < GroupPassive < GroupControl < GroupNo '
 
-goric(fit, hypotheses = list(H1 = H1), comparison = "complement")
+out <- goric(fit, hypotheses = list(H1 = H1), comparison = "complement")
+out
 ```
+
+The GORIC weights show that $H_1$ is `r ratio_gw(out, "H1", "complement")`
+times more supported than its complement. Unlike a *p*-value, this ratio
+directly expresses how much more support one hypothesis has than another.
+The [output and benchmarks](goric-hypotheses.qmd) help you judge whether such
+a ratio is large.
+
+## Hypothesis testing or model selection?
+
+Both approaches use the same fitted model and the same constraint syntax, but
+they answer different questions:
+
+- **`iht()`** compares $H_1$ with two *fixed* reference hypotheses: the null
+  hypothesis, in which all inequality restrictions are replaced by equalities
+  (Type A), and the unconstrained hypothesis (Type B).
+  Not rejecting Type B means that the data are *not in conflict* with
+  $H_1$; it is not evidence *for* $H_1$.
+- **`goric()`** quantifies the relative support for $H_1$ compared with
+  hypotheses you choose: its **complement** (all parameter values that are
+  not in line with $H_1$), the **unconstrained** hypothesis, or a set of
+  competing theories. It gives a weight of evidence for each hypothesis,
+  without a significance level.
+
+Therefore, the conclusions of both approaches usually point in the same
+direction, but they do not have to. A hypothesis that fits clearly better than
+the null hypothesis (Type A rejected) can still be only slightly better than
+its complement, for example when some restrictions are almost on the
+boundary. The examples in this tutorial show both approaches side by side
+where this is meaningful; see in particular
+[example 5](example5.qmd) and [example 8](example8.qmd).
+
+Use **hypothesis testing** if you want a decision about one informative
+hypothesis with a controlled type I error rate. Use **model selection** if you
+have several competing theories, if you want to quantify the support for a
+hypothesis rather than reject a null hypothesis, or if your model is not
+supported by `iht()` (for example SEM, multilevel models or meta-analysis,
+with the [GORICA](gorica.qmd)).
 
 ## What else can restriktor do with the GORIC(A)?
 
@@ -50,14 +93,14 @@ goric(fit, hypotheses = list(H1 = H1), comparison = "complement")
 
 On this website:
 
-- [Evaluating a set of hypotheses](hypotheses.qmd): safeguards, weights,
+- [Evaluating a set of hypotheses](goric-hypotheses.qmd): safeguards, weights,
   post-hoc analysis, confidence intervals and small samples
 - [GORICA: any model, or only estimates](gorica.qmd): mixed models, SEM,
   meta-analysis and published results
-- Tutorial: [effect sizes in hypotheses](../tutorial/example3.qmd),
-  [comparing competing hypotheses](../tutorial/example6.qmd),
-  [group means in a two-way design](../tutorial/example9.qmd) and
-  [missing data](../tutorial/example10.qmd)
+- Tutorial: [effect sizes in hypotheses](example3.qmd),
+  [comparing competing hypotheses](example6.qmd),
+  [group means in a two-way design](example9.qmd) and
+  [missing data](example10.qmd)
 
 Articles by Rebecca Kuiper and colleagues:
 

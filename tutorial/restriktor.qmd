@@ -53,7 +53,7 @@ The output contains:
   the R² is *reduced* compared to the unrestricted model; here it remains the
   same, because the sample means are already in the hypothesized order;
 - **GORIC**: the generalized order-restricted information criterion of this
-  hypothesis (see [GORIC(A)](../goric/index.qmd)).
+  hypothesis (see [GORIC(A)](goric.qmd)).
 
 Other useful functions: `coef()`, `fitted()`, `residuals()`, `logLik()` and
 `model.matrix()`.

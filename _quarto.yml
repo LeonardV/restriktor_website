@@ -37,9 +37,17 @@ website:
       - text: "Getting started"
         href: gettingstarted.qmd
       - text: "Tutorial"
-        href: tutorial/index.qmd
-      - text: "GORIC(A)"
-        href: goric/index.qmd
+        menu:
+          - text: "Before you start"
+            href: tutorial/index.qmd
+          - text: "---"
+          - text: "Hypothesis testing with iht()"
+            href: tutorial/contest.qmd
+          - text: "Model selection with goric()"
+            href: tutorial/goric.qmd
+          - text: "---"
+          - text: "Examples"
+            href: tutorial/example1.qmd
       - text: "Articles"
         href: articles.qmd
       - text: "References"
@@ -65,8 +73,15 @@ website:
             - tutorial/install.qmd
             - tutorial/importdata.qmd
             - tutorial/syntax.qmd
-            - tutorial/restriktor.qmd
+        - section: "Hypothesis testing"
+          contents:
             - tutorial/contest.qmd
+            - tutorial/restriktor.qmd
+        - section: "Model selection"
+          contents:
+            - tutorial/goric.qmd
+            - tutorial/goric-hypotheses.qmd
+            - tutorial/gorica.qmd
         - section: "Examples"
           contents:
             - tutorial/example1.qmd
@@ -79,13 +94,6 @@ website:
             - tutorial/example8.qmd
             - tutorial/example9.qmd
             - tutorial/example10.qmd
-    - id: goric
-      title: "GORIC(A)"
-      style: docked
-      contents:
-        - goric/index.qmd
-        - goric/hypotheses.qmd
-        - goric/gorica.qmd
     - id: articles
       title: "Articles"
       style: docked

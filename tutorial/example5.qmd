@@ -100,6 +100,27 @@ out
 between mothers of girls and boys increases with higher levels of guilt,
 anger and TBSA.
 
+## Model selection with the GORIC
+
+`goric()` also works for robust linear models and with the `:=` operator. We
+compare $H_1$ with its complement:
+
+```{r}
+out.goric <- goric(fit.burns, hypotheses = list(H1 = H1),
+                   comparison = "complement")
+out.goric$result
+```
+
+$H_1$ is only `r ratio_gw(out.goric, "H1", "complement")` times more
+supported than its complement. This is not in conflict with the test result.
+Type A compares $H_1$ with the null hypothesis that
+the three gender effects are *equal*. The GORIC compares $H_1$ with all
+other patterns of the three effects, and the log-likelihoods of $H_1$
+(`r fmt_num(out.goric$result$loglik[1])`) and its complement
+(`r fmt_num(out.goric$result$loglik[2])`) are close. So, there is clear
+evidence that the three gender effects are not equal, but only weak evidence
+that they increase in the hypothesized order. See [hypothesis testing or model selection?](goric.qmd#hypothesis-testing-or-model-selection)
+
 ## Why robust estimation matters here
 
 What if we had ignored the outliers and used ordinary least squares?

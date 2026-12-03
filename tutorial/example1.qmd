@@ -93,9 +93,31 @@ restr.ANOVA <- restriktor(fit.ANOVA, constraints = myConstraints)
 summary(restr.ANOVA)
 ```
 
+## Model selection with the GORIC
+
+With [model selection](goric.qmd), we do not test against a null hypothesis.
+Instead, we compare $H_1$ with its **complement**: all orderings of the four
+means that are *not* in line with $H_1$.
+
+```{r}
+out.goric <- goric(fit.ANOVA, hypotheses = list(H1 = myConstraints),
+                   comparison = "complement")
+summary(out.goric)
+```
+
+$H_1$ has a GORIC weight of `r fmt_num(gw(out.goric)[["H1"]])`, so it is
+`r ratio_gw(out.goric, "H1", "complement")` times more supported than its
+complement. The log-likelihoods of both hypotheses are close, because some
+sample means are close to each other (for example, Passive and Control).
+Most of the difference comes from the penalty, which is smaller for $H_1$
+because it is the more specific hypothesis.
+
+Both approaches lead to the same conclusion: the data support $H_1$. The
+GORIC adds *how much* support there is, relative to the alternative.
+
 ## What next?
 
 - Are the differences between the groups also *relevant*? See
   [example 3](example3.qmd).
-- Compare this hypothesis with other hypotheses or with its complement using
-  the [GORIC](../goric/index.qmd).
+- Compare several competing hypotheses with the GORIC: see
+  [example 6](example6.qmd) and [the model selection tutorial](goric.qmd).

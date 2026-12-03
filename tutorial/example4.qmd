@@ -74,6 +74,23 @@ for example, all predictors have a positive effect, add it to the hypothesis:
 restrictions (β₁ > β₂) give more power than sign restrictions (β₁ > 0); see [Vanbrabant, Van de Schoot & Rosseel (2015)](https://doi.org/10.3389/fpsyg.2014.01565).
 :::
 
+## Model selection with the GORIC
+
+With the GORIC, we compare $H_1$ with its complement, that is, with all other
+orderings of the three standardized coefficients:
+
+```{r}
+out.goric <- goric(fit.exam, hypotheses = list(H1 = H1),
+                   comparison = "complement")
+out.goric$result
+```
+
+$H_1$ is `r ratio_gw(out.goric, "H1", "complement")` times more supported
+than its complement. Both approaches point in the same direction, and the
+GORIC weights also show that the support is not overwhelming: the
+estimated coefficients are in the expected order, but not far apart compared
+to their standard errors.
+
 ## Should you standardize the outcome too?
 
 Standardizing the outcome as well only rescales all coefficients by the same

@@ -80,6 +80,21 @@ difference between the cold and neutral phases is small
 hurricanes per year), so we cannot conclude that *both* steps are strictly
 positive.
 
+## Model selection with the GORIC
+
+`goric()` supports generalized linear models as well:
+
+```{r}
+out.goric <- goric(fit.pois, hypotheses = list(H1 = H1),
+                   comparison = "complement")
+out.goric$result
+```
+
+$H_1$ is `r ratio_gw(out.goric, "H1", "complement")` times more supported
+than its complement. This is in line with the test result, and it also shows
+that the support is modest, because the cold and neutral phases hardly
+differ.
+
 ## Overdispersion
 
 A Poisson model assumes that the variance equals the mean. If the counts vary

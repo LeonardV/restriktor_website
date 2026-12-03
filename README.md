@@ -10,8 +10,7 @@ Broncode van de website [restriktor.org](https://restriktor.org), gebouwd met
 | `_quarto.yml` | Configuratie: navigatie, zijbalken, thema |
 | `index.qmd` | Homepage (incl. nieuws) |
 | `why/`, `gettingstarted.qmd`, `about.qmd` | Algemene pagina's |
-| `tutorial/` | Tutorial over informatieve hypothesetoetsen (`restriktor()`, `iht()`) |
-| `goric/` | Introductie GORIC(A) |
+| `tutorial/` | Tutorial: basis, hypothesetoetsen (`iht()`, `restriktor()`), modelselectie (`goric()`) en voorbeelden |
 | `articles.qmd` | Automatisch overzicht van de pakketvignettes |
 | `history/` | Versiegeschiedenis |
 | `references/` | Literatuur |

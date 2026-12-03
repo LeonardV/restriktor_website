@@ -4,7 +4,57 @@ description: "All restriktor releases on CRAN, with new features, changes and bu
 toc-depth: 2
 ---
 
-This page keeps a record of all versions of restriktor that have been released on [CRAN](https://cran.r-project.org/package=restriktor). For each version, we briefly list the new features, changes and the bugs that were fixed.
+This page keeps a record of all versions of restriktor that have been released on [CRAN](https://cran.r-project.org/package=restriktor), plus the current development version on [GitHub](https://github.com/LeonardV/restriktor). For each version, we briefly list the new features, changes and the bugs that were fixed.
+
+## 0.7 series {#series-07}
+
+### Version 0.7 (development version)
+
+- Not yet on CRAN. Install it from GitHub with `remotes::install_github("LeonardV/restriktor")`.
+
+::: {.callout-note}
+This list is a draft and may change before the release on CRAN.
+:::
+
+**Hypothesis testing**
+
+- Added `iht_joint()`: a joint test of Type A and Type B, based on Wolak (1989, Theorem 1). The joint tail probability is also reported by `iht(..., type = "summary")`. The functions `pfbar_joint()` and `pchibar_joint()` give the underlying distributions.
+
+- Added full information maximum likelihood for linear models: `restriktor()` and `goric()` accept `missing = "fiml"`. This replaces the earlier two-stage EM approach and no longer depends on the **norm** package. See [example 10](../tutorial/example10.qmd).
+
+- New vignette on the joint tests (`vignette("joint-tests", package = "restriktor")`).
+
+- Fixed several bugs in the heteroskedasticity-robust standard errors; the code is now aligned with **sandwich** 3.1-0.
+
+- Fixed correctness issues in `conTestD()` and the bootstrap for SEM models.
+
+**Model selection (GORIC(A))**
+
+- Added `group_means()`: refit a model as a means model, so that hypotheses can be written in terms of group means (`mu_` notation), also for factorial designs. See [example 9](../tutorial/example9.qmd).
+
+- Added `goric_posthoc()` (and a corresponding argument in `goric()`) for a post-hoc comparison of the hypotheses in the set.
+
+- Added `goric_CI()`: confidence intervals for the GORIC(A) weights and ratios, with several methods.
+
+- Added the argument `add_Hc`, to include the complement of one of the hypotheses in the set.
+
+- Added the argument `priorICweights` in `goric()` and `evSyn()`: prior weights for the hypotheses.
+
+- Extended the benchmark functions (`benchmark()`, `benchmark_means()`, `benchmark_asymp()`): faster computation on multiple cores, overlap of distributions, the percentile of the sample value, a choice of reference hypothesis and clearer output. Added `benchmark_tsme()` for time-series models with possible measurement error (`arima`/`arme` objects).
+
+- Extended `evSyn()` with the complement when one hypothesis is specified, log-likelihood weights in the printed output, study weights, prior weights, input as IC ratios or IC weights, variability and heterogeneity measures (`evSyn_variability()`), confidence and prediction intervals (`evSyn_CI()`, `evSyn_PI()`) and forest plots (`evSyn_forest()`).
+
+- Clearer printed output, messages and guidance for the interpretation of the results; updated vignettes on reading the GORIC output and on benchmarks.
+
+**Computation and other changes**
+
+- Faster and more stable computation of the chi-bar-square weights: a dual non-negative least squares projection is now the default engine for `mix_weights = "boot"`, with a standard-error-based stopping rule. The computation of the weights can be run in parallel via the **future** package.
+
+- Fixed a bug in the penalty: when the `"pmvnorm"` weights could not be computed and restriktor fell back to the bootstrap, the weights were still labelled as `"pmvnorm"`.
+
+- Fixed a bug in the removal of redundant constraints for linear models, a bug with standardized `lavaan` objects, an error when constraints are inconsistent, and a bug where a user-specified `comparison` was overwritten by `"complement"`.
+
+- Rewritten README and completed documentation of `goric()`.
 
 ## 0.6 series {#series-06}
 

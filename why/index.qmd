@@ -50,7 +50,7 @@ myConstraints4 <- ' GroupLow = GroupMedium < GroupHigh '
 - **Model selection** with `goric()`: evaluate a set of theory-based
   hypotheses against each other (or against their complement) using the
   GORIC, its approximation GORICA, and their small-sample versions. See the
-  [GORIC(A) page](../goric/index.qmd).
+  [model selection tutorial](../tutorial/goric.qmd).
 
 ## Many model types
 

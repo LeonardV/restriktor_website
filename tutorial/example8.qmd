@@ -62,6 +62,25 @@ whole is in line with the data and that *some* effect is present. Type C,
 or a look at the individual restrictions, tells you which parts are
 supported.
 
+## Model selection with the GORIC
+
+The difference between "not in conflict with" and "supported by" becomes
+clear when we compare $H_1$ with its complement:
+
+```{r}
+out.goric <- goric(fit, hypotheses = list(H1 = H1),
+                   comparison = "complement")
+out.goric$result
+```
+
+The complement is `r ratio_gw(out.goric, "complement", "H1")` times more
+supported than $H_1$. Because the estimated TBSA effect is negative, $H_1$ fits
+less well than its complement, and the GORIC does not support $H_1$ as a
+whole. The [Type B test](contest.qmd) could not reject $H_1$, but that only
+means that the violation could be due to chance. This also shows why every restriction in
+a hypothesis should be motivated by theory: one violated restriction lowers
+the support for the hypothesis as a whole.
+
 ## Heteroskedasticity-robust standard errors
 
 The variance of the residuals may not be the same for all mothers

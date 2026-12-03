@@ -73,6 +73,22 @@ out1
 never look at Type A alone. Type A only says that the adjusted means are not
 all equal. It does not say that they are ordered as hypothesized.
 
+## Model selection with the GORIC
+
+The same conclusion follows from comparing $H_1$ with its complement:
+
+```{r}
+out.goric <- goric(fit.ANCOVA, hypotheses = list(H1 = H1),
+                   comparison = "complement")
+out.goric$result
+```
+
+The complement is `r ratio_gw(out.goric, "complement", "H1")` times more
+supported than $H_1$. The restricted log-likelihood of $H_1$
+(`r fmt_num(out.goric$result$loglik[1])`) is clearly lower than that of the
+complement (`r fmt_num(out.goric$result$loglik[2])`): the data are not in line
+with the equality restriction.
+
 ## A closer look
 
 The adjusted means show what went wrong: behavioral therapy
@@ -97,6 +113,6 @@ Now Type B is not rejected (`r fmt_test(out2, "B")`) and Type A is rejected
 Formulating $H_2$ *after* seeing that $H_1$ fails turns a confirmatory analysis
 into an exploratory one, and the *p*-values lose their meaning. If you have
 several competing theories beforehand, it is better to compare them in one
-analysis with the [GORIC](../goric/index.qmd). See
+analysis with the [GORIC](goric.qmd). See
 [example 6](example6.qmd), which uses the same data.
 :::

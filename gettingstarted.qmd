@@ -47,6 +47,8 @@ If you see this output, everything is set up and ready.
 
 ## 4. Next steps
 
-- New to informative hypothesis testing? Start with the [tutorial](tutorial/index.qmd).
-- Want to compare several theory-based hypotheses? Read about [GORIC(A)](goric/index.qmd).
+- New to restriktor? Start with the [tutorial](tutorial/index.qmd), which
+  explains both approaches and when to use which.
+- Want to test one informative hypothesis? Go to [hypothesis testing with `iht()`](tutorial/contest.qmd).
+- Want to compare several theory-based hypotheses? Go to [model selection with `goric()`](tutorial/goric.qmd).
 - Looking for in-depth guides? See the [articles](articles.qmd).
