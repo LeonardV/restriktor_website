@@ -1,0 +1,12 @@
+[
+  {
+    "listing": "/articles.html",
+    "items": [
+      "/vignettes/Guidelines_GORIC_output.html",
+      "/vignettes/Guidelines_GORIC-benchmarks.html",
+      "/vignettes/Tutorial_GORICA_restriktor_lavaan.html",
+      "/vignettes/joint-tests.html",
+      "/vignettes/Tutorial_GORIC_restriktor_evSyn.html"
+    ]
+  }
+]
