@@ -1,144 +1,137 @@
 ---
 title: "The restriktor() function"
+description: "Estimate model parameters under equality and inequality restrictions."
 ---
 
 ```{r}
 #| include: false
-library(restriktor)
+source("_common.R")
 ```
 
-The restriktor() function computes the restricted estimates. The minimal requirement
-for this function is a fitted unconstrained model object. currently, restriktor
-can deal with the standard linear model (`lm`), the robust estimation of
-the linear model (`rlm`), and the generalized linear model (`glm`):
+The `restriktor()` function estimates the parameters of a model **subject to
+the restrictions** in your constraint syntax. You need it when you want to see
+the restricted estimates, their standard errors, or the restricted
+log-likelihood. For testing alone, you can go straight to [`iht()`](contest.qmd),
+which calls `restriktor()` internally.
 
-```{r eval = FALSE, echo = TRUE, comment=""}
-restriktor(object, constraints = NULL, se = "standard", B = 999,
-           rhs = NULL, neq = 0L, mix.weights = "pmvnorm",
-           mix.bootstrap = 99999L, parallel = "no", ncpus = 1L,
-           cl = NULL, seed = NULL, control = NULL, verbose = FALSE,
-           debug = FALSE, ...)
-```
-All available options and default settings are discussed below.
+## Supported models
 
-The `restriktor()` syntax might look as follows:
+`restriktor()` takes a fitted, *unrestricted* model as its first argument:
 
-```{r eval = TRUE, echo = FALSE, comment=""}
-library(restriktor)
-DATA <- subset(ZelazoKolb1972, Group != "Control")
+| Model | Fitted with | Notes |
+|---|---|---|
+| Linear model (ANOVA, ANCOVA, regression) | `lm()` | |
+| Multivariate linear model | `lm(cbind(y1, y2) ~ ...)` | class `mlm`; restrictions in matrix notation |
+| Robust linear model | `MASS::rlm(..., method = "MM")` | Tukey's bisquare loss |
+| Generalized linear model | `glm()` | e.g. logistic or Poisson regression |
 
-myConstraints <- ' GroupActive  < GroupPassive
-                   GroupPassive < GroupNo '
+## A basic example
 
-fit.ANOVA <- lm(Age ~ -1 + Group, data = DATA)
-```
+We use the `ZelazoKolb1972` data (see [example 1](example1.qmd)):
 
-```{r eval = TRUE, echo = TRUE, comment=""}
+```{r}
+fit.ANOVA <- lm(Age ~ -1 + Group, data = ZelazoKolb1972)
+
+myConstraints <- ' GroupActive < GroupPassive < GroupControl < GroupNo '
+
 restr.ANOVA <- restriktor(fit.ANOVA, constraints = myConstraints)
+restr.ANOVA
 ```
 
-## print() and summary() function
-For the restriktor object is a `print()` and a `summary()`
-function available. The `print()` function gives a brief overview of
-the restricted estimates.
+Printing the object shows the restricted estimates. The `summary()` gives much
+more information:
 
-```{r eval = TRUE, echo = TRUE, comment=""}
-print(restr.ANOVA)
-```
-
-The `summary()` function provides a clear summary of the restricted
-estimates, standard errors and p-values. In case of bootstrapped standard errors
-confidence intervals are computed. The summary results can be requested as follows:
-
-```{r eval = TRUE, echo = TRUE, comment=""}
+```{r}
 summary(restr.ANOVA)
 ```
 
-The Generalized Order-Restrikted Information Criterion (GORIC) is for model
-selecting under (in)equality constraints and is demonstrated in [example 6](/tutorial/example6.html).
+The output contains:
 
-## Explaining the restriktor arguments
-- `object:` a fitted linear model object of class "lm", or a
-  fitted robust linear model object of class "rlm". For class "rlm",
-  both `M` and `MM` estimation are supported. For the
-  loss function only the `bisquare` is supported for now,
-  otherwise the function gives an error.
+- **Coefficients**: the restricted estimates with standard errors, *t*-values
+  and (two-sided) *p*-values;
+- **Multiple R-squared**: if the restrictions are not in line with the data,
+  the R² is *reduced* compared to the unrestricted model; here it remains the
+  same, because the sample means are already in the hypothesized order;
+- **GORIC**: the generalized order-restricted information criterion of this
+  hypothesis (see [GORIC(A)](../goric/index.qmd)).
 
-- `constraints:` there are two ways to constrain parameters.
-  First, the constraint syntax consists of one or more text-based descriptions,
-  where the syntax can be specified as a literal string enclosed by single
-  quotes. Only the names of `coef(model)` can be used as names. See
-  [constraint syntax](/tutorial/syntax.html).
+Other useful functions: `coef()`, `fitted()`, `residuals()`, `logLik()` and
+`model.matrix()`.
 
-    Second, the constraint syntax consists of a matrix R (or a vector in case of
-    one constraint) and defines the left-hand side of the constraint R&theta; > rhs,
-    where each row represents one constraint. The number of columns needs to
-    correspond to the number of parameters estimated (&theta;) by model. The rows
-    should be linear independent, otherwise the function gives an error. For
-    more information about constructing the matrix R and `rhs`
-    see [constraint syntax](/tutorial/syntax.html).
+## When restrictions are not in line with the data
 
-- `se:` if "`standard`" (default), conventional standard errors
-  are computed based on inverting the observed augmented information
-  matrix. If "`HC0`" or just "`HC`", heteroskedastic robust
-  standard errors are computed (a.k.a Huber White). The options "`HC1`",
-  "`HC2`", "`HC3`", "`HC4`", "`HC4m`", and
-  "`HC5`" are refinements of "`HC0`". For more details about
-  heteroskedastic robust standard errors type `?sandwich`. If
-  "`boot.standard`", bootstrapped standard errors are computed using
-  standard bootstrapping. If "`boot.model.based`" or "`boot.residual`",
-  bootstrapped standard errors are computed using model-based bootstrapping. If
-  "`none`", no standard errors are computed.
+If the sample estimates violate a restriction, the restricted estimate is
+pulled to the boundary: the restriction becomes **active**. Here we impose the
+*reversed* order on the same data:
 
-- `B:` integer; number of bootstrap draws for `se`. The
-  default value is set to 999. Parallel support is available.
+```{r}
+restr.rev <- restriktor(fit.ANOVA,
+                        constraints = ' GroupActive > GroupPassive > GroupControl > GroupNo ')
+coef(restr.rev)
+```
 
-- `rhs:` vector on the right-hand side of the constraints;
-  R&theta; > rhs. The length of this vector equals the number of rows of the
-  constraint matrix R and consists of zeros by default. Note: only used if
-  constraint input is a matrix or vector.
+All group means are now equal: this is the best fit to the data that
+still satisfies the reversed restrictions. The R² drops considerably:
 
-- `neq:` integer (default = 0) treating the number of constraint rows
-  as equality constraints instead of inequality constraints. For example,
-  if `neq = 2`, this means that the first two rows of the constraint
-  matrix R are treated as equality constraints. Note: only used if constraint
-  input is a matrix or vector.
+```{r}
+c(unrestricted = restr.rev$R2.org, restricted = restr.rev$R2.reduced)
+```
 
-- `mix.weights:` if "pmvnorm" (default), the chi-bar-square weights are computed
-  based on the multivariate normal distribution function with additional Monte
-  Carlo steps. If "boot", the chi-bar-square weights are computed using parametric
-  bootstrapping. If "none", no chi-bar-square weights are computed. The weights
-  are necessary in the restriktor.summary function for computing the GORIC.
-  Moreover, the weights are re-used in the iht function for computing the p-value
-  for the test-statistic, unless the p-value is computed directly via bootstrapping.
+## Standard errors
 
-- `mix.bootstrap:` integer; number of bootstrap draws for mix.weights = "boot".
-  The default value is set to 99999. Parallel support is available.
+The argument `se` determines how standard errors are computed:
 
-- `parallel:` the type of parallel operation to be used (if any). If
-  missing, the default is set "no".
+| `se =` | Standard errors |
+|---|---|
+| `"standard"` (default) | based on the (augmented) information matrix, taking the restrictions into account |
+| `"const"` | homoskedastic |
+| `"HC0"` to `"HC5"` | heteroskedasticity-robust (Huber-White); requires the **sandwich** package. `"HC3"` is a good default for small samples |
+| `"HAC"`, `"kernHAC"`, `"NeweyWest"` | heteroskedasticity- and autocorrelation-consistent (e.g. time series) |
+| `"boot.standard"` | standard (nonparametric) bootstrap |
+| `"boot.model.based"` | model-based (residual) bootstrap |
+| `"none"` | no standard errors |
 
-- `ncpus:` integer: number of processes to be used in parallel
-  operation: typically one would chose this to the number of available CPUs.
+The number of bootstrap draws is set with `B` (default 999). For example:
 
-- `cl:` an optional parallel or snow cluster for use if
-  parallel = "snow". If not supplied, a cluster on the local machine is created
-  for the duration of the restriktor call.
+```{r}
+#| eval: false
+restriktor(fit.ANOVA, constraints = myConstraints, se = "HC3")
+restriktor(fit.ANOVA, constraints = myConstraints,
+           se = "boot.model.based", B = 2000, seed = 123)
+```
 
-- `seed:` seed value.
+::: {.callout-note}
+For range restrictions or redundant restrictions, the constraint matrix is not
+of full row-rank. Then no analytic standard errors are available, but the
+bootstrap options still work.
+:::
 
-- `control:` a list of control arguments:
-    - `absval:` tolerance criterion for convergence
-      (default = sqrt(.Machine$double.eps)).
-    - `maxit:` the maximum number of iterations for the
-      optimizer (default = 10000). (currently not used).
-    - `tol:` numerical tolerance value. Estimates smaller
-      than `tol` are set to 0 (default = sqrt(.Machine$double.eps)).
+## Missing data
 
-- `verbose:` logical; if TRUE, information is shown at each
-  bootstrap draw.
+By default, cases with missing values are removed (listwise deletion), which is
+only valid if the data are missing completely at random. For linear models,
+`missing = "fiml"` uses full information maximum likelihood, which is valid if
+the data are missing at random. See [example 10](example10.qmd).
 
-- `debug:` if TRUE, debugging information about the constraints
-  is printed out.
+## The chi-bar-square weights
 
-- `...:` no additional arguments for now.
+To compute *p*-values and the GORIC, restriktor needs the so-called
+chi-bar-square weights (level probabilities). They are computed once by
+`restriktor()` and reused by `iht()` and `goric()`. The argument
+`mix_weights` controls how:
+
+- `"pmvnorm"` (default): based on the multivariate normal distribution, with
+  additional Monte Carlo steps;
+- `"boot"`: parametric bootstrap;
+- `"none"`: not computed.
+
+In almost all cases, the default works fine.
+
+## All arguments
+
+See the help page in R for all arguments:
+
+```{r}
+#| eval: false
+?restriktor
+```

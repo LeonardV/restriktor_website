@@ -1,22 +1,81 @@
 ---
-title: "How to get your data into R"
+title: "Import your data"
+description: "How to get your data into R and prepare it for restriktor."
 ---
 
-Once your R system is ready, the first important step is to get your data into R. The best way to read any proprietary data (e.g., SPSS, SAS, Stata, systat) into R is to open the data in its original program and export it as a .csv file. In almost all cases, the original program is better at converting it to .csv than R is at converting the original file formats. R has dedicated functions to read .csv files:
+Before you can use restriktor, your data must be in R as a *data frame*: a
+table with one row per case and one column per variable.
 
-``` r
-myData <- read.csv("/path/to/mydata/myData/data.csv", header = TRUE, sep = " ")
+## Reading your data
+
+| File type | R function | Package |
+|---|---|---|
+| CSV (comma-separated) | `read.csv("file.csv")` | base R |
+| CSV with `;` separator (e.g. Dutch Excel) | `read.csv2("file.csv")` | base R |
+| Excel (`.xlsx`) | `readxl::read_excel("file.xlsx")` | readxl |
+| SPSS (`.sav`) | `haven::read_sav("file.sav")` | haven |
+| Stata (`.dta`) | `haven::read_dta("file.dta")` | haven |
+
+For example:
+
+```r
+myData <- read.csv("C:/path/to/myData.csv")
 ```
 
-When the first row of the dataset contains the variable names, the option header should be set to TRUE. The sep argument sets the delimiter, which is a blank space by default. Other (arbitrary) delimiters can of course be used (e.g., sep = ";" for the semicolon delimited data file. More information can be found in R by typing:
+::: {.callout-tip}
+In RStudio and Positron you can also use *File → Import Dataset*, which writes
+the code for you.
+:::
 
-``` r
-?read.csv
+## Check your data
+
+Always check whether the data were read correctly:
+
+```r
+str(myData)       # variables and their types
+summary(myData)   # ranges and missing values (NA)
+head(myData)      # first rows
 ```
 
-If you want to directly import proprietary data into R, then more information can be found here:
+## Make categorical variables factors
 
-- <http://www.ats.ucla.edu/stat/r/faq/inputdata_R.htm>
-- <http://www.statmethods.net/input/importingdata.html>
-- <http://www.r-tutor.com/r-introduction/data-frame/data-import>
+restriktor uses the names of the model coefficients. For a categorical
+predictor, R only creates one coefficient per group if the variable is a
+**factor**. If your groups are stored as numbers (e.g. 1, 2, 3), convert them
+first and give the levels meaningful names:
 
+```r
+myData$Group <- factor(myData$Group, levels = c(1, 2, 3),
+                       labels = c("Low", "Medium", "High"))
+```
+
+For SPSS files read with haven, value labels can be converted with
+`haven::as_factor()`:
+
+```r
+myData$Group <- haven::as_factor(myData$Group)
+```
+
+The coefficients of a model with `-1 + Group` are then called `GroupLow`,
+`GroupMedium` and `GroupHigh`, which you use in the
+[constraint syntax](syntax.qmd).
+
+## Missing values
+
+Missing values must be coded as `NA`. If your file uses codes such as `-99`,
+recode them:
+
+```r
+myData[myData == -99] <- NA
+```
+
+By default, cases with missing values are removed from the analysis. For
+linear models, restriktor can also use full information maximum likelihood;
+see [example 10](example10.qmd).
+
+## The example datasets
+
+restriktor contains several datasets that are used in this tutorial:
+`ZelazoKolb1972`, `AngerManagement`, `Exam`, `Burns`, `FacialBurns` and
+`Hurricanes`. After `library(restriktor)` they are directly available. Type,
+for example, `?AngerManagement` for a description.

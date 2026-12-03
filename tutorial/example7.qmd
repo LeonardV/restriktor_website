@@ -1,0 +1,107 @@
+---
+title: "Ex. 7 – Count data (Poisson regression)"
+description: "Order-restricted hypothesis testing in a generalized linear model: the effect of El Niño on the number of hurricanes."
+---
+
+```{r}
+#| include: false
+source("_common.R")
+```
+
+## The research question
+
+restriktor also works for **generalized linear models** fitted with `glm()`,
+such as logistic regression for binary outcomes or Poisson regression for
+counts. Here we use the `Hurricanes` dataset: the number of hurricanes per
+year from 1950 to 1995, together with the El Niño phase of that year
+(1 = cold, 2 = neutral, 3 = warm). The data are taken from Silvapulle and Sen
+(2005).
+
+A warm phase (El Niño) is known to suppress hurricane activity in the
+Atlantic, and a cold phase (La Niña) to enhance it. The expectation is
+therefore:
+
+$$
+H_1: \lambda_{Cold} \geq \lambda_{Neutral} \geq \lambda_{Warm},
+$$
+
+where $\lambda$ is the expected number of hurricanes per year.
+
+## Step 1 – prepare the data
+
+`ElNino` is stored as a number, so we first turn it into a factor with
+meaningful labels:
+
+```{r}
+library(restriktor)
+
+Hurricanes$ElNino <- factor(Hurricanes$ElNino, levels = 1:3,
+                            labels = c("Cold", "Neutral", "Warm"))
+aggregate(Hurricanes ~ ElNino, data = Hurricanes,
+          FUN = function(x) c(mean = mean(x), n = length(x)))
+```
+
+## Step 2 – fit a Poisson regression
+
+Counts are modelled with a Poisson regression (log link). Without the
+intercept, each coefficient is the log of the expected count in a phase:
+
+```{r}
+fit.pois <- glm(Hurricanes ~ -1 + ElNino, family = poisson, data = Hurricanes)
+coef(fit.pois)
+exp(coef(fit.pois))   # expected number of hurricanes per year
+```
+
+Since the log is an increasing function, the ordering of the log-means is the
+same as the ordering of the means. We can therefore impose the restrictions
+directly on the coefficients.
+
+## Step 3 – test the hypothesis
+
+```{r}
+H1 <- ' ElNinoCold > ElNinoNeutral > ElNinoWarm '
+
+out <- iht(fit.pois, constraints = H1)
+out
+```
+
+## Step 4 – interpret the results
+
+- **Type B** is not rejected (`r fmt_test(out, "B")`): the data are in line
+  with the expected ordering.
+- **Type A** is rejected (`r fmt_test(out, "A")`).
+
+**Conclusion:** the data support the expectation that the number of
+hurricanes decreases from cold to neutral to warm El Niño phases.
+
+Type C is not significant (`r fmt_test(out, "C", stat = "$t$")`). The
+difference between the cold and neutral phases is small
+(`r fmt_num(exp(coef(fit.pois))[1])` versus `r fmt_num(exp(coef(fit.pois))[2])`
+hurricanes per year), so we cannot conclude that *both* steps are strictly
+positive.
+
+## Overdispersion
+
+A Poisson model assumes that the variance equals the mean. If the counts vary
+more than that (*overdispersion*), the standard errors are too small and the
+*p*-values too optimistic. A simple check is to compare the residual
+deviance with its degrees of freedom:
+
+```{r}
+c(deviance = deviance(fit.pois), df = df.residual(fit.pois))
+```
+
+`r ifelse(deviance(fit.pois)/df.residual(fit.pois) <= 1.2, paste0("Here, the ratio is ", fmt_num(deviance(fit.pois)/df.residual(fit.pois)), ", so there is no sign of overdispersion."), "Here, the ratio is clearly larger than 1. Consider a quasi-Poisson model or robust standard errors.")`
+
+## Logistic regression
+
+A logistic regression works in exactly the same way. For example, with a
+binary outcome `passed` and a factor `Group`:
+
+```{r}
+#| eval: false
+fit.logit <- glm(passed ~ -1 + Group, family = binomial, data = myData)
+iht(fit.logit, constraints = ' GroupLow < GroupMedium < GroupHigh ')
+```
+
+The restrictions are then about the log-odds of passing in each group.

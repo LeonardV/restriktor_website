@@ -1,14 +1,52 @@
 ---
 title: "References"
-description: "Literature on constrained statistical inference and robust estimation."
-toc: false
+description: "Literature on restriktor, the GORIC(A), constrained statistical inference and robust estimation."
+toc: true
+toc-depth: 2
 ---
 
-Here you find an overview of the literature on constrained statistical
-inference, robust estimation, or a combination of both. The methods
-implemented in restriktor are based on these publications.
+Here you find an overview of the literature on which restriktor is based:
+informative hypotheses, the GORIC and GORICA, constrained statistical
+inference, and robust estimation.
 
-## Articles
+## How to cite restriktor
+
+To cite the package, use the citation that R gives you with
+`citation("restriktor")`. For an introduction to the package, you can cite
+Vanbrabant and Rosseel (2020); for the GORIC(A), cite the relevant
+publications below.
+
+## restriktor and informative hypotheses
+
+Hoijtink, H. 2012. *Informative Hypotheses: Theory and Practice for Behavioral and Social Scientists*. Boca Raton, FL: Chapman & Hall/CRC.
+
+Van de Schoot, R., H. Hoijtink, and M. Deković. 2010. “Testing Inequality Constrained Hypotheses in SEM Models.” *Structural Equation Modeling* 17: 443–63.
+
+Vanbrabant, L., and Y. Rosseel. 2020. “An Introduction to restriktor: Evaluating Informative Hypotheses for Linear Models.” In *Small Sample Size Solutions: A Guide for Applied Researchers and Practitioners*, edited by R. Van de Schoot and M. Miočević, 157–72. London: Routledge. Open access: doi:[10.4324/9780429273872](https://doi.org/10.4324/9780429273872).
+
+Vanbrabant, L., R. Van de Schoot, and Y. Rosseel. 2015. “Constrained Statistical Inference: Sample-Size Tables for ANOVA and Regression.” *Frontiers in Psychology* 5: 1565. doi:[10.3389/fpsyg.2014.01565](https://doi.org/10.3389/fpsyg.2014.01565).
+
+Vanbrabant, L., R. Van de Schoot, N. Van Loey, and Y. Rosseel. 2017. “A General Procedure for Testing Inequality Constrained Hypotheses in SEM.” *Methodology* 13: 61–70.
+
+## GORIC and GORICA
+
+Altınışık, Y., C.J. Van Lissa, H. Hoijtink, A.J. Oldehinkel, and R.M. Kuiper. 2021. “Evaluation of Inequality Constrained Hypotheses Using a Generalization of the AIC.” *Psychological Methods* 26 (5): 599–621. doi:[10.1037/met0000406](https://doi.org/10.1037/met0000406).
+
+Kuiper, R.M. 2022. “How to Evaluate Theory-Based Hypotheses in Meta-Analysis Using an AIC-Type Criterion.” *Entropy* 24 (11): 1525. doi:[10.3390/e24111525](https://doi.org/10.3390/e24111525).
+
+Kuiper, R.M., and E.-B. Clapper. 2025. “Aggregating Evidence for a Central Theory from Diverse Studies Using the Generalized Order-Restricted Information Criterion.” *Psychological Methods*. Advance online publication. doi:[10.1037/met0000755](https://doi.org/10.1037/met0000755).
+
+Kuiper, R.M., and H. Hoijtink. 2013. “A Fortran 90 Program for the Generalized Order-Restricted Information Criterion.” *Journal of Statistical Software* 54 (8). doi:[10.18637/jss.v054.i08](https://doi.org/10.18637/jss.v054.i08).
+
+Kuiper, R.M., H. Hoijtink, and M.J. Silvapulle. 2011. “An Akaike-Type Information Criterion for Model Selection Under Inequality Constraints.” *Biometrika* 98 (2): 495–501. doi:[10.1093/biomet/asr002](https://doi.org/10.1093/biomet/asr002).
+
+Kuiper, R.M., H. Hoijtink, and M.J. Silvapulle. 2012. “Generalization of the Order-Restricted Information Criterion for Multivariate Normal Linear Models.” *Journal of Statistical Planning and Inference* 142: 2454–63. doi:[10.1016/j.jspi.2012.03.007](https://doi.org/10.1016/j.jspi.2012.03.007).
+
+Vanbrabant, L., N. Van Loey, and R.M. Kuiper. 2020. “Evaluating a Theory-Based Hypothesis Against Its Complement Using an AIC-Type Information Criterion with an Application to Facial Burn Injury.” *Psychological Methods* 25 (2): 129–42. doi:[10.1037/met0000238](https://doi.org/10.1037/met0000238).
+
+More tutorials on the GORIC(A) by Rebecca Kuiper: [github.com/rebeccakuiper/Tutorials](https://github.com/rebeccakuiper/Tutorials).
+
+## Constrained statistical inference and robust estimation: articles
 
 Bartholomew, D.J. 1959a. “A Test of Homogeneity for Ordered Alternatives.” *Biometrika* 46: 36–48.
 
@@ -31,8 +69,6 @@ Huber, P.J. 1964. “Robust Estimation of a Location Parameter.” *The Annals o
 Kudô, A. 1963. “A Multivariate Analogue of the One-Sided Test.” *Biometrika* 50: 403–18.
 
 Kudô, A., and J.R. Choi. 1975. “A Generalized Multivariate Analogue of the One Sided Test.” *Memoirs of the Faculty of Science* 29: 303–28.
-
-Kuiper, R.M., H. Hoijtink, and M.J. Silvapulle. 2011. “Generalization of the Order-Restricted Information Criterion for Multivariate Normal Linear Models.” *Biometrica* 2: 495–501.
 
 Kuiper, R.M., I.G. Klugkist, and H.J.A. Hoijtink. 2010. “A Fortran 90 Program for Confirmatory Analysis of Variance.” *Journal of Statistical Software* 34: 1–31.
 
@@ -68,8 +104,6 @@ Silvapulle, M., and P. Silvapulle. 1995. “A Score Test Against One-Sided Alter
 
 Silvapulle, M.J. 1994. “On Tests Against One-Sided Hypotheses in Some Generalized Linear Models.” *Biometrics*, no. 50: 853–58.
 
-Vanbrabant, L., R. Van de Schoot, and Y Rosseel. 2015. “Constrained Statistical Inference: Sample-Size Tables for ANOVA and Regression.” *Frontiers in Psychology* 5: 1–8. doi:[10.3389/fpsyg.2014.01565](https://doi.org/10.3389/fpsyg.2014.01565).
-
 Wolak, F. 1987. “An Exact Test for Multiple Inequality and Equality Constraints in the Linear Regression Model.” *Journal of the American Statistical Association* 82 (399): 782–93.
 
 Wolak, F.A. 1989. “Testing Inequality Constraints in Linear Econometric Models.” *Journal of Econometrics* 41: 205–35.
@@ -82,7 +116,7 @@ Yohai, V.J. 1987. “High Breakdown-Point and High Efficiency Robust Estimates f
 
 Zelazo, P.R., N.A. Zelazo, and S. Kolb. 1972. “‘Walking’ in the Newborn.” *Science*.
 
-## Books
+## Constrained statistical inference and robust estimation: books
 
 Barlow, R. E., D. J. Bartholomew, H. M. Bremner, and H. D. Brunk. 1972. *Statistical Inference Under Order Restrictions*. New York: Wiley.
 

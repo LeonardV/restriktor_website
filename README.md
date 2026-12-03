@@ -43,4 +43,4 @@ overeenkomt met de geïnstalleerde restriktor-versie.
 - **Nieuwe tutorialpagina:** maak een `.qmd` in `tutorial/` en voeg die toe aan
   de zijbalk in `_quarto.yml`.
 - **Publiceren:** gebeurt automatisch via GitHub Actions
-  (`.github/workflows/publish.yml`) bij een push naar `master`/`main`.
+  (`.github/workflows/publish.yml`) bij een push naar `maser`.

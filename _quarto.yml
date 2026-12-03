@@ -67,7 +67,7 @@ website:
             - tutorial/syntax.qmd
             - tutorial/restriktor.qmd
             - tutorial/contest.qmd
-        - section: "Hypothesis testing examples"
+        - section: "Examples"
           contents:
             - tutorial/example1.qmd
             - tutorial/example2.qmd
@@ -75,6 +75,17 @@ website:
             - tutorial/example4.qmd
             - tutorial/example5.qmd
             - tutorial/example6.qmd
+            - tutorial/example7.qmd
+            - tutorial/example8.qmd
+            - tutorial/example9.qmd
+            - tutorial/example10.qmd
+    - id: goric
+      title: "GORIC(A)"
+      style: docked
+      contents:
+        - goric/index.qmd
+        - goric/hypotheses.qmd
+        - goric/gorica.qmd
     - id: articles
       title: "Articles"
       style: docked

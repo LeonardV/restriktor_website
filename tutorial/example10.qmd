@@ -1,0 +1,157 @@
+---
+title: "Ex. 10 – Missing data (FIML)"
+description: "Restricted estimation and GORIC evaluation with incomplete data, using full information maximum likelihood."
+---
+
+```{r}
+#| include: false
+source("_common.R")
+```
+
+## The problem
+
+By default, R (and restriktor) removes every case with a missing value
+(*listwise deletion*). That is only valid when the data are **missing
+completely at random** (MCAR). In practice, missingness often depends on other
+observed variables (**missing at random**, MAR), and then listwise deletion
+gives biased estimates and wastes information.
+
+For linear models, restriktor offers **full information maximum likelihood**
+(FIML) with `missing = "fiml"`. FIML uses all available data and is valid
+under MAR, assuming that the variables are jointly normally distributed.
+
+::: {.callout-note}
+FIML is available in `restriktor()` and `goric()` for linear models (`lm`)
+with an intercept. Informative hypothesis tests with `iht()` are not (yet)
+available for FIML; use `goric()` to evaluate hypotheses.
+:::
+
+## Creating incomplete data
+
+To see what FIML does, we take the complete `Burns` data (see
+[example 8](example8.qmd)) and delete values of `guilt`. Mothers with more
+post-traumatic stress symptoms (PTSS, the outcome) are more likely to have a
+missing guilt score. The missingness depends on an observed variable, so the
+data are missing at random.
+
+```{r}
+library(restriktor)
+
+make_missing <- function(data) {
+  z <- as.numeric(scale(data$PTSS))
+  p_missing <- plogis(-1 + 1.5 * z)            # more PTSS, more missing
+  data$guilt[runif(nrow(data)) < p_missing] <- NA
+  data
+}
+
+set.seed(2026)
+Burns_mis <- make_missing(Burns)
+sum(is.na(Burns_mis$guilt))   # number of missing guilt scores
+```
+
+::: {.callout-note}
+## When is listwise deletion biased?
+In a regression model, listwise deletion is *not* biased when the missingness
+depends only on the predictors. It is biased when the missingness depends on
+the outcome, as here.
+:::
+
+## Step 1 – fit the model
+
+```{r}
+fit.mis <- lm(PTSS ~ gender + age + TBSA + guilt + anger, data = Burns_mis)
+nobs(fit.mis)                 # cases used by lm(): listwise deletion
+```
+
+`lm()` silently drops all cases with a missing guilt score.
+
+## Step 2 – restricted estimates: listwise deletion versus FIML
+
+We expect positive effects of guilt and anger on PTSS:
+
+```{r}
+H1 <- ' guilt > 0; anger > 0 '
+
+restr.listwise <- restriktor(fit.mis, constraints = H1)
+restr.fiml     <- restriktor(fit.mis, constraints = H1, missing = "fiml")
+
+# for comparison: the complete data
+restr.complete <- restriktor(lm(PTSS ~ gender + age + TBSA + guilt + anger,
+                                data = Burns), constraints = H1)
+
+round(rbind(complete = coef(restr.complete),
+            listwise = coef(restr.listwise),
+            FIML     = coef(restr.fiml)), 3)
+```
+
+```{r}
+#| include: false
+cf <- rbind(complete = coef(restr.complete), listwise = coef(restr.listwise),
+            FIML = coef(restr.fiml))
+```
+
+Look at the effect of `guilt`, the incomplete variable: with listwise deletion
+it is `r fmt_num(cf["listwise", "guilt"], 3)`, with FIML
+`r fmt_num(cf["FIML", "guilt"], 3)`, while the complete data give
+`r fmt_num(cf["complete", "guilt"], 3)`. FIML also uses the observed PTSS, age,
+gender, TBSA and anger scores of the mothers with a missing guilt score.
+
+One sample can be a coincidence. Therefore, we repeat this 100 times and
+average the estimates (restricted estimates only, so we skip the standard
+errors and the chi-bar-square weights to save time):
+
+```{r}
+set.seed(1)
+reps <- replicate(100, {
+  d <- make_missing(Burns)
+  f <- lm(PTSS ~ gender + age + TBSA + guilt + anger, data = d)
+  c(listwise = coef(restriktor(f, constraints = H1, se = "none",
+                               mix_weights = "none")),
+    FIML     = coef(restriktor(f, constraints = H1, se = "none",
+                               mix_weights = "none", missing = "fiml")))
+})
+avg <- rowMeans(reps)
+
+round(rbind(complete = coef(restr.complete),
+            listwise = avg[grep("^listwise", names(avg))],
+            FIML     = avg[grep("^FIML", names(avg))]), 3)
+```
+
+On average, listwise deletion clearly underestimates the effects of guilt,
+anger and gender. FIML is much closer to the complete-data results, although not
+perfect: FIML assumes that all variables are jointly normally distributed,
+which is not exactly true for, for example, the 0–4 guilt scores.
+
+```{r}
+summary(restr.fiml)
+```
+
+## Step 3 – evaluate the hypothesis with the GORIC
+
+```{r}
+out.fiml <- goric(fit.mis, hypotheses = list(H1 = H1), missing = "fiml")
+out.fiml
+```
+
+$H_1$ is `r ratio_gw(out.fiml, "H1", "complement")` times more supported than
+its complement: strong support for positive effects of guilt and anger.
+
+::: {.callout-important}
+## Log-likelihoods are not comparable between methods
+With FIML, the reported log-likelihood is that of the joint normal model of
+all variables, based on all cases. It is therefore on a completely different
+scale than the log-likelihood after listwise deletion. Only compare
+GORIC values and weights *within* one analysis.
+:::
+
+## Auxiliary variables
+
+Variables that are not part of your model, but are related to the missingness
+or to the incomplete variables, can improve the FIML estimates. Add them with
+the argument `auxiliary`; the model itself does not change:
+
+```{r}
+#| eval: false
+restriktor(fit.mis, constraints = H1, missing = "fiml",
+           auxiliary = c("aux1", "aux2"))
+```

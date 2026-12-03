@@ -1,109 +1,102 @@
 ---
-title: "Ordered adjusted means in an ANCOVA layout"
+title: "Ex. 2 – Ordered adjusted means (ANCOVA)"
+description: "Test an ordering of covariate-adjusted means and see why Type B matters."
 ---
 
 ```{r}
 #| include: false
-library(restriktor)
+source("_common.R")
 ```
 
-In this example we consider the `AngerManagement` dataset, which is
-built-in restriktor. The data consists of a persons' decrease in aggression level
-between week 1 (intake) and week 8 (end of training) for four different treatment
-groups of anger management training, namely (1) no training, (2) physical training,
-(3) behavioral therapy, and (4) a combination of physical exercise and behavioral
-therapy. In addition, the dataset includes the covariate age. The purpose of the
-study was to test the assumption that the exercises would be associated with a
-reduction in the mean aggression levels with respect to the covariate age. In
-particular, the hypothesis of interest is:
+## The research question
+
+The `AngerManagement` dataset contains the decrease in aggression level
+between week 1 (intake) and week 8 (end of training) for 40 persons in four
+groups:
+
+1. **No**: no training;
+2. **Physical**: physical exercises;
+3. **Behavioral**: behavioral therapy;
+4. **Both**: physical exercises and behavioral therapy combined.
+
+The researchers expected the smallest decrease without training, an equal
+decrease for physical exercise and behavioral therapy, and the largest
+decrease for the combination, after correcting for age:
 
 $$
-H^{adj}_1: \mu^{adj}\_{No} \leq \big\[\mu^{adj}\_{Physical} = \mu^{adj}\_{behavioral}\big\] \leq \mu^{adj}\_{Both},
+H_1: \mu^{adj}_{No} \leq \mu^{adj}_{Physical} = \mu^{adj}_{Behavioral} \leq \mu^{adj}_{Both},
 $$
 
-where $\mu^{adj}\_j$denotes the population adjusted mean for group$j$. This
-hypothesis states that the decrease in aggression levels is smallest for the
-'no training' group, larger for the 'physical training' group and “behavioral
-therapy' group, with no preference for either method, and largest in the
-'combination of physical exercise and behavioral therapy' group. Below a graphical
-representation of the order-constrained hypothesis.
+where $\mu^{adj}$ denotes an age-adjusted mean.
 
-![ordered adjusted means example](/figures/orderedAdjustedMeans.png)
+![](/figures/orderedAdjustedMeans.png){fig-alt="Ordered adjusted means with two equal groups in the middle" width=80%}
 
-In what follows, we describe all steps to test this hypothesis.
+## Step 1 – center the covariate
 
-## Step 1. - load the restriktor library
-```{r eval = FALSE}
-library(restriktor)
+If we center age at its mean, the group coefficients are the adjusted means,
+that is, the expected decrease for a person of average age:
+
+```{r}
+AngerManagement$Age_c <- AngerManagement$Age - mean(AngerManagement$Age)
 ```
 
-## Step 2. - import data
-The `AngerManagement` dataset is available in restriktor and can be
-called directly, see next step.
+## Step 2 – fit the unrestricted ANCOVA model
 
-## Step 3. - center the covariates
-To obtain adjusted means, the easiest way is by creating a new variable where the
-covariate 'age' is centered at its average. This can be done as follows:
-
-```{r eval = TRUE}
-AngerManagement$Age_Z <- AngerManagement$Age - mean(AngerManagement$Age)
+```{r}
+fit.ANCOVA <- lm(Anger ~ -1 + Group + Age_c, data = AngerManagement)
+coef(fit.ANCOVA)
 ```
 
-## Step 4. - fit unconstrained ANCOVA model
-We use the newly created variable 'Age_Z' to get mean adjusted estimates:
+## Step 3 – write the constraint syntax
 
-```{r eval = TRUE}
-fit.ANCOVA <- lm(Anger ~ -1 + Group + Age_Z, data = AngerManagement)
+There is no restriction on the covariate; it is simply part of the model.
+
+```{r}
+H1 <- ' GroupNo < GroupPhysical == GroupBehavioral < GroupBoth '
 ```
 
-## Step 5. - set up the constraint syntax
-The constraint syntax can be constructed by using the factor level names. The
-correct names can be obtained in R by typing:
+## Step 4 – test the informative hypothesis
 
-```{r eval = TRUE, echo = TRUE, comment=""}
-names(coef(fit.ANCOVA))
+```{r}
+out1 <- iht(fit.ANCOVA, constraints = H1)
+out1
 ```
 
-Based on these factor level names, we can construct the constraint syntax:
+## Step 5 – interpret the results
 
-```{r eval = TRUE}
-myConstraints <- ' GroupNo         < GroupPhysical
-                   GroupPhysical  == GroupBehavioral
-                   GroupBehavioral < GroupBoth '
+- **Type B** is rejected (`r fmt_test(out1, "B")`). The data are **not** in
+  line with $H_1$.
+- **Type A** is also rejected (`r fmt_test(out1, "A")`), but because Type B
+  is rejected, this does not support $H_1$.
 
-#note that the constraint syntax is enclosed within single quotes.
+**Conclusion:** $H_1$ is not supported. This example shows why you should
+never look at Type A alone. Type A only says that the adjusted means are not
+all equal. It does not say that they are ordered as hypothesized.
+
+## A closer look
+
+The adjusted means show what went wrong: behavioral therapy
+(`r fmt_num(coef(fit.ANCOVA)[["GroupBehavioral"]])`) gives a much larger
+decrease than physical exercise (`r fmt_num(coef(fit.ANCOVA)[["GroupPhysical"]])`).
+The equality restriction in $H_1$ does not hold.
+
+Suppose that, based on theory, a strict ordering was a plausible competing
+expectation. Then we can test it as well:
+
+```{r}
+H2 <- ' GroupNo < GroupPhysical < GroupBehavioral < GroupBoth '
+out2 <- iht(fit.ANCOVA, constraints = H2)
+out2
 ```
 
-## Step 6a. (optional) - fit the order-constrained ANCOVA model
-The restriktor() function computes the restricted estimates. The first
-argument to restriktor() is the fitted linear model and the second argument is
-the constraint syntax.
+Now Type B is not rejected (`r fmt_test(out2, "B")`) and Type A is rejected
+(`r fmt_test(out2, "A")`): the data support $H_2$.
 
-```{r eval = TRUE}
-restr.ANCOVA <- restriktor(fit.ANCOVA, constraints = myConstraints)
-```
-
-## Step 6b. (optional) - summary of the constrained estimates
-```{r eval = TRUE, echo = TRUE, comment=""}
-summary(restr.ANCOVA)
-```
-
-## Step 7. - test the informative hypothesis
-```{r eval = TRUE, echo = TRUE, comment=""}
-## by default the iht() function prints a summary of all available
-## hypothesis tests. A more detailed overview of the separate hypothesis
-## tests can be requested by specifying the test = "" argument, e.g.,
-## iht(restr.ANCOVA, test = "A").
-iht(fit.ANCOVA, constraints = myConstraints)
-```
-
-## Step 8. - interpret the results
-The results do *NOT* provide evidence in favor of the informative hypothesis.
-Hypothesis test Type B is rejected ($\bar{\text{F}}^{\text{B}}\_{(1,2,3; 35)}$ = 8.50, p = .03) in favor
-of the unconstrained (i.e., best fitting) hypothesis. This means that the order
-constraints are not in line with the data. Although, evaluating hypothesis test Type A is
-redundant if hypothesis test Type B is rejected, its results ($\bar{\text{F}}^{\text{A}}\_{(0,1,2; 35)}$ = 19.99, p = .001)
-show that the null-hypothesis is rejected in favor of the order-constrained hypothesis.
-This clearly demonstrates that rejecting hypothesis test Type A does not mean that
-the alternative (i.e., order-constrained) hypothesis is true. It is only its power
-that is concentrated in the alternative hypothesis.
+::: {.callout-warning}
+## Do not let the data choose your hypothesis
+Formulating $H_2$ *after* seeing that $H_1$ fails turns a confirmatory analysis
+into an exploratory one, and the *p*-values lose their meaning. If you have
+several competing theories beforehand, it is better to compare them in one
+analysis with the [GORIC](../goric/index.qmd). See
+[example 6](example6.qmd), which uses the same data.
+:::

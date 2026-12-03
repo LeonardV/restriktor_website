@@ -2,7 +2,7 @@ name: Build and publish website
 
 on:
   push:
-    branches: [maser, main, master]
+    branches: [maser]
   # Wekelijks opnieuw bouwen, zodat gewijzigde vignettes in het pakket
   # vanzelf op de website verschijnen.
   schedule:
@@ -41,6 +41,7 @@ jobs:
             any::metafor
             any::metadat
             any::sandwich
+            any::lme4
 
       - name: Render site
         run: quarto render

@@ -1,0 +1,123 @@
+---
+title: "GORICA: any model, or only estimates"
+description: "Use the GORICA to evaluate theory-based hypotheses in mixed models, SEM, meta-analysis, or with only published estimates and their covariance matrix."
+---
+
+```{r}
+#| include: false
+source("../tutorial/_common.R")
+```
+
+The GORIC needs the likelihood of the model under each hypothesis. For linear
+models (`lm`, `glm`, `rlm`, `mlm`), restriktor computes it directly. For other
+models, that is often not possible. The **GORICA** (GORIC *approximation*)
+solves this: it only needs the **estimates** of the parameters in your
+hypotheses and their **covariance matrix**, and it assumes that the estimates
+are (approximately) normally distributed. That makes the GORICA applicable to
+almost any statistical model, and even to results from a published paper
+(Altınışık et al., 2021).
+
+## Which models?
+
+`goric()` recognizes the following objects and then automatically uses the
+GORICA:
+
+| Model | Package | Parameter names in the hypotheses |
+|---|---|---|
+| `lavaan` (SEM, CFA, path models) | lavaan | labels, defined parameters (`:=`) or lavaan names such as `y~x1` |
+| `lmerMod`, `glmerMod`, `nlmerMod` | lme4 | names of `fixef(model)` |
+| `rma` | metafor | names of `coef(model)` |
+| `Arima`, `arme` | stats, restriktor | see `?goric_arima` |
+| `CTmeta`, `effectlite` | CTmeta, EffectLiteR | see `?goric` |
+| named numeric vector + `VCOV` | – | the names of the vector |
+
+: {.striped}
+
+## Example: a generalized linear mixed model
+
+The `cbpp` dataset from lme4 contains the number of new cases of contagious
+bovine pleuropneumonia in 15 herds, in four periods. We expect that the
+incidence decreases over the periods. In a logistic mixed model with period 1
+as reference, the coefficients `period2` to `period4` are the differences in
+log-odds with period 1:
+
+```{r}
+library(restriktor)
+library(lme4)
+
+fit.glmer <- glmer(cbind(incidence, size - incidence) ~ period + (1 | herd),
+                   family = binomial, data = cbpp)
+fixef(fit.glmer)
+```
+
+The hypothesis "the incidence decreases over the periods" becomes:
+
+```{r}
+H1 <- ' 0 > period2 > period3 > period4 '
+
+out.glmer <- goric(fit.glmer, hypotheses = list(H1 = H1))
+out.glmer
+```
+
+$H_1$ has `r ratio_gw(out.glmer, "H1", "complement")` times more support than
+its complement. Note the message in the output: the GORICA is based on the
+covariance matrix from `vcov()`.
+
+## Example: only estimates and their covariance matrix
+
+Sometimes you do not have the data, but only the results of an analysis, for
+example from a paper or from software outside R. Then you give `goric()` a
+**named vector of estimates** and their covariance matrix `VCOV`.
+
+Suppose a paper reports the following standardized regression coefficients
+of three predictors of exam scores, with their covariance matrix (the numbers
+are made up for this illustration):
+
+```{r}
+est <- c(APS = 0.55, Hours = 0.41, Anxiety = 0.16)
+
+VCOV <- matrix(c( 0.0225, -0.0090,  0.0030,
+                 -0.0090,  0.0196, -0.0040,
+                  0.0030, -0.0040,  0.0144),
+               nrow = 3, dimnames = list(names(est), names(est)))
+```
+
+The hypothesis is that APS is the strongest predictor, followed by study
+hours and anxiety:
+
+```{r}
+out.est <- goric(est, VCOV = VCOV,
+                 hypotheses = list(H1 = ' APS > Hours > Anxiety '))
+out.est
+```
+
+::: {.callout-important}
+## Use the full covariance matrix
+The estimates of a model are usually correlated. If a paper only reports
+standard errors, you can use a diagonal matrix with the squared standard
+errors, but that ignores the correlations and can give misleading results.
+If possible, ask the authors for the full covariance matrix.
+:::
+
+For the small-sample version (`type = "goricac"`), also give the sample size
+with `sample_nobs`.
+
+## Structural equation models
+
+For lavaan models, see the article
+[How to evaluate theory-based hypotheses in a lavaan model using the GORICA](../vignettes/Tutorial_GORICA_restriktor_lavaan.Rmd).
+It shows how to refer to parameters, how to use standardized estimates
+(`standardized = TRUE`), and how to deal with multiple groups.
+
+## Combining studies
+
+When several studies investigate the same theory, possibly with different
+designs and models, the evidence can be aggregated with `evSyn()`. See the
+article [GORIC(A) evidence aggregation](../vignettes/Tutorial_GORIC_restriktor_evSyn.Rmd)
+and Kuiper (2022).
+
+## References
+
+Altınışık, Y., C.J. Van Lissa, H. Hoijtink, A.J. Oldehinkel, and R.M. Kuiper. 2021. “Evaluation of Inequality Constrained Hypotheses Using a Generalization of the AIC.” *Psychological Methods* 26 (5): 599–621. doi:[10.1037/met0000406](https://doi.org/10.1037/met0000406).
+
+Kuiper, R.M. 2022. “How to Evaluate Theory-Based Hypotheses in Meta-Analysis Using an AIC-Type Criterion.” *Entropy* 24 (11): 1525. doi:[10.3390/e24111525](https://doi.org/10.3390/e24111525).

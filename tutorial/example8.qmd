@@ -1,0 +1,113 @@
+---
+title: "Ex. 8 – Robust inference"
+description: "Heteroskedasticity-robust standard errors, robust MM-estimation and bootstrapped p-values, and what happens when one restriction fails."
+---
+
+```{r}
+#| include: false
+source("_common.R")
+```
+
+## The research question
+
+We use the `Burns` data again (see [example 5](example5.qmd)): the
+post-traumatic stress symptoms (PTSS) of 278 mothers of children with burns.
+The expectation is that PTSS increase with the mother's feelings of
+**guilt** and **anger**, and with the size of the burn (**TBSA**, percentage
+of total body surface area), controlling for the child's gender and age:
+
+$$
+H_1: \beta_{TBSA} \geq 0,\quad \beta_{guilt} \geq 0,\quad \beta_{anger} \geq 0.
+$$
+
+## Step 1 – fit the unrestricted model
+
+```{r}
+library(restriktor)
+
+fit <- lm(PTSS ~ gender + age + TBSA + guilt + anger, data = Burns)
+round(summary(fit)$coefficients, 3)
+```
+
+Guilt and anger have clearly positive effects. The estimated effect of TBSA,
+however, is *negative* (`r fmt_num(coef(fit)[["TBSA"]], 3)`).
+
+## Step 2 – test the hypothesis
+
+```{r}
+H1 <- ' TBSA > 0; guilt > 0; anger > 0 '
+
+out <- iht(fit, constraints = H1)
+out
+```
+
+## Step 3 – interpret the results
+
+In the constraint matrix, the restriction on TBSA is **active**: the restricted
+estimate is set to the boundary (0), because the data point in the other
+direction.
+
+- **Type B** is not rejected (`r fmt_test(out, "B")`). The violation of the
+  TBSA restriction is small enough to be explained by chance, so the data are
+  not in conflict with $H_1$.
+- **Type A** is rejected (`r fmt_test(out, "A")`): at least one effect is
+  positive.
+- **Type C** is not rejected (`r fmt_test(out, "C", stat = "$t$")`): there is
+  no evidence that *all three* effects are positive.
+
+**Conclusion:** the data support positive effects of guilt and anger. The
+data are not in conflict with a positive effect of TBSA, but they do not
+support it either. Type A and B together only say that the hypothesis as a
+whole is in line with the data and that *some* effect is present. Type C,
+or a look at the individual restrictions, tells you which parts are
+supported.
+
+## Heteroskedasticity-robust standard errors
+
+The variance of the residuals may not be the same for all mothers
+(*heteroskedasticity*). Then the standard errors of the restricted estimates
+are biased. With `se = "HC3"`, restriktor computes heteroskedasticity-robust
+standard errors (requires the **sandwich** package):
+
+```{r}
+restr.HC <- restriktor(fit, constraints = H1, se = "HC3")
+summary(restr.HC)
+```
+
+The robust standard errors are only used for the estimates. The informative
+hypothesis tests do not use them; for tests that are robust against
+non-normal errors and outliers, see the next sections.
+
+## Robust MM-estimation
+
+Outliers can strongly affect least squares estimates. With `rlm()` from the
+MASS package and `method = "MM"`, the model is estimated robustly, and
+restriktor computes robust test statistics:
+
+```{r}
+library(MASS)
+fit.rlm <- rlm(PTSS ~ gender + age + TBSA + guilt + anger,
+               data = Burns, method = "MM")
+out.rlm <- iht(fit.rlm, constraints = H1)
+out.rlm
+```
+
+The conclusions are the same: Type B `r fmt_test(out.rlm, "B")`,
+Type A `r fmt_test(out.rlm, "A")`. In [example 5](example5.qmd), robust
+estimation did make a difference.
+
+## Bootstrapped p-values
+
+The *p*-values of Type A and B are based on F-bar distributions, which assume
+normally distributed errors. A model-based bootstrap does not need that
+assumption:
+
+```{r}
+out.boot <- iht(fit, constraints = H1, type = "A",
+                boot = "model.based", R = 2000, seed = 2026)
+out.boot
+```
+
+With `R = 2000` draws, the *p*-value is accurate enough for this
+illustration. For a publication, use more draws (the default is 9999). With
+`parallel = "multicore"` and `ncpus`, the bootstrap runs on several cores.

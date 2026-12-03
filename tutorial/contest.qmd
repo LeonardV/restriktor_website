@@ -1,172 +1,134 @@
 ---
 title: "The iht() function"
+description: "Informative hypothesis tests: Type A, B, C and the global test, and how to interpret them."
 ---
 
 ```{r}
 #| include: false
-library(restriktor)
+source("_common.R")
 ```
 
-The iht() function is for informative hypothesis testing. The minimal requirement
-is a fitted `restriktor()` object. The remaining options, can be changed to your
-personal preferences.
+The `iht()` function (**i**nformative **h**ypothesis **t**esting) tests your
+restrictions. You can give it a fitted model plus constraint syntax, or a fitted
+`restriktor()` object; then the constraints are taken from that object:
 
-```{r eval = FALSE, echo = TRUE, comment=""}
-iht(object, type = "summary", test = "F", neq.alt = 0,
-    boot = "no", R = 9999, p.distr = rnorm,
-    parallel = "no", ncpus = 1L, cl = NULL, seed = 1234,
-    verbose = FALSE, control = NULL, ...)
+```{r}
+#| eval: false
+iht(fit, constraints = myConstraints)   # fitted lm/glm/rlm + syntax
+iht(restr)                              # fitted restriktor object
 ```
 
-For example, the syntax might look as follows:
+## The hypothesis tests
 
-```{r eval = FALSE, echo = TRUE, comment=""}
-iht(restr.ANOVA)
-```
+An informative hypothesis $H_I$ such as $\mu_1 \leq \mu_2 \leq \mu_3$ cannot be
+evaluated with one classical test. restriktor therefore offers several tests,
+each answering a different question:
 
-## Hypothesis tests
-<strong>Type A</strong>: Test H0: all restrictions with equalities ("=") active
-against HA: at least one inequality restriction (">") strictly true.
+| Test | Null hypothesis | Alternative | Question |
+|---|---|---|---|
+| **Type A** | all restrictions are equalities ($\mu_1 = \mu_2 = \mu_3$) | $H_I$, at least one strict inequality | Is there an effect in the expected direction? |
+| **Type B** | $H_I$ holds | not $H_I$ (unrestricted) | Are the data in line with $H_I$? |
+| **Type C** | at least one restriction is false or active | all restrictions strictly true | Is every single restriction supported? |
+| **Global** | all parameters equal (incl. those not in $H_I$) | $H_I$ | Like Type A, analogous to the classical overall *F*-test |
 
-<strong>Type B</strong>: Test H0: all restrictions with inequalities (">") (including
-some equalities ("=")) active against HA: at least one restriction false (some
-equality restrictions may be maintained).
+: {.striped}
 
-<strong>Type C</strong>: Test H0: at least one restriction false ("<") against HA:
-all restrictions strictly true (">"). This test is based on the union-intersection
-principle. Note that, this test only makes sense in case of no equality constraints.
+## How to interpret the results
 
-<strong>Type global</strong>: equal to Type A but H0 contains additional equality
-constraints. This test is analogue to the global F-test in lm, where all coefficients
-but the intercept equal 0.
+The most common way to evaluate an informative hypothesis combines **Type B**
+and **Type A**:
 
-The null-distribution of hypothesis test Type C is based on a t-distribution (one-sided).
-Its power can be poor in case of many inequality restrictions. Its main role is to
-prevent wrong conclusions from significant results from hypothesis test Type A.
+1. **First Type B.** If Type B is *rejected*, the data are not in line with
+   your hypothesis: stop here, the hypothesis is not supported (whatever
+   Type A says).
+2. **Then Type A.** If Type B is *not* rejected and Type A *is* rejected,
+   this is evidence for your informative hypothesis.
+3. If neither is rejected, the data are in line with the hypothesis, but there
+   is not enough evidence against the null hypothesis of no effect.
 
-The exact finite sample distributions of the non-robust F-, score- and LR-test
-statistics based on restricted OLS estimates and normally distributed errors,
-are a mixture of F-distributions under the null hypothesis (Wolak, 1987). In
-agreement with Silvapulle (1992), we found that the results based on these mixtures
-of F-distributions approximate the tail probabilities of the robust tests better
-than their asymptotic distributions. Therefore, all p-values for hypothesis test
-Type "A", "B" and "global" are computed based on mixtures of F-distributions.
+| Type B rejected? | Type A rejected? | Conclusion |
+|:---:|:---:|---|
+| no | yes | support for the informative hypothesis |
+| no | no | no (convincing) effect; inconclusive |
+| yes | yes or no | informative hypothesis not supported |
 
-Note that, in case of equality constraints only, the null-distribution of the
-(robust) F-test statistics is based on an F-distribution. The (robust) Wald- and
-(robust) score-test statistics are based on chi-square distributions.
+: {.striped}
 
-## print() function
-We use the same data and constraints as on the [restriktor() page](restriktor.qmd):
+::: {.callout-important}
+## A significant Type A test alone is not enough
+Type A has its power concentrated in the direction of your hypothesis, but
+rejecting it does not mean that the hypothesis is true: the effect can also be
+in another direction. Always look at Type B as well. [Example 2](example2.qmd)
+shows such a case.
+:::
+
+Since the two tests are applied to the same data, restriktor also reports a
+**joint** test of Type A and Type B (Wolak, 1989), and the function
+`iht_joint()` gives a combined decision rule. See the article
+[Joint Type A and Type B testing](../vignettes/joint-tests.Rmd).
+
+**Type C** is the strictest: it only rejects if *every* restriction is
+strictly supported. It is based on the intersection-union principle and a
+one-sided *t*-distribution. Its power can be low with many restrictions, and it
+is only meaningful without equality restrictions.
+
+## Example
+
+We use the walking data and leave out the control group:
 
 ```{r}
 DATA <- subset(ZelazoKolb1972, Group != "Control")
-myConstraints <- ' GroupActive  < GroupPassive
-                   GroupPassive < GroupNo '
+
+myConstraints <- ' GroupActive < GroupPassive < GroupNo '
+
 fit.ANOVA <- lm(Age ~ -1 + Group, data = DATA)
+out <- iht(fit.ANOVA, constraints = myConstraints)
+out
 ```
 
-By default, the iht() function prints an overview of all available hypothesis
-tests.
+By default, all tests are shown. Type B is not rejected (`r fmt_test(out, "B")`),
+so the data are in line with the hypothesis. Type A is
+`r ifelse(out$A$pvalue < .05, "rejected", "not rejected")` (`r fmt_test(out, "A")`),
+`r ifelse(out$A$pvalue < .05 & out$B$pvalue >= .05, "which provides evidence that the age at which children start to walk decreases with the amount of exercise.", "so there is not enough evidence for an effect in the expected direction.")`
 
-```{r eval = TRUE, echo = TRUE, comment=""}
-iht(fit.ANOVA, constraints = myConstraints)
-```
+## A single test in detail
 
-Instead of an overview of all available hypothesis tests, separate hypothesis tests
-can be obtained, which provide more detailed information, such as the restricted
-estimates under the null- and alternative-hypothesis. The results for hypothesis
-test Type A can be requested as follows:
+With `type`, you get one test with more detail, such as the estimates under
+the null and the alternative hypothesis:
 
-```{r eval = FALSE, echo = TRUE, comment=""}
+```{r}
 iht(fit.ANOVA, constraints = myConstraints, type = "A")
 ```
 
-By default, the `iht()` function uses the F-bar test-statistic.
-In addition, a likelihood ratio (LR) test and a score-test are available and can
-be obtained by adding the argument `test = "score"` or `"LRT"`
-to the `iht()` function.
+## Test statistics
 
-```{r eval = FALSE, echo = TRUE, comment=""}
-iht(fit.ANOVA, constraints = myConstraints, type = "A", test = "score")
+The argument `test` chooses the test statistic:
+
+| Model | `test = "F"` (default) | other options |
+|---|---|---|
+| `lm` | F-bar statistic | `"LRT"`, `"score"` |
+| `glm` | F-bar statistic | `"LRT"`, `"score"` |
+| `rlm` | robust likelihood-ratio type statistic | `"Wald"`, `"score"` |
+
+The *p*-values of Type A, B and the global test are based on a mixture of
+F-distributions (F-bar). For equality restrictions only, the usual *F*-,
+Wald- or score test is computed.
+
+## Bootstrapped p-values
+
+Instead of the F-bar distribution, *p*-values can be computed with a
+parametric or a model-based bootstrap. This is useful, for example, for small
+samples with non-normal residuals:
+
+```{r}
+#| eval: false
+iht(fit.ANOVA, constraints = myConstraints, type = "A",
+    boot = "model.based", R = 9999, seed = 123)
 ```
 
-## Explaining the iht() arguments
-- `object:` an object of class `conLM` or `conRLM`.
+## Structural equation models
 
-- `type:` hypothesis test type "A", "B", "C", "global", or "summary"
-  (default).
-
-- `test:` test statistic; for information about the null-distribution
-  see details.
-  - for objects of class lm; if "F" (default), the F-bar statistic (Silvapulle, 1996)
-    is computed. If "LRT", a likelihood ratio test statistic (Silvapulle and Sen, 2005,
-    chp 3.) is computed. If "score", a one-sided score test statistic (Silvapulle, M.J. and Silvapulle, P., 1995) is computed. Note that, in case of equality constraints only, the
-    usual unconstrained F-, Wald-, LR- and score-test statistic is computed.
-
-  - for objects of class rlm; if "F" (default), a robust likelihood ratio type
-    test statistic (Silvapulle, 1992a) is computed. If "Wald", a robust Wald
-    test statistic (Silvapulle, 1996) is computed. If "Wald2", a robust Wald test
-    statistic (Silvapulle, 1992b) is computed. If "score", a one-sided score test
-    statistic (Silvapulle, 1996) is computed. Note that, in case of equality
-    constraints only, unconstrained robust F-, Wald-, score-test statistics are
-    computed.
-
-- `neq.alt` integer: number of equality restrictions that are
-  maintained under the alternative hypothesis (for hypothesis test type "B").
-
-- `boot:` the null-distribution of these test-statistics
-  (except under type "C") takes the form of a mixture of F-distributions. The
-  tail probabilities can be computed directly via bootstrapping; if
-  `"parametric"`, the p-value is computed based on the parametric
-  bootstrap. By default, samples are drawn from a normal distribution with mean
-  zero and variance one. See `p.distr` for other distributional options.
-  If `"model.based"`, a model-based bootstrap method is used. Instead
-  of computing the p-value via simulation, the p-value can also be computed using
-  the chi-bar-square weights. If `"no"`, the p-value is computed
-  based on the weights obtained via simulation (`mix.weights = "boot"`) or
-  using the multivariate normal distribution function (`mix.weights = "pmvnorm"`).
-  Note that, these weights are already available in the conLM, conRLM, and conGLM
-  object. However, there are two exception in case of a conRLM object. If
-  `test` = `"Wald"` or `"score"` the weights
-  need to be recalculated.
-
-- `R:` integer; number of bootstrap draws for `boot`. The
-  default value is set to 9999. Parallel options are available.
-
-- `p.distr:` random generation distribution for the parametric
-   bootstrap. For all available distributions see `?distributions`.
-   For example, if `rnorm`, samples are drawn from the normal
-  distribution (default) with mean zero and variance one. If`rt`,
-  samples are drawn from a t-distribution. If `rchisq`, samples are
-  drawn from a chi-square distribution. The distributional parameters will be
-  passed in via ...
-
-- `df:` degrees of freedom for `p.distr`.
-
-- `digits:` the number of significant digits to use when printing.
-
-- `parallel:` the type of parallel operation to be used (if any). If
-  missing, the default is set "no".
-
-- `ncpus:` integer: number of processes to be used in parallel
-  operation: typically one would chose this to the number of available CPUs.
-
-- `cl:` an optional parallel or snow cluster for use if parallel = "snow".
-  If not supplied, a cluster on the local machine is created for the duration of
-  the iht call.
-
-- `seed:` seed value. The default value is set to 1234.
-
-- `verbose:` logical; if TRUE, information is shown at each bootstrap
-  draw.
-
-- `control:` a list of control arguments:
-  - `absval:` tolerance criterion for convergence
-    (default = sqrt(.Machine$double.eps)). Only used for model of class lm.
-  - `maxit:` the maximum number of iterations for the optimizer
-    (default = 10000). Only used for model of class mlm (not yet supported).
-  - `tol:` numerical tolerance value. Estimates smaller than
-    `tol:` are set to 0.
-
-- `...:`additional arguments to be passed to the p.distr function.
+For lavaan models, the function `conTestD()` tests inequality-restricted
+hypotheses with a (double) bootstrap. To compare theory-based hypotheses in a
+lavaan model, use the GORICA; see the article
+[GORICA in a lavaan model](../vignettes/Tutorial_GORICA_restriktor_lavaan.Rmd).

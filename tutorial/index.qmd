@@ -23,24 +23,34 @@ Are you looking for model selection with the GORIC(A) instead? Go to the
 
 ## Overview
 
-The tutorial consists of two parts:
-
 **Basics**
 
 1. [Installation](install.qmd)
 2. [Import your data](importdata.qmd)
-3. [The constraint syntax](syntax.qmd)
-4. [The `restriktor()` function](restriktor.qmd): restricted estimates
-5. [The `iht()` function](contest.qmd): informative hypothesis tests
+3. [The constraint syntax](syntax.qmd): how to write down your expectations
+4. [The `restriktor()` function](restriktor.qmd): restricted estimates and standard errors
+5. [The `iht()` function](contest.qmd): informative hypothesis tests and how to interpret them
 
 **Examples**
 
-1. [Ordered means: ANOVA](example1.qmd)
-2. [Ordered adjusted means: ANCOVA](example2.qmd)
-3. [Ordered means with effect sizes](example3.qmd)
-4. [Ordered standardized regression coefficients](example4.qmd)
-5. [Testing for effects in the linear model](example5.qmd)
-6. [Model selection](example6.qmd)
+| | Example | What you learn |
+|---|---|---|
+| 1 | [Ordered means (ANOVA)](example1.qmd) | the basic workflow; Type A and B |
+| 2 | [Ordered adjusted means (ANCOVA)](example2.qmd) | covariates; why Type B matters |
+| 3 | [Ordered means with effect sizes](example3.qmd) | relevant differences with `sd` |
+| 4 | [Ordered regression coefficients](example4.qmd) | comparing standardized predictors |
+| 5 | [Ordered effects with interactions](example5.qmd) | new parameters with `:=`; robust estimation |
+| 6 | [From testing to model selection](example6.qmd) | comparing hypotheses with the GORIC |
+| 7 | [Count data (Poisson regression)](example7.qmd) | generalized linear models |
+| 8 | [Robust inference](example8.qmd) | robust standard errors, MM-estimation, bootstrap |
+| 9 | [Two factors and group means](example9.qmd) | `group_means()` in a two-way design |
+| 10 | [Missing data (FIML)](example10.qmd) | incomplete data |
+
+: {.striped}
+
+All examples use data that come with restriktor or R, so you can run every
+step yourself. The output on these pages is computed with the current
+version of restriktor.
 
 ## Disclaimer
 

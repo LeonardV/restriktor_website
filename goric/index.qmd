@@ -48,9 +48,24 @@ goric(fit, hypotheses = list(H1 = H1), comparison = "complement")
 
 ## Learn more
 
+On this website:
+
+- [Evaluating a set of hypotheses](hypotheses.qmd): safeguards, weights,
+  post-hoc analysis, confidence intervals and small samples
+- [GORICA: any model, or only estimates](gorica.qmd): mixed models, SEM,
+  meta-analysis and published results
+- Tutorial: [effect sizes in hypotheses](../tutorial/example3.qmd),
+  [comparing competing hypotheses](../tutorial/example6.qmd),
+  [group means in a two-way design](../tutorial/example9.qmd) and
+  [missing data](../tutorial/example10.qmd)
+
+Articles by Rebecca Kuiper and colleagues:
+
 - [Guidelines for interpreting GORIC(A) output](../vignettes/Guidelines_GORIC_output.Rmd)
 - [Guidelines for interpreting GORIC(A) benchmark output](../vignettes/Guidelines_GORIC-benchmarks.Rmd)
 - [Evaluating hypotheses in a lavaan model with the GORICA](../vignettes/Tutorial_GORICA_restriktor_lavaan.Rmd)
 - [GORIC(A) evidence aggregation](../vignettes/Tutorial_GORIC_restriktor_evSyn.Rmd)
-- More tutorials and example scripts by Rebecca Kuiper:
+- More tutorials and example scripts:
   [github.com/rebeccakuiper/Tutorials](https://github.com/rebeccakuiper/Tutorials)
+
+Key publications are listed on the [references page](../references/index.qmd#goric-and-gorica).
