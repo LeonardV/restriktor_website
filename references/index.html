@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Literature on restriktor, the GORIC(A), constrained statistical inference and robust estimation.">
+
+<title>References – restriktor</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/favicon.ico" rel="icon">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-67e3c074dabec2404cbf547eaa6f4602.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/logo.png" alt="restriktor logo" class="navbar-logo light-content">
+    <img src="../assets/logo.png" alt="restriktor logo" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">restriktor</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../why/index.html"> 
+<span class="menu-text">Why restriktor?</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../gettingstarted.html"> 
+<span class="menu-text">Getting started</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tutorial" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Tutorial</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-tutorial">    
+        <li>
+    <a class="dropdown-item" href="../tutorial/index.html">
+ <span class="dropdown-text">Before you start</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../tutorial/contest.html">
+ <span class="dropdown-text">Hypothesis testing with iht()</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../tutorial/goric.html">
+ <span class="dropdown-text">Model selection with goric()</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../tutorial/example1.html">
+ <span class="dropdown-text">Examples</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../articles.html"> 
+<span class="menu-text">Articles</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../references/index.html" aria-current="page"> 
+<span class="menu-text">References</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../history/index.html"> 
+<span class="menu-text">Version history</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/LeonardV/restriktor"> <i class="bi bi-github" role="img" aria-label="restriktor on GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://cran.r-project.org/package=restriktor"> 
+<span class="menu-text">CRAN</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#how-to-cite-restriktor" id="toc-how-to-cite-restriktor" class="nav-link active" data-scroll-target="#how-to-cite-restriktor">How to cite restriktor</a></li>
+  <li><a href="#restriktor-and-informative-hypotheses" id="toc-restriktor-and-informative-hypotheses" class="nav-link" data-scroll-target="#restriktor-and-informative-hypotheses">restriktor and informative hypotheses</a></li>
+  <li><a href="#goric-and-gorica" id="toc-goric-and-gorica" class="nav-link" data-scroll-target="#goric-and-gorica">GORIC and GORICA</a></li>
+  <li><a href="#constrained-statistical-inference-and-robust-estimation-articles" id="toc-constrained-statistical-inference-and-robust-estimation-articles" class="nav-link" data-scroll-target="#constrained-statistical-inference-and-robust-estimation-articles">Constrained statistical inference and robust estimation: articles</a></li>
+  <li><a href="#constrained-statistical-inference-and-robust-estimation-books" id="toc-constrained-statistical-inference-and-robust-estimation-books" class="nav-link" data-scroll-target="#constrained-statistical-inference-and-robust-estimation-books">Constrained statistical inference and robust estimation: books</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">References</h1>
+</div>
+
+<div>
+  <div class="description">
+    Literature on restriktor, the GORIC(A), constrained statistical inference and robust estimation.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Here you find an overview of the literature on which restriktor is based: informative hypotheses, the GORIC and GORICA, constrained statistical inference, and robust estimation.</p>
+<section id="how-to-cite-restriktor" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-cite-restriktor">How to cite restriktor</h2>
+<p>To cite the package, use the citation that R gives you with <code>citation("restriktor")</code>. For an introduction to the package, you can cite Vanbrabant and Rosseel (2020); for the GORIC(A), cite the relevant publications below.</p>
+</section>
+<section id="restriktor-and-informative-hypotheses" class="level2">
+<h2 class="anchored" data-anchor-id="restriktor-and-informative-hypotheses">restriktor and informative hypotheses</h2>
+<p>Hoijtink, H. 2012. <em>Informative Hypotheses: Theory and Practice for Behavioral and Social Scientists</em>. Boca Raton, FL: Chapman &amp; Hall/CRC.</p>
+<p>Van de Schoot, R., H. Hoijtink, and M. Deković. 2010. “Testing Inequality Constrained Hypotheses in SEM Models.” <em>Structural Equation Modeling</em> 17: 443–63.</p>
+<p>Vanbrabant, L., and Y. Rosseel. 2020. “An Introduction to restriktor: Evaluating Informative Hypotheses for Linear Models.” In <em>Small Sample Size Solutions: A Guide for Applied Researchers and Practitioners</em>, edited by R. Van de Schoot and M. Miočević, 157–72. London: Routledge. Open access: doi:<a href="https://doi.org/10.4324/9780429273872">10.4324/9780429273872</a>.</p>
+<p>Vanbrabant, L., R. Van de Schoot, and Y. Rosseel. 2015. “Constrained Statistical Inference: Sample-Size Tables for ANOVA and Regression.” <em>Frontiers in Psychology</em> 5: 1565. doi:<a href="https://doi.org/10.3389/fpsyg.2014.01565">10.3389/fpsyg.2014.01565</a>.</p>
+<p>Vanbrabant, L., R. Van de Schoot, N. Van Loey, and Y. Rosseel. 2017. “A General Procedure for Testing Inequality Constrained Hypotheses in SEM.” <em>Methodology</em> 13: 61–70.</p>
+</section>
+<section id="goric-and-gorica" class="level2">
+<h2 class="anchored" data-anchor-id="goric-and-gorica">GORIC and GORICA</h2>
+<p>Altınışık, Y., C.J. Van Lissa, H. Hoijtink, A.J. Oldehinkel, and R.M. Kuiper. 2021. “Evaluation of Inequality Constrained Hypotheses Using a Generalization of the AIC.” <em>Psychological Methods</em> 26 (5): 599–621. doi:<a href="https://doi.org/10.1037/met0000406">10.1037/met0000406</a>.</p>
+<p>Kuiper, R.M. 2022. “How to Evaluate Theory-Based Hypotheses in Meta-Analysis Using an AIC-Type Criterion.” <em>Entropy</em> 24 (11): 1525. doi:<a href="https://doi.org/10.3390/e24111525">10.3390/e24111525</a>.</p>
+<p>Kuiper, R.M., and E.-B. Clapper. 2025. “Aggregating Evidence for a Central Theory from Diverse Studies Using the Generalized Order-Restricted Information Criterion.” <em>Psychological Methods</em>. Advance online publication. doi:<a href="https://doi.org/10.1037/met0000755">10.1037/met0000755</a>.</p>
+<p>Kuiper, R.M., and H. Hoijtink. 2013. “A Fortran 90 Program for the Generalized Order-Restricted Information Criterion.” <em>Journal of Statistical Software</em> 54 (8). doi:<a href="https://doi.org/10.18637/jss.v054.i08">10.18637/jss.v054.i08</a>.</p>
+<p>Kuiper, R.M., H. Hoijtink, and M.J. Silvapulle. 2011. “An Akaike-Type Information Criterion for Model Selection Under Inequality Constraints.” <em>Biometrika</em> 98 (2): 495–501. doi:<a href="https://doi.org/10.1093/biomet/asr002">10.1093/biomet/asr002</a>.</p>
+<p>Kuiper, R.M., H. Hoijtink, and M.J. Silvapulle. 2012. “Generalization of the Order-Restricted Information Criterion for Multivariate Normal Linear Models.” <em>Journal of Statistical Planning and Inference</em> 142: 2454–63. doi:<a href="https://doi.org/10.1016/j.jspi.2012.03.007">10.1016/j.jspi.2012.03.007</a>.</p>
+<p>Vanbrabant, L., N. Van Loey, and R.M. Kuiper. 2020. “Evaluating a Theory-Based Hypothesis Against Its Complement Using an AIC-Type Information Criterion with an Application to Facial Burn Injury.” <em>Psychological Methods</em> 25 (2): 129–42. doi:<a href="https://doi.org/10.1037/met0000238">10.1037/met0000238</a>.</p>
+<p>More tutorials on the GORIC(A) by Rebecca Kuiper: <a href="https://github.com/rebeccakuiper/Tutorials">github.com/rebeccakuiper/Tutorials</a>.</p>
+</section>
+<section id="constrained-statistical-inference-and-robust-estimation-articles" class="level2">
+<h2 class="anchored" data-anchor-id="constrained-statistical-inference-and-robust-estimation-articles">Constrained statistical inference and robust estimation: articles</h2>
+<p>Bartholomew, D.J. 1959a. “A Test of Homogeneity for Ordered Alternatives.” <em>Biometrika</em> 46: 36–48.</p>
+<p>———. 1959b. “A Test of Homogeneity for Ordered Alternatives. II.” <em>Biometrika</em> 46: 328–35.</p>
+<p>———. 1961a. “A Test of Homogeneity of Means Under Restricted Alternatives.” <em>Journal of the Royal Statistical Society. Series B (Methodological)</em> 23: 239–81.</p>
+<p>———. 1961b. “Ordered Tests in the Analysis of Variance.” <em>Biometrika</em> 48: 325–32.</p>
+<p>Dykstra, R. 1991. “Asymptotic Normality for Chi-Bar-Square Distributions.” <em>The Canadian Journal of Statistics</em> 19: 297–306.</p>
+<p>Gouriéroux, C., A. Holly, and A. Monfort. 1982. “Likelihood Ratio Test, Wald Test, and Kuhn-Tucker Test in Linear Models with Inequality Constraints on the Regression Parameters.” <em>Econometrica</em> 50: 63–80.</p>
+<p>Grömping, U. 2010. “Inference with Linear Equality and Inequality Constraints Using R: The Package Ic.infer.” <em>Journal of Statistical Software</em> 33: 1–31. doi:<a href="https://doi.org/10.18637/jss.v033.i10">10.18637/jss.v033.i10</a>.</p>
+<p>Huber, P.J. 1964. “Robust Estimation of a Location Parameter.” <em>The Annals of Mathematical Statistics</em> 35: 73–101.</p>
+<p>———. 1973. “Robust Regression: Asymptotics, Conjectures and Monte Carlo.” <em>The Annals of Statistics</em> 1: 799–821.</p>
+<p>Kudô, A. 1963. “A Multivariate Analogue of the One-Sided Test.” <em>Biometrika</em> 50: 403–18.</p>
+<p>Kudô, A., and J.R. Choi. 1975. “A Generalized Multivariate Analogue of the One Sided Test.” <em>Memoirs of the Faculty of Science</em> 29: 303–28.</p>
+<p>Kuiper, R.M., I.G. Klugkist, and H.J.A. Hoijtink. 2010. “A Fortran 90 Program for Confirmatory Analysis of Variance.” <em>Journal of Statistical Software</em> 34: 1–31.</p>
+<p>Nüesch, P.E. 1966. “On the Problem of Testing Location in Multivariate Populations for Restricted Alternatives.” <em>The Annals of Mathematical Statistics</em> 37: 113–9.</p>
+<p>Perlman, M.D.&nbsp;1969. “One-Sided Testing Problems in Multivariate Analysis.” <em>The Annals of Mathematical Statistics</em> 40: 549–67.</p>
+<p>Salibián-Barrera, M. 2005. “Estimating the <em>p</em>-Values of Robust Tests for the Linear Model.” <em>Journal of Statistical Planning and Inference</em> 128: 241–57. doi:<a href="https://doi.org/doi:10.1016/j.jspi.2003.09.033">doi:10.1016/j.jspi.2003.09.033</a>.</p>
+<p>Salibián-Barrera, M., S. Van Aelst, and V.J. Yohai. 2014. “Robust Tests for Linear Regression Models Based on <em>τ</em>-Estimates.” <em>Computational Statistics and Data Analysis</em>. doi:<a href="https://doi.org/10.1016/j.csda.2014.09.012v">10.1016/j.csda.2014.09.012v</a>.</p>
+<p>Schoenberg, R. 1997. “Constrained Maximum Likelihood.” <em>Computational Economics</em> 10: 251–66.</p>
+<p>Schrader, R.M., and T.P. Hettmansperger. 1980. “Robust Analysis of Variance Based Upon a Likelihood Ratio Criterion.” <em>Biometrika</em> 67: 93–101.</p>
+<p>Self, S.G., and K.Y. Liang. 1987. “Asymptotic Properties of Maximum Likelihood Estimators and the Likelihood Ratio Tests Under Nonstandard Conditions.” <em>Journal of the American Statistical Association</em>, no. 82: 605–10.</p>
+<p>Shapiro, A. 1988. “Towards a Unified Theory of Inequality Constrained Testing in Multivariate Analysis.” <em>International Statistical Review</em>, 49–62. doi:<a href="https://doi.org/10.2307/1403361">10.2307/1403361</a>.</p>
+<p>Shi, N.Z., S.R. Zheng, and J. Guo. 2005. “The Restricted EM Algorithm Under Inequality Restrictions on the Parameters.” <em>Journal of Multivariate Analysis</em>, no. 92: 53–76.</p>
+<p>Silvapulle, M. 1992a. “Robust Tests of Inequality Constraints and One-Sided Hypotheses in the Linear Model.” <em>Biometrika</em> 79: 621–30.</p>
+<p>———. 1992b. “Robust Wald-Type Tests of One-Sided Hypotheses in the Linear Model.” <em>Journal of the American Statistical Association</em> 87 (417): 156–61.</p>
+<p>———. 1996a. “On an F-type Statistic for Testing One-Sided Hypotheses and Computation of Chi-Bar-Squared Weights.” <em>Statistics &amp; Probability Letters</em> 28: 137–41.</p>
+<p>———. 1996b. “Robust Bounded Influence Tests Against One-Sided Hypotheses in General Parametric Models.” <em>Statistics &amp; Probability Letters</em>, no. 31: 45–50.</p>
+<p>———. 1997. “On Order Restricted Inference in Some Mixed Linear Models.” <em>Statistics &amp; Probability Letters</em> 36: 23–27.</p>
+<p>Silvapulle, M., and P. Silvapulle. 1995. “A Score Test Against One-Sided Alternatives.” <em>American Statistical Association</em> 90 (429): 342–49.</p>
+<p>Silvapulle, M.J. 1994. “On Tests Against One-Sided Hypotheses in Some Generalized Linear Models.” <em>Biometrics</em>, no. 50: 853–58.</p>
+<p>Wolak, F. 1987. “An Exact Test for Multiple Inequality and Equality Constraints in the Linear Regression Model.” <em>Journal of the American Statistical Association</em> 82 (399): 782–93.</p>
+<p>Wolak, F.A. 1989. “Testing Inequality Constraints in Linear Econometric Models.” <em>Journal of Econometrics</em> 41: 205–35.</p>
+<p>Wright, F.T. 1988. “The One-Way Analysis of Variance with Ordered Alternatives: A Modification of Bartholomew’s ${E}^2$ Test.” <em>The Canadian Journal of Statistics</em>.</p>
+<p>Yancey, T.A., G.G. Judge, and M.E. Bock. 1981. “Testing Multiple Equality and Inequality Hypothesis Is Economics.” <em>Economics Letters</em> 7: 249–55.</p>
+<p>Yohai, V.J. 1987. “High Breakdown-Point and High Efficiency Robust Estimates for Regression.” <em>The Annals of Statistics</em> 15: 642–56.</p>
+<p>Zelazo, P.R., N.A. Zelazo, and S. Kolb. 1972. “‘Walking’ in the Newborn.” <em>Science</em>.</p>
+</section>
+<section id="constrained-statistical-inference-and-robust-estimation-books" class="level2">
+<h2 class="anchored" data-anchor-id="constrained-statistical-inference-and-robust-estimation-books">Constrained statistical inference and robust estimation: books</h2>
+<p>Barlow, R. E., D. J. Bartholomew, H. M. Bremner, and H. D. Brunk. 1972. <em>Statistical Inference Under Order Restrictions</em>. New York: Wiley.</p>
+<p>Efron, E., and R.J. Tibshirani. 1993. <em>An Introduction to the Bootstrap</em>. Chapman &amp; Hall.</p>
+<p>Hampel, F., Ronchetti E., Rousseeuw P., and W. Stahel. 1986. <em>Robust Statistics</em>. John Willey; Sons, New York.</p>
+<p>Huber, P.J. 1981. <em>Robust Statistics</em>. New York: Wiley.</p>
+<p>Huber, P.J., and E.M. Ronchetti. 2009. <em>Robust Statistics</em>. New York: Wiley.</p>
+<p>Robertson, T., F. T. Wright, and R. L. Dykstra. 1988. <em>Order Restricted Statistical Inference</em>. New York: Wiley.</p>
+<p>Rousseeuw, P., and V. Yohai. 1984. “Robust Regression by Means of S-Estimators.” In <em>Robust and Nonlinear Time Series Analysis</em>, edited by J. Franke, W. Härdle, and D. Martin, 256–72. Spring-Verlag: New York.</p>
+<p>Silvapulle, M.J., and P.K. Sen.&nbsp;2005. <em>Constrained Statistical Inference: Order, Inequality, and Shape Constraints</em>. Hoboken, NJ: Wiley.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/restriktor\.org");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© Leonard Vanbrabant &amp; Rebecca M. Kuiper · <a href="https://www.gnu.org/licenses/">GPL (≥ 2)</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="mailto:info@restriktor.org">info@restriktor.org</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

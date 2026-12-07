@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="All restriktor releases on CRAN, with new features, changes and bug fixes.">
+
+<title>Version history – restriktor</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/favicon.ico" rel="icon">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-67e3c074dabec2404cbf547eaa6f4602.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/logo.png" alt="restriktor logo" class="navbar-logo light-content">
+    <img src="../assets/logo.png" alt="restriktor logo" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">restriktor</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../why/index.html"> 
+<span class="menu-text">Why restriktor?</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../gettingstarted.html"> 
+<span class="menu-text">Getting started</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tutorial" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Tutorial</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-tutorial">    
+        <li>
+    <a class="dropdown-item" href="../tutorial/index.html">
+ <span class="dropdown-text">Before you start</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../tutorial/contest.html">
+ <span class="dropdown-text">Hypothesis testing with iht()</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../tutorial/goric.html">
+ <span class="dropdown-text">Model selection with goric()</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../tutorial/example1.html">
+ <span class="dropdown-text">Examples</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../articles.html"> 
+<span class="menu-text">Articles</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../references/index.html"> 
+<span class="menu-text">References</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../history/index.html" aria-current="page"> 
+<span class="menu-text">Version history</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/LeonardV/restriktor"> <i class="bi bi-github" role="img" aria-label="restriktor on GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://cran.r-project.org/package=restriktor"> 
+<span class="menu-text">CRAN</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#series-07" id="toc-series-07" class="nav-link active" data-scroll-target="#series-07">0.7 series</a></li>
+  <li><a href="#series-06" id="toc-series-06" class="nav-link" data-scroll-target="#series-06">0.6 series</a></li>
+  <li><a href="#series-05" id="toc-series-05" class="nav-link" data-scroll-target="#series-05">0.5 series</a></li>
+  <li><a href="#series-04" id="toc-series-04" class="nav-link" data-scroll-target="#series-04">0.4 series</a></li>
+  <li><a href="#series-03" id="toc-series-03" class="nav-link" data-scroll-target="#series-03">0.3 series</a></li>
+  <li><a href="#series-02" id="toc-series-02" class="nav-link" data-scroll-target="#series-02">0.2 series</a></li>
+  <li><a href="#series-01" id="toc-series-01" class="nav-link" data-scroll-target="#series-01">0.1 series</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Version history</h1>
+</div>
+
+<div>
+  <div class="description">
+    All restriktor releases on CRAN, with new features, changes and bug fixes.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page keeps a record of all versions of restriktor that have been released on <a href="https://cran.r-project.org/package=restriktor">CRAN</a>, plus the current development version on <a href="https://github.com/LeonardV/restriktor">GitHub</a>. For each version, we briefly list the new features, changes and the bugs that were fixed.</p>
+<section id="series-07" class="level2">
+<h2 class="anchored" data-anchor-id="series-07">0.7 series</h2>
+<section id="version-0.7-development-version" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.7-development-version">Version 0.7 (development version)</h3>
+<ul>
+<li>Not yet on CRAN. Install it from GitHub with <code>remotes::install_github("LeonardV/restriktor")</code>.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This list is a draft and may change before the release on CRAN.</p>
+</div>
+</div>
+<p><strong>Hypothesis testing</strong></p>
+<ul>
+<li><p>Added <code>iht_joint()</code>: a joint test of Type A and Type B, based on Wolak (1989, Theorem 1). The joint tail probability is also reported by <code>iht(..., type = "summary")</code>. The functions <code>pfbar_joint()</code> and <code>pchibar_joint()</code> give the underlying distributions.</p></li>
+<li><p>Added full information maximum likelihood for linear models: <code>restriktor()</code> and <code>goric()</code> accept <code>missing = "fiml"</code>. This replaces the earlier two-stage EM approach and no longer depends on the <strong>norm</strong> package. See <a href="../tutorial/example10.html">example 10</a>.</p></li>
+<li><p>New vignette on the joint tests (<code>vignette("joint-tests", package = "restriktor")</code>).</p></li>
+<li><p>Fixed several bugs in the heteroskedasticity-robust standard errors; the code is now aligned with <strong>sandwich</strong> 3.1-0.</p></li>
+<li><p>Fixed correctness issues in <code>conTestD()</code> and the bootstrap for SEM models.</p></li>
+</ul>
+<p><strong>Model selection (GORIC(A))</strong></p>
+<ul>
+<li><p>Added <code>group_means()</code>: refit a model as a means model, so that hypotheses can be written in terms of group means (<code>mu_</code> notation), also for factorial designs. See <a href="../tutorial/example9.html">example 9</a>.</p></li>
+<li><p>Added <code>goric_posthoc()</code> (and a corresponding argument in <code>goric()</code>) for a post-hoc comparison of the hypotheses in the set.</p></li>
+<li><p>Added <code>goric_CI()</code>: confidence intervals for the GORIC(A) weights and ratios, with several methods.</p></li>
+<li><p>Added the argument <code>add_Hc</code>, to include the complement of one of the hypotheses in the set.</p></li>
+<li><p>Added the argument <code>priorICweights</code> in <code>goric()</code> and <code>evSyn()</code>: prior weights for the hypotheses.</p></li>
+<li><p>Extended the benchmark functions (<code>benchmark()</code>, <code>benchmark_means()</code>, <code>benchmark_asymp()</code>): faster computation on multiple cores, overlap of distributions, the percentile of the sample value, a choice of reference hypothesis and clearer output. Added <code>benchmark_tsme()</code> for time-series models with possible measurement error (<code>arima</code>/<code>arme</code> objects).</p></li>
+<li><p>Extended <code>evSyn()</code> with the complement when one hypothesis is specified, log-likelihood weights in the printed output, study weights, prior weights, input as IC ratios or IC weights, variability and heterogeneity measures (<code>evSyn_variability()</code>), confidence and prediction intervals (<code>evSyn_CI()</code>, <code>evSyn_PI()</code>) and forest plots (<code>evSyn_forest()</code>).</p></li>
+<li><p>Clearer printed output, messages and guidance for the interpretation of the results; updated vignettes on reading the GORIC output and on benchmarks.</p></li>
+</ul>
+<p><strong>Computation and other changes</strong></p>
+<ul>
+<li><p>Faster and more stable computation of the chi-bar-square weights: a dual non-negative least squares projection is now the default engine for <code>mix_weights = "boot"</code>, with a standard-error-based stopping rule. The computation of the weights can be run in parallel via the <strong>future</strong> package.</p></li>
+<li><p>Fixed a bug in the penalty: when the <code>"pmvnorm"</code> weights could not be computed and restriktor fell back to the bootstrap, the weights were still labelled as <code>"pmvnorm"</code>.</p></li>
+<li><p>Fixed a bug in the removal of redundant constraints for linear models, a bug with standardized <code>lavaan</code> objects, an error when constraints are inconsistent, and a bug where a user-specified <code>comparison</code> was overwritten by <code>"complement"</code>.</p></li>
+<li><p>Rewritten README and completed documentation of <code>goric()</code>.</p></li>
+</ul>
+</section>
+</section>
+<section id="series-06" class="level2">
+<h2 class="anchored" data-anchor-id="series-06">0.6 series</h2>
+<section id="version-0.6-50" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.6-50">Version 0.6-50</h3>
+<ul>
+<li><p>Released on CRAN: June 11, 2026</p></li>
+<li><p>Added <code>leave1studyout()</code>, a new S3 method for <code>evSyn</code> objects that performs a leave-one-study-out sensitivity analysis: the evidence synthesis is recomputed each time with one study omitted. Supports all IC types (GORIC, GORICC, GORICA, GORICAC) and all <code>type_ev</code> options (<code>"added"</code>, <code>"equal"</code>, <code>"average"</code>).</p></li>
+<li><p>Added support for <code>goric()</code> for objects of class <code>effectlite</code>.</p></li>
+<li><p>Extended <code>evSyn()</code> to accept a plain <code>data.frame</code> as input in addition to <code>escalc</code> objects from the <strong>metafor</strong> package.</p></li>
+<li><p>Extended the <code>order_studies</code> argument in <code>evSyn()</code> and all <code>evSyn_*</code> subfunctions to accept a numeric permutation vector, allowing a fully custom study ordering in addition to the existing <code>"input_order"</code>, <code>"ascending"</code>, and <code>"descending"</code> options.</p></li>
+<li><p>Fixed a bug in <code>evSyn_est()</code> where <code>study_sample_nobs</code> passed via an <code>escalc</code> object was a list rather than a vector, causing GORICAC computations to fail; resolved by adding an <code>unlist()</code> call.</p></li>
+<li><p>Improved and expanded error and warning messages throughout to enhance clarity and diagnostics.</p></li>
+<li><p>Improved the <code>plot()</code> method for <code>evSyn</code> objects with better handling of axis labels and study ordering.</p></li>
+<li><p>Internal refactoring of chi-square-bar weight computation and IC weight functions for improved numerical robustness.</p></li>
+</ul>
+</section>
+<section id="version-0.6-30" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.6-30">Version 0.6-30</h3>
+<ul>
+<li><p>Released on CRAN: February 5, 2026</p></li>
+<li><p>Added support for gorica() for lm objects using the unbiased covariance matrix of parameter estimates.</p></li>
+<li><p>Extended gorica() for lavaan objects to allow the use of the joint covariance matrix of parameter estimates, enabling simultaneous evaluation of both defined and labeled parameters.</p></li>
+<li><p>Improved and expanded error and warning messages to enhance clarity and diagnostics.</p></li>
+</ul>
+</section>
+<section id="version-0.6-10" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.6-10">Version 0.6-10</h3>
+<ul>
+<li><p>Released on CRAN: December 20, 2024</p></li>
+<li><p>This is mainly a maintenance release.</p></li>
+<li><p>New argument Heq for the goric function: If Heq = TRUE and comparison is the complement, the null-hypothesis is added to the set of hypotheses.</p></li>
+<li><p>Added support for the evSyn() function for objects of class escalc from the metafor package.</p></li>
+<li><p>The output of the goric() function now shows clear conclusions and more informative messages.</p></li>
+</ul>
+</section>
+</section>
+<section id="series-05" class="level2">
+<h2 class="anchored" data-anchor-id="series-05">0.5 series</h2>
+<section id="version-0.5-90" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.5-90">Version 0.5-90</h3>
+<ul>
+<li><p>Released on CRAN: September 12, 2024</p></li>
+<li><p>This is mainly a maintenance release.</p></li>
+<li><p>Added support: goric now accepts objects of class lm, glm, aov, numeric, lavaan, CTmeta, rma, nlmerMod, glmerMod, and lmerMod</p></li>
+<li><p>A vignette is added for the benchmark function.</p></li>
+<li><p>Added support: the benchmark function can be parallelized using the future package.</p></li>
+<li><p>Added plot() function for benchmark.</p></li>
+</ul>
+</section>
+<section id="version-0.5-80" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.5-80">Version 0.5-80</h3>
+<ul>
+<li><p>Released on CRAN: July 6, 2024</p></li>
+<li><p>A new function benchmark(): The ‘benchmark’ function performs benchmarking for models using the Generalized Order-Restricted Information Criterion (Approximation) (GORIC(A)). It can benchmark ratio-of-GORIC(A)-weights, ratio-of-likelihood-weights, GORIC(A) weights, and likihood differences.</p></li>
+</ul>
+</section>
+<section id="version-0.5-60" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.5-60">Version 0.5-60</h3>
+<ul>
+<li><p>Released on CRAN: May 25, 2024</p></li>
+<li><p>Added support for truncated normal sampling for calculating mixing weights (a.k.a., chi-bar-square weights) to ensure for example that correlation values stay within the allowable range of -1 to 1.</p></li>
+<li><p>Implemented iterative mixing-weight updating with convergence checking. If mix_weights = “boot”, convergence is checked by adding chunks of say 5000 samples per iteration, comparing absolute weight differences to the convergence criterion, and continuing until convergence or the maximum number of iterations is reached.</p></li>
+<li><p>Fix bug if contraint syntax contained abs(), for example ‘x1 &lt; 0 &amp; abs(x2) &lt; 1’. This resulted in a wrong constraint matrix.</p></li>
+<li><p>Goric() now treats range restrictions as equalities, and Amat is checked for linear dependence, reducing it to row echelon form for penalty calculation. This reduces switching to the bootstrap method for calculating the mixing weights.</p></li>
+</ul>
+</section>
+<section id="version-0.5-30" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.5-30">Version 0.5-30</h3>
+<ul>
+<li><p>Released on CRAN: October 4, 2023</p></li>
+<li><p>Mainly a maintenance release.</p></li>
+<li><p>The norm2 package has been replaced by the norm package.</p></li>
+<li><p>Improved error messages for the goric function.</p></li>
+</ul>
+</section>
+<section id="version-0.5-20" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.5-20">Version 0.5-20</h3>
+<ul>
+<li><p>Released on CRAN: July 7, 2023</p></li>
+<li><p>A new function evSyn(): GORIC(A) evidence synthesis aggregates the evidence for theory-based hypotheses from multiple studies that may use diverse designs to investigate the same central theory.</p></li>
+</ul>
+</section>
+</section>
+<section id="series-04" class="level2">
+<h2 class="anchored" data-anchor-id="series-04">0.4 series</h2>
+<section id="version-0.4-50" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.4-50">Version 0.4-50</h3>
+<ul>
+<li><p>Released on CRAN: March 23, 2023</p></li>
+<li><p>The goric function has a new argument missing = and can be set to ‘two-stage’ (Savalei and Bentler, 2009). In this approach, missing data are imputed using an EM algorithm for continuous outcome variable. In addition, using the new argument auxiliary =, variables can be included to improve the imputation model.</p></li>
+<li><p>The goric function can now handle objects of class restriktor, lm, numeric (vector with the parameter estimates of any model), lavaan, CTmeta, and rma.</p></li>
+<li><p>The goric summary now shows the ratio of penalty weights and the ratio of likelihood weights.</p></li>
+<li><p>The constraint syntax now knows how to handle constraints of format “(x1,x2,x3) &gt; 0”.</p></li>
+</ul>
+</section>
+</section>
+<section id="series-03" class="level2">
+<h2 class="anchored" data-anchor-id="series-03">0.3 series</h2>
+<section id="version-0.3-400" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.3-400">Version 0.3-400</h3>
+<ul>
+<li><p>Released on CRAN: February 18, 2022</p></li>
+<li><p>D-statistic: bootstrap a lavaan model with (in)equality constraints. This is used to evualate a constrained hypothesis in SEM.</p></li>
+<li><p>The constraint syntax now knows how to handle constraints of format x1 &lt; x2 &lt; x3.</p></li>
+<li><p>Equailty constraints can now also be specified using ‘=’ (or ‘==’).</p></li>
+</ul>
+</section>
+<section id="version-0.3-100" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.3-100">Version 0.3-100</h3>
+<ul>
+<li><p>Released on CRAN: July 19, 2021</p></li>
+<li><p>Added support; the goric() function now supports objects of class CTmeta.</p></li>
+<li><p>Added support; the constraint syntax now knows how to handle abs().</p></li>
+</ul>
+</section>
+</section>
+<section id="series-02" class="level2">
+<h2 class="anchored" data-anchor-id="series-02">0.2 series</h2>
+<section id="version-0.2-800" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.2-800">Version 0.2-800</h3>
+<ul>
+<li><p>Released on CRAN: February 25, 2020</p></li>
+<li><p>Added support; the goric() function now supports objects of class lavaan.</p></li>
+<li><p>More informative error, warning messages.</p></li>
+<li><p>Performance boost for computing the level probablities using the bootstrap method.</p></li>
+<li><p>The name(s) of the constraint object(s) are now properly inherited in the goric.print().</p></li>
+</ul>
+</section>
+<section id="version-0.2-600" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.2-600">Version 0.2-600</h3>
+<ul>
+<li><p>Released on CRAN: January 27, 2020</p></li>
+<li><p>Added support; small sample correction for the goric (i.e., type = goricc) and the gorica (i.e., type goricac).</p></li>
+</ul>
+</section>
+<section id="version-0.2-15" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.2-15">Version 0.2-15</h3>
+<ul>
+<li><p>Released on CRAN: May 24, 2019</p></li>
+<li><p>Added support; Generalized Order-Restrikted Information Criterion Approximation (GORICA). This method can be applied to a wide variaty of statistical models.</p></li>
+</ul>
+</section>
+</section>
+<section id="series-01" class="level2">
+<h2 class="anchored" data-anchor-id="series-01">0.1 series</h2>
+<section id="version-0.1-80.711" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.1-80.711">Version 0.1-80.711</h3>
+<ul>
+<li><p>Released on CRAN: December 5, 2017</p></li>
+<li><p>Fixed bug; the print.goric() function gave the wrong relative evidence in case of the complement.</p></li>
+<li><p>Changed; the first robust Wald test has been removed. In linear models the first and second Wald tests are equivalent.</p></li>
+<li><p>Changed; the test-statistics for robust M- and MM-estimators have been updated. The robust Wald test now uses the full parameter vector. Only the robust score test uses the block that corresponds to the inequality-constrained parameters in the covariance matrix of the M- and MM-estimator.</p></li>
+<li><p>Changed; the standard deviation from the summary.rlm() function is not correct. It uses a robust version of the sum of squares. Therefore, it has been changed to the method given in Yohai (1987, p.&nbsp;648, Eq. 4.2, 4.3 and 4.4).</p></li>
+<li><p>Added support (not fully tested yet); These new argument <code>bound</code> for the goric() function allows for testing ‘about equality’ constraints.</p></li>
+<li><p>Added support; information about the weights is printed in the restriktor() output and the summary() output for objects of class rlm.</p></li>
+<li><p>Known issues:</p>
+<ul>
+<li>same as 0.1-70.</li>
+</ul></li>
+<li><p>Bugs/glitches discovered after the release:</p>
+<ul>
+<li>just released.</li>
+</ul></li>
+</ul>
+</section>
+<section id="version-0.1-70" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.1-70">Version 0.1-70</h3>
+<ul>
+<li><p>Released on CRAN: August 24, 2017</p></li>
+<li><p>Fixed bug; the parametric and model-based bootstrap resulted in an error for the Wald and score test-statistic (class rlm only).</p></li>
+<li><p>Fixed bug; an error was given if mix.weights = “none” and no constraints were specified.</p></li>
+<li><p>Changed; the test-statistics for robust M- and MM-estimators have been updated. For most bounded-influence estimators the error distribution should be symmetric, otherwise the intercept and center of the error distribution are confounded. Therefore, to compute the test-statistics we now use the block that corresponds to the inequality-constrained slope parameters in the covariance matrix of the M- and MM-estimator.</p></li>
+<li><p>Added support; the parametric bootstrap for shifted/relocated cones is now supported for the gaussian family.</p></li>
+<li><p>Added support; the goric() function can now compute the complement of one order-constrained hypothesis.</p></li>
+<li><p>Added support; order-constrained estimates for the multivariate normal linear model. No standard errors are available (yet).</p></li>
+<li><p>Added support; likelihood ratio test-statistic for the multivariate normal linear model. No Wald- or score-test statistic is available (yet).</p></li>
+<li><p>Known issues:</p>
+<ul>
+<li>the parametric bootstrap for shifted/relocated closed convex cones is incorrect if the family object is not gaussian.</li>
+</ul></li>
+<li><p>Bugs/glitches discovered after the release:</p>
+<ul>
+<li>The print.goric() function gives the wrong relative evidence in case of the complement. The goric weights are correct, so the values can easily be calculated by hand.</li>
+</ul></li>
+</ul>
+</section>
+<section id="version-0.1-55" class="level3">
+<h3 class="anchored" data-anchor-id="version-0.1-55">Version 0.1-55</h3>
+<ul>
+<li><p>Released on CRAN: February 22, 2017</p></li>
+<li><p>Known issues:</p>
+<ul>
+<li>the parametric bootstrap for shifted/relocated closed convex cones is incorrect if the parametric bootstrap is used. For now, an error is given. This will be fixed in the next release.</li>
+</ul></li>
+<li><p>Bugs/glitches discovered after the release:</p></li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/restriktor\.org");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© Leonard Vanbrabant &amp; Rebecca M. Kuiper · <a href="https://www.gnu.org/licenses/">GPL (≥ 2)</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="mailto:info@restriktor.org">info@restriktor.org</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
