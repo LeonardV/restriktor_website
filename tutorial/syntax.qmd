@@ -91,6 +91,37 @@ myConstraints <- ' x1 > 0.5
                    x3 - x4 > 1 '
 ```
 
+## Range restrictions
+
+A range restriction bounds a parameter, or a difference between parameters,
+from both sides. It is useful to express that two parameters are *about*
+equal, which is often more realistic than exact equality:
+
+```r
+myConstraints <- ' -0.2 < GroupActive - GroupPassive < 0.2 '
+```
+
+The same can be written with `abs()`:
+
+```r
+myConstraints <- ' abs(GroupActive - GroupPassive) < 0.2 '
+```
+
+restriktor evaluates this as the two inequalities above, and says so in a
+message. Other uses of `abs()`, such as `abs(x1) > abs(x2)`, compare absolute
+sizes and are not range restrictions.
+
+Points to keep in mind:
+
+- With `iht()`, the Type A and the global test are not available for range
+  restrictions: their null hypothesis turns all restrictions into equalities,
+  and a parameter cannot equal both bounds at once. Use Type B (or C).
+- With `goric()`, a range restriction does not count as an equality, so a
+  hypothesis with only inequality and range restrictions can still be
+  evaluated against its complement.
+- The bounds should come from theory (for example, what you consider a
+  negligible difference), and the results depend on them, so report them.
+
 ## Effect sizes: `sd`
 
 Often you do not only expect an *ordering*, but also that differences are at

@@ -128,5 +128,7 @@ out.boot
 ```
 
 With `R = 2000` draws, the *p*-value is accurate enough for this
-illustration. For a publication, use more draws (the default is 9999). With
-`parallel = "multicore"` and `ncpus`, the bootstrap runs on several cores.
+illustration. For a publication, use more draws (the default is 9999). To run
+the bootstrap on several cores, set a **future** plan before the call, for
+example `future::plan(future::multisession, workers = 4)`; see
+[installation](install.qmd#parallel-computing).

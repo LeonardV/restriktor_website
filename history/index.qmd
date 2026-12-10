@@ -56,6 +56,40 @@ This list is a draft and may change before the release on CRAN.
 
 - Rewritten README and completed documentation of `goric()`.
 
+**Changes after the package audit (December 2026)**
+
+A full audit of the package led to the following corrections. The complete list is in the [NEWS file](https://github.com/LeonardV/restriktor/blob/master/NEWS.md).
+
+*Changed results (bug fixes)*
+
+- `goric()` with estimates and their covariance matrix no longer depends on the scale of the parameters: very small estimates are no longer set to zero, and covariance matrices with very small or very different variances are no longer rejected as singular. `restriktor()`, `goric()` and `iht()` for `lm` and `mlm` objects no longer fail with "constraints are conflicting" for variables on a very large or very small scale.
+
+- Range restrictions written with `abs()`, such as `abs(g2 - g3) < 0.2`, are now evaluated as two inequalities (`-0.2 < g2 - g3 < 0.2`). Before, only one of the two bounds was used, which gave wrong penalties.
+
+- `iht()`/`conTest()`: bootstrap *p*-values are computed as (1 + *s*) / (1 + *R*), as in `conTestD()`, so they are never exactly zero. Parametric bootstrap *p*-values of Type B were far too small for range restrictions; the bootstrap data are now generated under the restricted estimates.
+
+- `conTestD()`/`bootstrapD()`: Type B now takes equality constraints into account.
+
+- Score tests for weighted linear models and generalized linear models, robust tests (`rlm`) with prior weights, and the residual degrees of freedom of `rlm` with case weights are corrected.
+
+- A specified `sample_nobs` is used in the penalties for all fitted objects (lavaan, lme4, rma, CTmeta, effectlite) and in `benchmark()`.
+
+- `goric()` works for lavaan models without fixed parameters and keeps all parameters of two-level lavaan models; corrections for arima/arme objects.
+
+- `evSyn()`: log-likelihood and penalty values of a study are kept together when they are re-ordered; corrections in `evSyn_PI()` and `benchmark()`.
+
+*Behaviour*
+
+- The complement of a hypothesis with an equality restriction is the unconstrained hypothesis; `goric()` then uses `comparison = "unconstrained"`, with a message.
+
+- `goric()` and the other functions no longer change the random number stream of your R session.
+
+- Parallel computing now uses the **future** framework: set a plan before the call, e.g. `future::plan(future::multisession, workers = 4)`. The arguments `parallel`, `ncpus` and `cl` were removed from `restriktor()`, `iht()` and `conTestD()` (`benchmark()` keeps `ncpus`).
+
+- **ggplot2**, **future**, **future.apply**, **progressr** and **tmvtnorm** are no longer installed automatically; restriktor asks for them when a feature needs them. See [installation](../tutorial/install.qmd#optional-packages).
+
+- Clearer errors and messages throughout, text constraints are parsed about three times as fast, and all help pages were brought in line with the code.
+
 ## 0.6 series {#series-06}
 
 ### Version 0.6-50

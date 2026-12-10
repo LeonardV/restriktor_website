@@ -55,6 +55,15 @@ not overlap, so the evidence for $H_1$ can become very large. The
 hypothesis, but it is penalized for its complexity. A theory-based hypothesis
 that is not even better than "no theory at all" is a **weak** hypothesis.
 
+::: {.callout-note}
+The complement of a hypothesis with an equality restriction (such as $H_1$
+below) is the unconstrained hypothesis, because an equality is never exactly
+true. With such a hypothesis, `goric()` therefore uses
+`comparison = "unconstrained"`, with a message. Range restrictions do not
+count as equalities here. With one hypothesis and `comparison = "none"`, its
+weight is 1 by definition: add another hypothesis or a safeguard.
+:::
+
 ## Step 3 – run goric()
 
 ```{r}
