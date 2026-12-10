@@ -39,17 +39,45 @@ If you see this message, you are ready to start.
 
 ## Optional packages
 
-Some features use other packages, which are not installed automatically:
+Some features use other packages, which are not installed automatically.
+restriktor tells you which package to install when a feature needs one.
 
 | Package | Needed for |
 |---|---|
 | **sandwich** | heteroskedasticity-robust standard errors (`se = "HC3"` etc.) |
-| **MASS** | robust MM-estimation with `rlm()` (installed with R) |
-| **metafor** | evidence synthesis with meta-analysis objects |
+| **ggplot2** | plots of benchmark and evidence-synthesis results (`plot()`, `evSyn_forest()`) |
+| **future**, **future.apply** | parallel computing (bootstrap, chi-bar-square weights, benchmarks) |
+| **progressr** | progress bars in `benchmark()` |
+| **tmvtnorm** | truncated sampling for the chi-bar-square weights (arguments `lower` and `upper`) |
+| **metafor** | evidence synthesis with meta-analysis (`escalc`) objects |
+
+: {.striped}
 
 ```r
-install.packages(c("sandwich", "metafor"))
+install.packages(c("sandwich", "ggplot2", "future", "future.apply",
+                   "progressr", "metafor"))
 ```
+
+Robust MM-estimation with `rlm()` uses the **MASS** package, which is
+installed together with restriktor.
+
+## Parallel computing
+
+restriktor computes in parallel with the **future** framework (this needs the
+packages **future** and **future.apply**). Choose a plan once, before the
+call; the bootstrap in `restriktor()`, `iht()` and `conTestD()` then runs on
+several cores:
+
+```r
+future::plan(future::multisession, workers = 4)
+# ... restriktor(), iht(), conTestD() ...
+future::plan(future::sequential)   # back to one core
+```
+
+The results for a given `seed` do not depend on the number of cores. The
+former arguments `parallel`, `ncpus` and `cl` of these functions no longer
+exist; they are ignored with a warning. `benchmark()` keeps its argument
+`ncpus`: it sets up a plan itself when none is active.
 
 ## Help in R
 

@@ -109,6 +109,7 @@ The argument `test` chooses the test statistic:
 | `lm` | F-bar statistic | `"LRT"`, `"score"` |
 | `glm` | F-bar statistic | `"LRT"`, `"score"` |
 | `rlm` | robust likelihood-ratio type statistic | `"Wald"`, `"score"` |
+| `mlm` | – | only `"LRT"` (the default for `mlm`) |
 
 The *p*-values of Type A, B and the global test are based on a mixture of
 F-distributions (F-bar). For equality restrictions only, the usual *F*-,
@@ -125,6 +126,13 @@ samples with non-normal residuals:
 iht(fit.ANOVA, constraints = myConstraints, type = "A",
     boot = "model.based", R = 9999, seed = 123)
 ```
+
+The bootstrap *p*-value is $(1 + s) / (1 + R)$, with $s$ the number of
+bootstrap statistics that are at least as large as the observed one and $R$
+the number of successful draws. It is therefore never exactly zero: its
+minimum is $1 / (1 + R)$. With `seed`, the result is reproducible, and the
+random number stream of your R session is left unchanged. For multivariate
+linear models (`mlm`), bootstrap *p*-values are not available (yet).
 
 ## Structural equation models
 

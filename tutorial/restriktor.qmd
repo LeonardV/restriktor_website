@@ -88,10 +88,11 @@ The argument `se` determines how standard errors are computed:
 | `"HC0"` to `"HC5"` | heteroskedasticity-robust (Huber-White); requires the **sandwich** package. `"HC3"` is a good default for small samples |
 | `"HAC"`, `"kernHAC"`, `"NeweyWest"` | heteroskedasticity- and autocorrelation-consistent (e.g. time series) |
 | `"boot.standard"` | standard (nonparametric) bootstrap |
-| `"boot.model.based"` | model-based (residual) bootstrap |
+| `"boot.model.based"` | model-based (residual) bootstrap; for `glm` only with the gaussian family and identity link |
 | `"none"` | no standard errors |
 
-The number of bootstrap draws is set with `B` (default 999). For example:
+For `mlm` objects, only `"standard"` and `"none"` are available (yet). The
+number of bootstrap draws is set with `B` (default 999). For example:
 
 ```{r}
 #| eval: false
