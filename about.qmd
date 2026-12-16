@@ -16,8 +16,9 @@ feedback, comments and suggestions:
 - **Yves Rosseel**, for feedback on the R code. restriktor uses the
   `lavParseModelString()` and `lav_constraints_parse()` functions, which are
   native [lavaan](https://lavaan.ugent.be) functions.
-- **Aleksandra Dacko**, for R code dealing with constraints of the form
-  `x1 < x2 < x3` and equality constraints of the form `=`.
+- **Aleksandra Dacko**, for an early version of the R code dealing with
+  constraints of the form `x1 < x2 < x3` and equality constraints of the
+  form `=`.
 - **Herbert Hoijtink**, for debugging the initial versions.
 - **Rens van de Schoot**, for providing feedback.
 - **Jeroen de Laat**, for the CSS of the original website ([Swif](http://swif.nl)).

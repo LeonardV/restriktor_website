@@ -108,8 +108,10 @@ myConstraints <- ' abs(GroupActive - GroupPassive) < 0.2 '
 ```
 
 restriktor evaluates this as the two inequalities above, and says so in a
-message. Other uses of `abs()`, such as `abs(x1) > abs(x2)`, compare absolute
-sizes and are not range restrictions.
+message. The bound may also be a positive constant expression, such as
+`abs(GroupActive - GroupPassive) < 0.2*sd` (see
+[effect sizes](#effect-sizes-sd)). Other uses of `abs()`, such as
+`abs(x1) > abs(x2)`, compare absolute sizes and are not range restrictions.
 
 Points to keep in mind:
 
@@ -119,10 +121,12 @@ Points to keep in mind:
 - With `goric()`, a range restriction does not count as an equality, so a
   hypothesis with only inequality and range restrictions can still be
   evaluated against its complement.
+- `goric(..., Heq = TRUE)` is not possible for a hypothesis with a range
+  restriction, and gives an error.
 - The bounds should come from theory (for example, what you consider a
   negligible difference), and the results depend on them, so report them.
 
-## Effect sizes: `sd`
+## Effect sizes: `sd` {#effect-sizes-sd}
 
 Often you do not only expect an *ordering*, but also that differences are at
 least *relevant*. In a model fitted with `lm()`, `aov()`, `rlm()` or a Gaussian
@@ -156,6 +160,12 @@ myConstraints <- ' mu_No := .Intercept. + GroupNo
 | `(Intercept)` | `.Intercept.` |
 | `x1:x2` (interaction) | `x1.x2` |
 | `y1:x1` (multivariate model) | `y1.x1` |
+| `y1:(Intercept)` (multivariate model) | `y1..Intercept.` |
+
+You can also write the names with a colon, as in `coef(model)` (e.g.,
+`x1:x2`); restriktor then replaces them. Any other `:` (outside `:=`) gives an
+error. If a name in the hypotheses is not a parameter of the model, the error
+lists the names that can be used.
 
 In most applications you will not restrict the intercept, because there is
 usually no prior knowledge about it.
