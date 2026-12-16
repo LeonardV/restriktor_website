@@ -78,6 +78,14 @@ A full audit of the package led to the following corrections. The complete list 
 
 - `evSyn()`: log-likelihood and penalty values of a study are kept together when they are re-ordered; corrections in `evSyn_PI()` and `benchmark()`.
 
+- `conTest()` and `iht_joint()`: with redundant restrictions (e.g., `g1 < g2; g2 < g3; g1 < g3`) or more restrictions than parameters, the degrees of freedom of the chi-bar-square/F-bar mixture are based on the rank of the constraint matrix. Before, the *p*-values were too large, or an error was given. This also holds for the score test and the global test.
+
+- The chi-bar-square weights and the GORIC penalty no longer depend on how a restriction is scaled (for example, `x + z > 0` or `1e8*x + 1e8*z > 0`).
+
+- `conTest(..., boot = "parametric")`: the offset of a linear model is now included in the generated data.
+
+- `evSyn()`: a prior weight of zero combined with large differences in the IC values no longer gives `NaN` weights.
+
 *Behaviour*
 
 - The complement of a hypothesis with an equality restriction is the unconstrained hypothesis; `goric()` then uses `comparison = "unconstrained"`, with a message.
