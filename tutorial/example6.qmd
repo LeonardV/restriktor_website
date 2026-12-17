@@ -23,12 +23,14 @@ log-likelihood) and its complexity (a penalty that is smaller when a
 hypothesis is more specific). Suppose we want to compare the following
 hypotheses about the anger management data:
 
-\begin{align*}
-H_0&: \mu_{\text{No}} = \mu_{\text{Physical}} = \mu_{\text{Behavioral}} = \mu_{\text{Both}} \\\
-H_1&: \mu_{\text{No}} \leq \{\mu_{\text{Physical}} = \mu_{\text{Behavioral}}\} \leq \mu_{\text{Both}} \\\
-H_2&: \mu_{\text{No}} \leq \mu_{\text{Physical}} \leq \mu_{\text{Behavioral}} \leq \mu_{\text{Both}} \\\
+$$
+\begin{aligned}
+H_0&: \mu_{\text{No}} = \mu_{\text{Physical}} = \mu_{\text{Behavioral}} = \mu_{\text{Both}} \\
+H_1&: \mu_{\text{No}} \leq \{\mu_{\text{Physical}} = \mu_{\text{Behavioral}}\} \leq \mu_{\text{Both}} \\
+H_2&: \mu_{\text{No}} \leq \mu_{\text{Physical}} \leq \mu_{\text{Behavioral}} \leq \mu_{\text{Both}} \\
 H_{\text{u}}&: \mu_{\text{No}} ~,~ \mu_{\text{Physical}} ~,~ \mu_{\text{Behavioral}} ~,~ \mu_{\text{Both}}.
-\end{align*}
+\end{aligned}
+$$
 
 The unconstrained hypothesis $H_u$ is included as a **safeguard**: if all our
 hypotheses are bad, $H_u$ will be the best, and we will not choose a weak

@@ -86,6 +86,16 @@ A full audit of the package led to the following corrections. The complete list 
 
 - `evSyn()`: a prior weight of zero combined with large differences in the IC values no longer gives `NaN` weights.
 
+- The coefficients of the restrictions are now exact. Before, they were computed numerically from the estimates, so that they depended slightly on the data (e.g., `0.1*ga - 0.1*gb = 0.02`). Results change slightly (around the 8th digit) for restrictions with coefficients such as 0.1 or 1/3; restrictions with `abs()` are treated as before.
+
+- Linearly dependent restrictions are removed, not only identical ones: equality restrictions such as `ga = gb; gb = gc; ga = gc`, an inequality restriction that follows from the equality restrictions, and inequality restrictions that differ only by a positive factor. Such hypotheses gave "constraints are conflicting", no standard errors, or too many degrees of freedom in the score and likelihood ratio tests. Genuinely conflicting restrictions still give an error.
+
+- `goric_CI()`, `goric(CI = TRUE)`, `evSyn_CI()` and `evSyn_PI()` no longer depend on how a hypothesis is written: redundant restrictions (e.g., `a < b; 2*a < 2*b`) are removed before the confidence intervals are computed.
+
+- `iht()`/`conTest()`: a test statistic that is zero up to rounding noise is treated as zero in the F-bar and chi-bar-square *p*-values (before, this could give *p* = 1 - *w*<sub>0</sub> instead of *p* = 1).
+
+- The joint *p*-value of Type A and Type B (`iht()`, `iht_joint()`, `pfbar_joint()`) no longer fails for strong effects, and very small joint *p*-values (below about 1e-9) are now accurate. Joint *p*-values above 1e-6 are unchanged.
+
 *Behaviour*
 
 - The complement of a hypothesis with an equality restriction is the unconstrained hypothesis; `goric()` then uses `comparison = "unconstrained"`, with a message.

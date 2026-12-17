@@ -82,7 +82,7 @@ with the [GORICA](gorica.qmd)).
 |---|---|
 | `goric()` | Evaluate a set of hypotheses, against the unconstrained model, the complement, or none |
 | `goric_posthoc()` | Evaluate the best hypothesis against its complement |
-| `goric_CI()` | Confidence intervals for GORIC(A) values and weights |
+| `goric_CI()` | Confidence intervals for GORIC(A) values, weights and ratios of weights |
 | `benchmark()` | Benchmarks to interpret the height of the GORIC(A) weights |
 | `evSyn()` | Aggregate evidence for hypotheses over multiple studies (evidence synthesis) |
 | `goric_arima()`, `arme()` | Hypotheses about time series and measurement error |

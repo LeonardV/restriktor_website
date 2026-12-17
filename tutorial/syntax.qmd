@@ -205,8 +205,11 @@ it.
 
 ## Check what restriktor made of your syntax
 
-restriktor always prints the resulting **constraint matrix**. Check it, to be
-sure that the restrictions are what you intended:
+`iht()` prints the resulting **constraint matrix**; for a `restriktor()` object
+it is stored in `$constraints` (with `$rhs` and `$neq`). Check it, to be sure
+that the restrictions are what you intended. Redundant restrictions (such as
+`a = b; b = c; a = c`) are removed, so the matrix can have fewer rows than you
+wrote restrictions:
 
 ```{r}
 restr <- restriktor(fit, constraints = ' GroupActive < GroupPassive < GroupControl < GroupNo ')

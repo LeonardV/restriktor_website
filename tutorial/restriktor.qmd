@@ -21,7 +21,7 @@ which calls `restriktor()` internally.
 | Model | Fitted with | Notes |
 |---|---|---|
 | Linear model (ANOVA, ANCOVA, regression) | `lm()` | |
-| Multivariate linear model | `lm(cbind(y1, y2) ~ ...)` | class `mlm`; restrictions in matrix notation |
+| Multivariate linear model | `lm(cbind(y1, y2) ~ ...)` | class `mlm`; names such as `y1.x1` (see [the constraint syntax](syntax.qmd#special-names-intercept-and-interactions)) |
 | Robust linear model | `MASS::rlm(..., method = "MM")` | Tukey's bisquare loss |
 | Generalized linear model | `glm()` | e.g. logistic or Poisson regression |
 
@@ -71,7 +71,7 @@ coef(restr.rev)
 ```
 
 All group means are now equal: this is the best fit to the data that
-still satisfies the reversed restrictions. The R² drops considerably:
+still satisfies the reversed restrictions. The R² decreases:
 
 ```{r}
 c(unrestricted = restr.rev$R2.org, restricted = restr.rev$R2.reduced)
@@ -91,7 +91,8 @@ The argument `se` determines how standard errors are computed:
 | `"boot.model.based"` | model-based (residual) bootstrap; for `glm` only with the gaussian family and identity link |
 | `"none"` | no standard errors |
 
-For `mlm` objects, only `"standard"` and `"none"` are available (yet). The
+For `mlm` objects, only `"standard"` and `"none"` are available (yet), and
+the default is `"none"`. The
 number of bootstrap draws is set with `B` (default 999). For example:
 
 ```{r}
@@ -102,9 +103,14 @@ restriktor(fit.ANOVA, constraints = myConstraints,
 ```
 
 ::: {.callout-note}
-For range restrictions or redundant restrictions, the constraint matrix is not
-of full row-rank. Then no analytic standard errors are available, but the
-bootstrap options still work.
+restriktor removes redundant restrictions itself where it can: duplicated and
+linearly dependent equality restrictions (e.g., `a = b; b = c; a = c`), an
+inequality restriction that follows from the equality restrictions, and
+inequality restrictions that differ only by a positive factor (e.g.,
+`a > b; 2*a > 2*b`). For range restrictions and other redundant restrictions
+(e.g., `a < b; b < c; a < c`), the constraint matrix is not of full row-rank.
+Then no analytic standard errors are available, but the bootstrap options
+still work.
 :::
 
 ## Missing data
