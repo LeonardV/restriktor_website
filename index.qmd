@@ -100,7 +100,7 @@ approaches.
 ## News
 
 <ul class="news-list">
-<li><span class="date">12-2026</span> restriktor 0.7 (development version) is available on GitHub, with `iht_joint()`, FIML for missing data, `group_means()`, `goric_posthoc()` and `goric_CI()`. [What's new?](history/index.qmd#series-07)</li>
+<li><span class="date">12-2026</span> restriktor 0.7 released on CRAN, with `iht_joint()`, FIML for missing data, `group_means()`, `goric_posthoc()` and `goric_CI()`. [What's new?](history/index.qmd#series-07)</li>
 <li><span class="date">11-06-2026</span> restriktor 0.6-50 released on CRAN. [What's new?](history/index.qmd#series-06)</li>
 <li><span class="date">05-02-2026</span> restriktor 0.6-30 released on CRAN.</li>
 <li><span class="date">19-12-2024</span> restriktor 0.6-10 released on CRAN.</li>
@@ -116,7 +116,7 @@ approaches.
 # release version from CRAN
 install.packages("restriktor")
 
-# development version (0.7) from GitHub
+# development version from GitHub
 remotes::install_github("LeonardV/restriktor")
 ```
 

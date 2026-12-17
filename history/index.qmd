@@ -8,13 +8,7 @@ This page keeps a record of all versions of restriktor that have been released o
 
 ## 0.7 series {#series-07}
 
-### Version 0.7 (development version)
-
-- Not yet on CRAN. Install it from GitHub with `remotes::install_github("LeonardV/restriktor")`.
-
-::: {.callout-note}
-This list is a draft and may change before the release on CRAN.
-:::
+### Version 0.7
 
 **Hypothesis testing**
 
