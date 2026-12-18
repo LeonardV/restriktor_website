@@ -61,7 +61,8 @@ out <- iht(fit.ANOVA, constraints = H1d)
 out
 ```
 
-restriktor reports which value it used for `sd`. In the constraint matrix you
+restriktor reports in a message (not shown on this page) which value it used
+for `sd`. In the constraint matrix you
 can see that each difference must now be at least
 0.2 × `r fmt_num(sigma(fit.ANOVA), 3)` = `r fmt_num(0.2*sigma(fit.ANOVA), 3)`
 months (the `rhs` column).
