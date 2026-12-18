@@ -1,0 +1,10 @@
+# Apache/Plesk: doorverwijzingen van oude URL's van restriktor.org
+# zodat bestaande links en zoekresultaten blijven werken.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^features\.html$          /why/ [R=301,L]
+  RewriteRule ^history/dot([1-9])\.html$ /history/#series-0$1 [R=301,NE,L]
+  RewriteRule ^references/bib\.html$    /references/ [R=301,L]
+</IfModule>
+
+ErrorDocument 404 /404.html

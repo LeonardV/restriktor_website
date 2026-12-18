@@ -1,0 +1,52 @@
+@font-face {
+  font-family: "Capture it";
+  src: url("fonts/Capture_it-webfont.woff") format("woff");
+  font-display: swap;
+}
+
+/* Homepage */
+.hero {
+  text-align: center;
+  padding: 2.5rem 1rem 1.5rem;
+}
+.hero img { max-width: 420px; width: 80%; }
+.hero h1.wordmark {
+  font-family: "Capture it", sans-serif;
+  font-size: 3.4rem;
+  margin: .6rem 0 0;
+  color: #4b5842;
+  border: none;
+}
+.hero .tagline { font-size: 1.3rem; color: #555; margin-bottom: 1.5rem; }
+.hero .btn { margin: .25rem; }
+.btn-restriktor { background: #8fb339; border-color: #8fb339; color: #1c2414; font-weight: 600; }
+.btn-restriktor:hover { background: #7a9a2f; border-color: #7a9a2f; color: #fff; }
+
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.feature-grid > * { background: #f6f8f2; border-top: 4px solid #8fb339; border-radius: 6px; padding: 1rem 1.1rem; }
+.feature-grid h3 { font-size: 1.1rem; margin-top: 0; }
+.feature-grid p { margin-bottom: 0; font-size: .95rem; }
+
+.news-list { list-style: none; padding-left: 0; }
+.news-list li { padding: .35rem 0; border-bottom: 1px solid #eee; }
+.news-list .date { color: #4b5842; font-weight: 600; margin-right: .5rem; }
+
+/* Lange R-output niet laten afbreken */
+pre code { white-space: pre; }
+
+/* R-output herkenbaar maken */
+.cell-output pre {
+  background: #fafbf7;
+  border-left: 3px solid #8fb339;
+  padding: .6rem .8rem;
+  font-size: .85rem;
+}
+
+/* Op smalle schermen alleen het logo in de navigatiebalk */
+@media (max-width: 991.98px) {
+  .navbar-brand .navbar-title { display: none; }
+}
+
+/* 404 page */
+.notfound .big404 { font-family: "Capture it", sans-serif; font-size: 8rem; line-height: 1; color: #8fb339; margin: 0; }
+.notfound .tagline { margin-top: .5rem; }
